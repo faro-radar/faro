@@ -71,7 +71,9 @@ class _FaroAppState extends ConsumerState<FaroApp> with WidgetsBindingObserver {
       if (next.hasValue) _scheduleNotifications();
     });
     final p = prefs.value;
-    if (p == null) {
+    // Wait for the lock flag too: content must never flash before the curtain.
+    final lock = ref.watch(biometricLockProvider);
+    if (p == null || (!lock.hasValue && !lock.hasError)) {
       return MaterialApp(
         debugShowCheckedModeBanner: false,
         theme: FaroTheme.dark(),
@@ -91,7 +93,7 @@ class _FaroAppState extends ConsumerState<FaroApp> with WidgetsBindingObserver {
         reduceMotionPreference: p.reduceMotion,
         hapticsEnabled: p.hapticsEnabled,
         child: BiometricCurtain(
-          lockEnabled: p.biometricEnabled,
+          lockEnabled: lock.value ?? p.biometricEnabled,
           lockOnStart: widget.lockOnStart,
           authenticate: () => ref.read(biometricServiceProvider).authenticate('Sblocca FARO'),
           child: child ?? const SizedBox.shrink(),

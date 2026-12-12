@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:faro/motion/biometric_curtain.dart';
@@ -240,6 +241,69 @@ void main() {
       await pumpFrames(tester, const Duration(milliseconds: 800));
       expect(state.locked, isFalse);
       expect(state.covered, isFalse);
+    });
+
+    testWidgets('a system prompt that pauses the app asks only once', (tester) async {
+      var attempts = 0;
+      late Completer<bool> prompt;
+      await pumpThemed(
+        tester,
+        BiometricCurtain(
+          lockEnabled: true,
+          lockOnStart: false,
+          authenticate: () {
+            attempts++;
+            prompt = Completer<bool>();
+            return prompt.future;
+          },
+          child: const Text('dati privati'),
+        ),
+      );
+      final state = tester.state<BiometricCurtainState>(find.byType(BiometricCurtain));
+      state.didChangeAppLifecycleState(AppLifecycleState.paused);
+      state.didChangeAppLifecycleState(AppLifecycleState.resumed);
+      await tester.pump();
+      expect(attempts, 1);
+      // Device PIN screen on top of the app, then back with a success.
+      state.didChangeAppLifecycleState(AppLifecycleState.inactive);
+      state.didChangeAppLifecycleState(AppLifecycleState.paused);
+      prompt.complete(true);
+      await tester.pump();
+      state.didChangeAppLifecycleState(AppLifecycleState.resumed);
+      await pumpFrames(tester, const Duration(milliseconds: 800));
+      expect(attempts, 1, reason: 'the prompt itself must not re-lock the vault');
+      expect(state.locked, isFalse);
+      expect(state.covered, isFalse);
+    });
+
+    testWidgets('leaving while the padlock opens keeps the vault locked', (tester) async {
+      await pumpThemed(
+        tester,
+        BiometricCurtain(lockEnabled: true, lockOnStart: false, authenticate: () async => true, child: const Text('dati privati')),
+      );
+      final state = tester.state<BiometricCurtainState>(find.byType(BiometricCurtain));
+      state.didChangeAppLifecycleState(AppLifecycleState.paused);
+      state.didChangeAppLifecycleState(AppLifecycleState.resumed);
+      await pumpFrames(tester, const Duration(milliseconds: 120));
+      state.didChangeAppLifecycleState(AppLifecycleState.paused);
+      await pumpFrames(tester, const Duration(milliseconds: 800));
+      expect(state.locked, isTrue);
+      expect(state.covered, isTrue);
+    });
+
+    testWidgets('the curtain hides the content from screen readers', (tester) async {
+      final handle = tester.ensureSemantics();
+      await pumpThemed(
+        tester,
+        BiometricCurtain(lockEnabled: false, authenticate: () async => true, child: const Text('dati privati')),
+      );
+      // Queries the live semantics tree: what VoiceOver / TalkBack would read.
+      expect(find.semantics.byLabel('dati privati'), findsOne);
+      tester.state<BiometricCurtainState>(find.byType(BiometricCurtain)).didChangeAppLifecycleState(AppLifecycleState.inactive);
+      await pumpFrames(tester, const Duration(milliseconds: 400));
+      expect(find.semantics.byLabel('dati privati'), findsNothing);
+      expect(find.semantics.byLabel(RegExp('Contenuto nascosto per la privacy')), findsOne);
+      handle.dispose();
     });
   });
 

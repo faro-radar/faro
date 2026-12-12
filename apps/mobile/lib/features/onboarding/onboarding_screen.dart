@@ -161,15 +161,25 @@ class _Slide extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.symmetric(horizontal: FaroSpace.x5, vertical: FaroSpace.x4),
-      children: [
-        visual,
-        const SizedBox(height: FaroSpace.x8),
-        Semantics(header: true, child: Text(title, style: Theme.of(context).textTheme.displayMedium)),
-        const SizedBox(height: FaroSpace.x3),
-        Text(body, style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: FaroPalette.of(context).textSecondary)),
-      ],
+    // Centred when it fits, scrollable with large text sizes.
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: FaroSpace.x5, vertical: FaroSpace.x4),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: constraints.maxHeight - FaroSpace.x8),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              visual,
+              const SizedBox(height: FaroSpace.x8),
+              Semantics(header: true, child: Text(title, style: Theme.of(context).textTheme.displayMedium)),
+              const SizedBox(height: FaroSpace.x3),
+              Text(body, style: Theme.of(context).textTheme.bodyLarge?.copyWith(color: FaroPalette.of(context).textSecondary)),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -257,7 +267,7 @@ class _PermissionsPanelState extends ConsumerState<_PermissionsPanel> {
           row(LucideIcons.fingerprint, 'Biometria', 'Blocca FARO con Face ID / impronta', _biometrics, () async {
             final bio = ref.read(biometricServiceProvider);
             final ok = await bio.isAvailable() && await bio.authenticate('Attiva il blocco biometrico di FARO');
-            await ref.read(preferencesProvider.notifier).set('biometricEnabled', ok);
+            if (ok) await ref.read(biometricLockProvider.notifier).set(true);
             if (mounted) setState(() => _biometrics = ok);
           }),
         ],

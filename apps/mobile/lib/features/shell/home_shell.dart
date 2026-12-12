@@ -58,6 +58,12 @@ class _HomeShellState extends ConsumerState<HomeShell> {
           children: [
             widget.shell,
             Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              child: BottomFade(height: bottom + _dockHeight + FaroSpace.x10),
+            ),
+            Positioned(
               left: FaroSpace.x4,
               right: FaroSpace.x4,
               bottom: bottom + FaroSpace.x3,

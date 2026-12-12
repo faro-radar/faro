@@ -108,6 +108,28 @@ abstract final class FaroTheme {
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: FaroSpace.x4, vertical: FaroSpace.x3),
       ),
+      chipTheme: ChipThemeData(
+        showCheckmark: false,
+        shape: const StadiumBorder(),
+        backgroundColor: p.bgElevated1,
+        selectedColor: p.tintedSurface(p.beaconGold),
+        side: WidgetStateBorderSide.resolveWith(
+          (states) => BorderSide(color: states.contains(WidgetState.selected) ? p.beaconGold.withValues(alpha: 0.55) : p.borderHairline),
+        ),
+        labelStyle: text.labelLarge?.copyWith(
+          fontSize: 13,
+          color: WidgetStateColor.resolveWith((states) => states.contains(WidgetState.selected) ? p.ink(p.beaconGold) : p.textSecondary),
+        ),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          minimumSize: const WidgetStatePropertyAll(Size(0, kFaroMinTouchTarget)),
+          padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: FaroSpace.x2)),
+          side: WidgetStatePropertyAll(BorderSide(color: p.borderHairline)),
+          backgroundColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? p.tintedSurface(p.beaconGold) : Colors.transparent),
+          foregroundColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? p.ink(p.beaconGold) : p.textSecondary),
+        ),
+      ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected) ? p.bgPrimary : p.textSecondary,

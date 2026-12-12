@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../design_system/tokens.dart';
+import '../design_system/typography.dart';
 import 'motion_scope.dart';
 import 'motion_tokens.dart';
 
@@ -165,6 +166,7 @@ class HeavyMonthsPainter extends CustomPainter {
         text: TextSpan(
           text: labels.length > i ? labels[i].split(' ').first : '',
           style: TextStyle(
+            fontFamily: FaroType.sans,
             fontSize: 10,
             fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
             color: isSelected ? palette.textPrimary : palette.textSecondary,
@@ -313,7 +315,7 @@ class _DonutPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final center = size.center(Offset.zero);
     final baseRadius = size.width / 2 - 10;
-    const stroke = 18.0;
+    final stroke = size.width * 0.107;
     canvas.drawCircle(center, baseRadius, Paint()
       ..color = track
       ..style = PaintingStyle.stroke

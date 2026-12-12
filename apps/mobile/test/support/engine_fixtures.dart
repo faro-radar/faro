@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:faro/motion/shader_programs.dart';
 import 'package:flutter/services.dart';
 import 'package:faro/rust_bridge/api/engine.dart';
@@ -104,17 +106,15 @@ PreferencesDto copyPreferences(
       holder: holder ?? p.holder,
     );
 
-/// Loads the bundled Plus Jakarta Sans and JetBrains Mono so widget tests lay
-/// text out with the real metrics (not the square test glyphs).
+/// Loads every bundled font (Plus Jakarta Sans, JetBrains Mono, Lucide icons)
+/// so widget tests lay text out with the real metrics instead of the square
+/// test glyphs.
 Future<void> loadFaroFonts() async {
-  const families = {
-    'PlusJakartaSans': ['Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold'],
-    'JetBrainsMono': ['Regular', 'Medium', 'SemiBold', 'Bold'],
-  };
-  for (final entry in families.entries) {
-    final loader = FontLoader(entry.key);
-    for (final weight in entry.value) {
-      loader.addFont(rootBundle.load('assets/fonts/${entry.key}-$weight.ttf'));
+  final manifest = jsonDecode(await rootBundle.loadString('FontManifest.json')) as List<Object?>;
+  for (final family in manifest.cast<Map<String, Object?>>()) {
+    final loader = FontLoader(family['family']! as String);
+    for (final font in (family['fonts']! as List<Object?>).cast<Map<String, Object?>>()) {
+      loader.addFont(rootBundle.load(font['asset']! as String));
     }
     await loader.load();
   }

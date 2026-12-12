@@ -45,8 +45,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       }
       if (!await bio.authenticate('Conferma per attivare il blocco biometrico di FARO')) return;
     }
-    await ref.read(secureStoreProvider).write('biometric_lock', enable ? '1' : '0');
-    await _set('biometricEnabled', enable);
+    try {
+      await ref.read(biometricLockProvider.notifier).set(enable);
+    } on Object catch (e) {
+      if (mounted) showFaroSnack(context, describeError(e));
+    }
   }
 
   Future<void> _toggleNotifications(bool enable) async {
@@ -168,7 +171,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     secondary: const Icon(LucideIcons.fingerprint),
                     title: const Text('Blocco biometrico'),
                     subtitle: const Text('Face ID / impronta all\'apertura e al rientro'),
-                    value: p.biometricEnabled,
+                    value: ref.watch(biometricLockProvider).value ?? p.biometricEnabled,
                     onChanged: _toggleBiometric,
                   ),
                   const ListTile(
@@ -221,6 +224,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   Padding(
                     padding: const EdgeInsets.all(FaroSpace.x3),
                     child: SegmentedButton<FaroThemeChoice>(
+                      showSelectedIcon: false,
                       segments: [
                         for (final t in FaroThemeChoice.values) ButtonSegment(value: t, label: Text(t.label, style: const TextStyle(fontSize: 12))),
                       ],

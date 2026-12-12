@@ -92,7 +92,8 @@ class _FoilCardSurfaceState extends State<FoilCardSurface> {
               top: 0,
               child: Container(height: 1, color: palette.borderTopSpecular),
             ),
-            Padding(padding: widget.padding, child: widget.child),
+            // The sheen lives in the material, under the text: it never lowers
+            // the contrast of what is printed on the card.
             if (_shader != null && !reduce)
               Positioned.fill(
                 child: IgnorePointer(
@@ -108,6 +109,7 @@ class _FoilCardSurfaceState extends State<FoilCardSurface> {
                   ),
                 ),
               ),
+            Padding(padding: widget.padding, child: widget.child),
           ],
         ),
       ),

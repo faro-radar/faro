@@ -206,7 +206,7 @@ class _RadarHeader extends ConsumerWidget {
             bottom: 0,
             child: ValueListenableBuilder<double>(
               valueListenable: collapse,
-              builder: (context, c, _) => Container(height: 1, color: palette.borderHairline.withValues(alpha: c)),
+              builder: (context, c, _) => Container(height: 1, color: palette.borderHairline.withValues(alpha: palette.borderHairline.a * c)),
             ),
           ),
           Positioned(
@@ -463,7 +463,7 @@ class _PulseStrip extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: FaroType.overline(palette.textSecondary)),
+                      Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: FaroType.overline(palette.textSecondary).copyWith(letterSpacing: 0.2)),
                       const SizedBox(height: 4),
                       FittedBox(
                         fit: BoxFit.scaleDown,

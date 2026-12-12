@@ -239,17 +239,18 @@ class _ScanTabState extends ConsumerState<ScanTab> {
               Expanded(
                 child: FaroButton(
                   label: 'Scatta',
+                  dense: true,
                   icon: LucideIcons.camera,
                   onPressed: _camera == null ? null : _shoot,
                 ),
               ),
               const SizedBox(width: FaroSpace.x3),
               Expanded(
-                child: FaroButton(label: 'Galleria', kind: FaroButtonKind.secondary, icon: LucideIcons.image, onPressed: _fromGallery),
+                child: FaroButton(label: 'Galleria', dense: true, kind: FaroButtonKind.secondary, icon: LucideIcons.image, onPressed: _fromGallery),
               ),
               const SizedBox(width: FaroSpace.x3),
               Expanded(
-                child: FaroButton(label: 'PDF', kind: FaroButtonKind.secondary, icon: LucideIcons.fileText, onPressed: _importPdf),
+                child: FaroButton(label: 'PDF', dense: true, kind: FaroButtonKind.secondary, icon: LucideIcons.fileText, onPressed: _importPdf),
               ),
             ],
           )

@@ -60,6 +60,29 @@ void main() {
     expect(alphaAt(rgba, 160, 2, 2), 255, reason: 'header shader is opaque');
   });
 
+  test('horizon_radar: the haze rises in the sky and the ground meets the page', () async {
+    final shader = (await FaroShaders.load(FaroShaderAssets.horizonRadar)).fragmentShader();
+    for (final background in [obsidian, const ui.Color(0xFFF5F4EF)]) {
+      HorizonRadarUniforms.apply(
+        shader,
+        size: const ui.Size(160, 96),
+        timeSeconds: 0,
+        collapse: 0,
+        tone: const ui.Color(0xFF2DD4A3),
+        beacon: gold,
+        background: background,
+        fullMotion: false,
+      );
+      final rgba = await render(shader, 160, 96);
+      final page = (background.r * 2126 + background.g * 7152 + background.b * 722) * 255 ~/ 10000;
+      // Away from the beacon, 9 px above and below the arc (y ≈ 64 at x = 35).
+      final sky = (luminanceAt(rgba, 160, 35, 55) - page).abs();
+      final seam = (luminanceAt(rgba, 160, 35, 95) - page).abs();
+      expect(seam, lessThanOrEqualTo(2), reason: 'no seam under the header on $background');
+      expect(sky, greaterThan(seam), reason: 'tinted haze above the horizon on $background');
+    }
+  });
+
   test('horizon_radar: uniform layout matches the GLSL declarations', () async {
     final shader = (await FaroShaders.load(FaroShaderAssets.horizonRadar)).fragmentShader();
     expect(() => shader.setFloat(HorizonRadarUniforms.floatCount - 1, 0), returnsNormally);

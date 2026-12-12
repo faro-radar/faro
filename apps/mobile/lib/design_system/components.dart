@@ -115,6 +115,37 @@ class GlassPanel extends StatelessWidget {
   }
 }
 
+/// Fades the scrolling content out behind a floating bar, so no half line of
+/// text shows below it. Purely visual: ignores touches and semantics.
+class BottomFade extends StatelessWidget {
+  const BottomFade({super.key, required this.height});
+
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final background = FaroPalette.of(context).bgPrimary;
+    return IgnorePointer(
+      child: ExcludeSemantics(
+        child: SizedBox(
+          height: height,
+          width: double.infinity,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                stops: const [0, 0.55, 1],
+                colors: [background.withValues(alpha: 0), background.withValues(alpha: 0.82), background],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Elevated editorial surface (cards, sections).
 class FaroSurface extends StatelessWidget {
   const FaroSurface({
@@ -209,6 +240,7 @@ class FaroButton extends StatelessWidget {
     this.icon,
     this.kind = FaroButtonKind.primary,
     this.expand = false,
+    this.dense = false,
   });
 
   final String label;
@@ -216,6 +248,9 @@ class FaroButton extends StatelessWidget {
   final IconData? icon;
   final FaroButtonKind kind;
   final bool expand;
+
+  /// For narrow columns: smaller type on up to two lines, never an ellipsis.
+  final bool dense;
 
   @override
   Widget build(BuildContext context) {
@@ -231,12 +266,13 @@ class FaroButton extends StatelessWidget {
       mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        if (icon != null) ...[Icon(icon, size: 18, color: fg), const SizedBox(width: FaroSpace.x2)],
+        if (icon != null) ...[Icon(icon, size: dense ? 16 : 18, color: fg), const SizedBox(width: FaroSpace.x2)],
         Flexible(
           child: Text(
             label,
+            maxLines: dense ? 2 : 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: fg, fontWeight: FontWeight.w700, fontSize: 15, letterSpacing: -0.1),
+            style: TextStyle(color: fg, fontWeight: FontWeight.w700, fontSize: dense ? 13 : 15, height: dense ? 1.15 : null, letterSpacing: -0.1),
           ),
         ),
       ],
@@ -248,7 +284,7 @@ class FaroButton extends StatelessWidget {
         semanticLabel: label,
         child: Container(
           height: 52,
-          padding: const EdgeInsets.symmetric(horizontal: FaroSpace.x5),
+          padding: EdgeInsets.symmetric(horizontal: dense ? FaroSpace.x3 : FaroSpace.x5),
           decoration: BoxDecoration(
             color: bg,
             borderRadius: BorderRadius.circular(FaroRadius.control + 2),

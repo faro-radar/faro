@@ -411,7 +411,7 @@ class _WalletPass extends StatelessWidget {
               children: [
                 Text('SCADENZA', style: FaroType.overline(palette.textSecondary)),
                 const SizedBox(height: 4),
-                Text(FaroFormat.shortDate(card.dueDate), style: FaroType.number(size: 14, color: palette.statusColor(card.status))),
+                Text(FaroFormat.shortDate(card.dueDate), style: FaroType.number(size: 14, color: palette.ink(palette.statusColor(card.status)))),
               ],
             ),
           ],

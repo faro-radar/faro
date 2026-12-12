@@ -42,6 +42,9 @@ abstract final class FaroFormat {
   static String signedMoney(int cents, {String currency = 'EUR'}) =>
       '${cents > 0 ? '+' : ''}${money(cents, currency: currency)}';
 
+  /// Keeps `+€ 15,00/mese` on one line when a sentence wraps.
+  static String keepAmounts(String text) => text.replaceAll('€ ', '€\u00A0').replaceAll('/', '/\u2060');
+
   static String percent(double value, {int decimals = 1}) {
     final text = value.abs().toStringAsFixed(decimals).replaceAll('.', ',');
     return '${value > 0 ? '+' : value < 0 ? '-' : ''}$text%';

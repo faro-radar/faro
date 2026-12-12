@@ -34,11 +34,18 @@ class BiometricCurtain extends StatefulWidget {
   State<BiometricCurtain> createState() => BiometricCurtainState();
 }
 
+/// Where an unlock attempt stands. The system prompt itself sends the app
+/// through `inactive` (Face ID) or even `paused` (device PIN screen), so
+/// lifecycle events must be read differently in each phase.
+enum _UnlockPhase { idle, prompting, opening }
+
 @visibleForTesting
 class BiometricCurtainState extends State<BiometricCurtain> with WidgetsBindingObserver, TickerProviderStateMixin {
   late bool _covered = widget.lockEnabled && widget.lockOnStart;
   late bool _locked = widget.lockEnabled && widget.lockOnStart;
-  bool _authenticating = false;
+  bool _foreground = true;
+  bool _leftWhileOpening = false;
+  _UnlockPhase _phase = _UnlockPhase.idle;
   late final AnimationController _unlock = AnimationController(vsync: this, duration: const Duration(milliseconds: 420));
   late final AnimationController _shake = AnimationController(vsync: this, duration: const Duration(milliseconds: 460));
 
@@ -56,16 +63,19 @@ class BiometricCurtainState extends State<BiometricCurtain> with WidgetsBindingO
   void didChangeAppLifecycleState(AppLifecycleState state) {
     switch (state) {
       case AppLifecycleState.inactive:
-      case AppLifecycleState.paused:
       case AppLifecycleState.hidden:
+      case AppLifecycleState.paused:
+        _foreground = false;
+        if (_phase == _UnlockPhase.opening && state != AppLifecycleState.inactive) _leftWhileOpening = true;
         setState(() {
           _covered = true;
-          if (widget.lockEnabled) {
+          if (widget.lockEnabled && _phase == _UnlockPhase.idle) {
             _locked = true;
             _unlock.value = 0;
           }
         });
       case AppLifecycleState.resumed:
+        _foreground = true;
         if (_locked) {
           _tryUnlock();
         } else {
@@ -77,22 +87,33 @@ class BiometricCurtainState extends State<BiometricCurtain> with WidgetsBindingO
   }
 
   Future<void> _tryUnlock() async {
-    if (_authenticating) return;
-    _authenticating = true;
-    final ok = await widget.authenticate();
-    _authenticating = false;
-    if (!mounted) return;
-    if (ok) {
+    if (_phase != _UnlockPhase.idle) return;
+    _phase = _UnlockPhase.prompting;
+    _leftWhileOpening = false;
+    var granted = false;
+    try {
+      granted = await widget.authenticate();
+      if (!mounted) return;
+      if (!granted) {
+        Haptics.heavy(context);
+        await _shake.forward(from: 0);
+        return;
+      }
+      _phase = _UnlockPhase.opening;
       Haptics.medium(context);
       await _unlock.forward(from: 0);
       if (!mounted) return;
       setState(() {
-        _locked = false;
-        _covered = false;
+        if (_leftWhileOpening) {
+          // The user switched app while the padlock was opening: stay locked.
+          _unlock.value = 0;
+        } else {
+          _locked = false;
+          _covered = !_foreground;
+        }
       });
-    } else {
-      Haptics.heavy(context);
-      await _shake.forward(from: 0);
+    } finally {
+      _phase = _UnlockPhase.idle;
     }
   }
 
@@ -117,7 +138,9 @@ class BiometricCurtainState extends State<BiometricCurtain> with WidgetsBindingO
             opacity: _covered ? 1 : 0,
             duration: reduce ? FaroMotion.reducedFade : FaroMotion.normal,
             child: _covered
-                ? ClipRect(
+                // Screen readers must not read through the curtain either.
+                ? BlockSemantics(
+                    child: ClipRect(
                     child: BackdropFilter(
                       filter: ui.ImageFilter.blur(sigmaX: 28, sigmaY: 28),
                       child: ColoredBox(
@@ -131,6 +154,7 @@ class BiometricCurtainState extends State<BiometricCurtain> with WidgetsBindingO
                                 ),
                         ),
                       ),
+                    ),
                     ),
                   )
                 : const SizedBox.shrink(),

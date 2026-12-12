@@ -127,11 +127,17 @@ pub fn annual_promo_jump_risk(item: &Item) -> Option<i64> {
 }
 
 /// Start of the cycle that ends at `due` (used for the Dual-Zone bar).
+///
+/// Normally one recurrence back from the deadline. When the deadline is more
+/// than one cycle away (a monthly plan whose promo ends next year) the bar
+/// starts at the purchase date, or today: otherwise the cursor would sit
+/// before the bar and the safe zone would be invisible.
 fn cycle_start_for(
     item: &Item,
     focus: FocusKind,
     focus_date: NaiveDate,
     window_start: NaiveDate,
+    today: NaiveDate,
 ) -> NaiveDate {
     let candidate = match focus {
         FocusKind::ReturnWindow => item.purchase_date,
@@ -147,7 +153,14 @@ fn cycle_start_for(
         let notice = days_between(window_start, focus_date).max(0);
         add_days(focus_date, -(notice * 2).max(30))
     };
-    let start = candidate.unwrap_or(fallback);
+    let mut start = candidate.unwrap_or(fallback);
+    if start > today {
+        start = item
+            .purchase_date
+            .filter(|purchase| *purchase <= today)
+            .unwrap_or(today)
+            .min(window_start);
+    }
     if start >= focus_date {
         add_days(focus_date, -1)
     } else {
@@ -198,7 +211,7 @@ pub fn evaluate(item: &Item, today: NaiveDate) -> Horizon {
         HorizonStatus::Calm
     };
 
-    let cycle_start = cycle_start_for(item, focus, focus_date, action_window_start);
+    let cycle_start = cycle_start_for(item, focus, focus_date, action_window_start, today);
     let progress_ratio = ratio(cycle_start, today, focus_date);
     let action_zone_start_ratio = ratio(cycle_start, action_window_start, focus_date);
 
@@ -277,14 +290,11 @@ fn headline_for(
                         .zip(item.amount_cents)
                         .map(|(post, now)| post - now)
                         .unwrap_or_default();
-                    if days_until_focus == 0 {
-                        format!("Promo Cliff oggi: +{}/mese", format_eur_it(monthly_jump))
-                    } else {
-                        format!(
-                            "Agisci entro {} giorni: poi +{}/mese",
-                            days_until_focus,
-                            format_eur_it(monthly_jump)
-                        )
+                    let jump = format_eur_it(monthly_jump);
+                    match days_until_focus {
+                        0 => format!("Promo Cliff oggi: +{jump}/mese"),
+                        1 => format!("Agisci entro domani: poi +{jump}/mese"),
+                        d => format!("Agisci entro {d} giorni: poi +{jump}/mese"),
                     }
                 }
                 Category::IdentityDocument => format!("Rinnova ora: scade {when}"),
@@ -636,6 +646,51 @@ mod tests {
         let h = evaluate(&it, d(2028, 2, 1));
         assert_eq!(h.action_window_start, d(2028, 1, 30));
         assert_eq!(h.days_until_due, 28);
+    }
+
+    #[test]
+    fn timeline_starts_today_when_the_deadline_is_cycles_away() {
+        // Monthly fibre plan whose promo ends next November.
+        let today = d(2026, 12, 12);
+        let mut it = item(Category::ContractPromo, d(2027, 11, 15), 30);
+        it.recurrence_type = RecurrenceType::Monthly;
+        let h = evaluate(&it, today);
+        assert_eq!(h.cycle_start, today);
+        assert_eq!(h.progress_ratio, 0.0);
+        // 308 of the 338 days left are safe: the zone is the last stretch.
+        assert!((h.action_zone_start_ratio - 308.0 / 338.0).abs() < 1e-9);
+
+        // A known purchase date tells the whole story instead.
+        it.purchase_date = Some(d(2025, 11, 15));
+        let h = evaluate(&it, today);
+        assert_eq!(h.cycle_start, d(2025, 11, 15));
+        assert!(h.progress_ratio > 0.5 && h.progress_ratio < h.action_zone_start_ratio);
+
+        // Notice longer than the cycle: the open window stays fully visible.
+        it.purchase_date = None;
+        it.due_date = d(2027, 2, 10);
+        it.notice_period_days = 90;
+        let h = evaluate(&it, today);
+        assert_eq!(h.cycle_start, h.action_window_start);
+        assert_eq!(h.action_zone_start_ratio, 0.0);
+        assert!(h.progress_ratio > 0.0);
+    }
+
+    #[test]
+    fn promo_headline_reads_naturally_on_the_last_day() {
+        let mut it = item(Category::ContractPromo, d(2026, 12, 13), 30);
+        it.amount_cents = Some(2_490);
+        it.post_promo_amount_cents = Some(3_990);
+        it.is_promo_cliff = true;
+        it.recurrence_type = RecurrenceType::Monthly;
+        assert_eq!(
+            evaluate(&it, d(2026, 12, 12)).headline,
+            "Agisci entro domani: poi +€ 15,00/mese"
+        );
+        assert_eq!(
+            evaluate(&it, d(2026, 12, 13)).headline,
+            "Promo Cliff oggi: +€ 15,00/mese"
+        );
     }
 
     #[test]

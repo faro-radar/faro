@@ -149,6 +149,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen> {
               InteractiveCategoryDonut(
                 slices: slices,
                 selected: _slice,
+                size: 132,
                 onSelected: (i) => setState(() => _slice = i),
                 center: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -156,7 +157,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen> {
                     Text(selectedSlice == null ? '12 MESI' : '${(selectedSlice.ratio * 100).round()}%', style: FaroType.overline(palette.textSecondary)),
                     Text(
                       FaroFormat.moneyShort(selectedSlice?.totalCents ?? pulse.twelveMonthTotalCents),
-                      style: FaroType.number(size: 15, weight: FontWeight.w700, color: palette.textPrimary),
+                      style: FaroType.number(size: 14, weight: FontWeight.w700, color: palette.textPrimary),
                     ),
                   ],
                 ),

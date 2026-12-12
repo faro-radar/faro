@@ -31,9 +31,9 @@ void main() {
           );
           await pumpFrames(tester, const Duration(milliseconds: 1200));
           if (location == '/pulse') {
-            // Keep the next section header from being cut by the screen edge.
-            await tester.drag(find.byType(Scrollable).first, const Offset(0, -120));
-            await pumpFrames(tester, const Duration(milliseconds: 400));
+            // Copy sliding under the dock is faded on purpose: bring the next
+            // section clear of it before measuring.
+            await revealCentered(tester, find.text('PER CATEGORIA'));
           }
           await expectAccessible(tester);
           handle.dispose();

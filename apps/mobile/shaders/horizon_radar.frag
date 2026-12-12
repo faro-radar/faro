@@ -37,7 +37,6 @@ void main() {
     vec2 center = vec2(0.0, py + radius);
     // Signed distance to the arc: > 0 above (sky), < 0 below (ground).
     float d = length(q - center) - radius;
-    d = -d;
 
     float px = 1.0 / max(uSize.y, 1.0);
     float energy = mix(1.0, 0.45, c);
@@ -79,6 +78,10 @@ void main() {
     float centerWeight = exp(-abs(q.x) * 2.2);
     vec3 lineColor = mix(uTone.rgb, uBeacon.rgb, centerWeight);
     color = mix(color, lineColor, clamp(glow * energy + stroke * 0.95, 0.0, 1.0));
+
+    // The ground dissolves into the page: no seam under the expanded header.
+    float dissolve = smoothstep(0.70, 1.0, p.y) * (1.0 - smoothstep(0.5, 1.0, c));
+    color = mix(color, uBackground.rgb, dissolve);
 
     // Edge vignette keeps the header calm and editorial.
     float vignette = smoothstep(1.25, 0.35, length(vec2(q.x / max(aspect, 0.0001), p.y - 0.5) * vec2(1.6, 1.0)));

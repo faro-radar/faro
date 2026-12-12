@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../design_system/tokens.dart';
+import '../design_system/typography.dart';
 import 'motion_scope.dart';
 import 'motion_tokens.dart';
 
@@ -201,7 +202,7 @@ class DualZonePainter extends CustomPainter {
       final tp = TextPainter(
         text: TextSpan(
           text: todayLabel,
-          style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, letterSpacing: 0.6, color: labelColor),
+          style: TextStyle(fontFamily: FaroType.sans, fontSize: 10, fontWeight: FontWeight.w700, letterSpacing: 0.6, color: labelColor),
         ),
         textDirection: TextDirection.ltr,
       )..layout();

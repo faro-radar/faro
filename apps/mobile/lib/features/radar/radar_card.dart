@@ -94,8 +94,8 @@ class RadarCard extends StatelessWidget {
                       ),
                     Expanded(
                       child: Text(
-                        card.headline,
-                        maxLines: 1,
+                        FaroFormat.keepAmounts(card.headline),
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: text.bodySmall?.copyWith(color: palette.ink(status), fontWeight: FontWeight.w600),
                       ),

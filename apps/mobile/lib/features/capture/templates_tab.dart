@@ -54,7 +54,7 @@ class _TemplatesTabState extends ConsumerState<TemplatesTab> {
         ),
         const SizedBox(height: FaroSpace.x3),
         SizedBox(
-          height: 40,
+          height: kFaroMinTouchTarget,
           child: ListView(
             scrollDirection: Axis.horizontal,
             children: [
@@ -80,7 +80,7 @@ class _TemplatesTabState extends ConsumerState<TemplatesTab> {
             crossAxisCount: 2,
             mainAxisSpacing: FaroSpace.x3,
             crossAxisSpacing: FaroSpace.x3,
-            mainAxisExtent: 148,
+            mainAxisExtent: 188,
           ),
           itemCount: visible.length,
           itemBuilder: (context, index) {
@@ -121,12 +121,12 @@ class _TemplatesTabState extends ConsumerState<TemplatesTab> {
                       ],
                     ),
                     const SizedBox(height: FaroSpace.x2),
-                    Text(bp.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.titleSmall),
+                    Text(bp.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.titleSmall),
                     const SizedBox(height: 4),
                     Expanded(
                       child: Text(
                         bp.rule,
-                        maxLines: 3,
+                        maxLines: 5,
                         overflow: TextOverflow.ellipsis,
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 11),
                       ),

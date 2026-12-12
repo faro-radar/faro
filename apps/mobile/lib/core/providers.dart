@@ -110,3 +110,25 @@ class Preferences extends AsyncNotifier<PreferencesDto> {
 }
 
 final preferencesProvider = AsyncNotifierProvider<Preferences, PreferencesDto>(Preferences.new);
+
+/// Biometric lock switch. The flag lives in the Keychain / Keystore, so editing
+/// or replacing the SQLite file cannot silently turn the lock off; the copy in
+/// the preferences only covers installs that never touched the switch.
+class BiometricLock extends AsyncNotifier<bool> {
+  static const storageKey = 'biometric_lock';
+
+  @override
+  Future<bool> build() async {
+    final stored = await ref.read(secureStoreProvider).read(storageKey);
+    if (stored != null) return stored == '1';
+    return (await ref.read(preferencesProvider.future)).biometricEnabled;
+  }
+
+  Future<void> set(bool enabled) async {
+    await ref.read(secureStoreProvider).write(storageKey, enabled ? '1' : '0');
+    await ref.read(preferencesProvider.notifier).set('biometricEnabled', enabled);
+    state = AsyncData(enabled);
+  }
+}
+
+final biometricLockProvider = AsyncNotifierProvider<BiometricLock, bool>(BiometricLock.new);

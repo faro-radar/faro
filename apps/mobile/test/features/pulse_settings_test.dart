@@ -1,11 +1,14 @@
 import 'dart:io';
 
+import 'package:faro/core/providers.dart';
 import 'package:faro/design_system/tokens.dart';
 import 'package:faro/motion/interactive_charts.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../support/engine_fixtures.dart';
+import '../support/fakes.dart';
 import '../support/pump_app.dart';
 
 void main() {
@@ -79,5 +82,21 @@ void main() {
     expect(harness.files.sharedFiles.single, endsWith('.faro.json'));
     expect(File(harness.files.sharedFiles.single).readAsStringSync(), contains('faro-backup-encrypted'));
     await pumpFrames(tester, const Duration(milliseconds: 300));
+  });
+
+  testWidgets('the biometric switch is stored in the secure store and in Rust', (tester) async {
+    final harness = await pumpFaroApp(tester, fx, location: '/settings');
+    await tester.tap(find.text('Blocco biometrico'));
+    await pumpFrames(tester, const Duration(milliseconds: 400));
+    expect(harness.secureStore.values[BiometricLock.storageKey], '1');
+    expect(harness.gateway.preferenceWrites['biometricEnabled'], isTrue);
+  });
+
+  test('a tampered SQLite preference cannot turn the biometric lock off', () async {
+    final harness = TestHarness(FakeFaroGateway(fx, preferences: copyPreferences(fx.preferences, biometricEnabled: false)));
+    harness.secureStore.values[BiometricLock.storageKey] = '1';
+    final container = ProviderContainer(overrides: harness.overrides);
+    addTearDown(container.dispose);
+    expect(await container.read(biometricLockProvider.future), isTrue);
   });
 }

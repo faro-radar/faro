@@ -207,7 +207,7 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> with Single
           slivers: [
             SliverAppBar(
               pinned: true,
-              backgroundColor: palette.bgPrimary.withValues(alpha: 0.92),
+              backgroundColor: palette.bgPrimary,
               leading: IconButton(tooltip: 'Indietro', icon: const Icon(LucideIcons.chevronLeft), onPressed: () => context.pop()),
               title: Text(card.categoryLabel, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: palette.textSecondary)),
               actions: [
@@ -363,13 +363,16 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> with Single
                       children: [
                         const SectionHeader(label: 'Action Kit'),
                         if (fields.isNotEmpty)
-                          GridView.count(
-                            crossAxisCount: 2,
+                          GridView(
                             shrinkWrap: true,
+                            padding: EdgeInsets.zero,
                             physics: const NeverScrollableScrollPhysics(),
-                            mainAxisSpacing: FaroSpace.x3,
-                            crossAxisSpacing: FaroSpace.x3,
-                            childAspectRatio: 2.3,
+                            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 2,
+                              mainAxisSpacing: FaroSpace.x3,
+                              crossAxisSpacing: FaroSpace.x3,
+                              mainAxisExtent: 64,
+                            ),
                             children: [for (final (label, value) in fields) CopyField(label: label, value: value)],
                           ),
                         const SizedBox(height: FaroSpace.x3),
@@ -453,6 +456,13 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> with Single
         ),
         if (active)
           Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: BottomFade(height: MediaQuery.paddingOf(context).bottom + 120),
+          ),
+        if (active)
+          Positioned(
             left: FaroSpace.x4,
             right: FaroSpace.x4,
             bottom: MediaQuery.paddingOf(context).bottom + FaroSpace.x3,
@@ -465,6 +475,7 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> with Single
                     Expanded(
                       child: FaroButton(
                         label: 'Rinnova & Archivia',
+                        dense: true,
                         kind: FaroButtonKind.secondary,
                         icon: LucideIcons.refreshCw,
                         onPressed: _busy ? null : () => _renew(detail),
@@ -476,6 +487,7 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> with Single
                     child: FaroButton(
                       key: _resolveKey,
                       label: card.recurrence == RecurrenceDto.none ? 'Completa & Registra' : 'Disdici & Registra',
+                      dense: card.recurrence != RecurrenceDto.none,
                       kind: FaroButtonKind.success,
                       icon: LucideIcons.badgeCheck,
                       onPressed: _busy ? null : () => _resolve(detail),
