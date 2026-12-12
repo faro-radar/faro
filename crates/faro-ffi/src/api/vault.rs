@@ -7,6 +7,7 @@ use faro_core::engine::action_kit;
 use faro_core::engine::action_window::{evaluate, return_window, warranty_end};
 use faro_core::engine::insights::{asset_timeline_with_current, savings_in_year, suggested_saving};
 use faro_core::engine::search::search;
+use faro_core::imaging::pdf_preview::render_page;
 use faro_core::imaging::receipt_enhancer::{enhance_receipt as enhance, EnhanceOptions};
 use faro_core::storage::repository::ItemFilter;
 use faro_core::{ItemStatus, NewAttachment, NewSaving, SavingsReason};
@@ -243,6 +244,23 @@ pub async fn enhance_receipt(
         contrast_after: result.contrast_after,
         elapsed_millis: started.elapsed().as_secs_f64() * 1_000.0,
         bytes: result.bytes,
+    })
+}
+
+/// Renders page `page` (from 0) of the PDF stored at `path`, longest side
+/// `max_dimension` pixels. Reading and rasterizing happen off the UI thread.
+pub async fn render_pdf_page(
+    path: String,
+    page: u32,
+    max_dimension: u32,
+) -> anyhow::Result<PdfPageDto> {
+    let rendered = render_page(std::fs::read(&path)?, page, max_dimension)?;
+    Ok(PdfPageDto {
+        bytes: rendered.png,
+        width: rendered.width,
+        height: rendered.height,
+        page: rendered.page,
+        page_count: rendered.page_count,
     })
 }
 

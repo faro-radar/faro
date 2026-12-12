@@ -12,6 +12,7 @@
 //! * `storage` — SQLite persistence (`rusqlite`, bundled, WAL, foreign keys).
 //! * `crypto` — Argon2id + AES-256-GCM encrypted vault backups.
 //! * `imaging` — thermal receipt enhancement.
+//! * `documents` — PDF proofs rendered to images.
 
 pub mod crypto;
 pub mod domain;

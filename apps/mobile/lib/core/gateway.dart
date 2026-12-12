@@ -40,6 +40,11 @@ abstract interface class FaroGateway {
   Future<VaultOverview> vault();
   Future<ActionKitDocDto> actionKit(int itemId, ActionKitKindDto kind);
   Future<EnhancedReceiptDto> enhanceReceipt(Uint8List bytes, {int maxDimension = 2000});
+
+  /// One page of the PDF at [path], rendered in Rust ([page] starts at 0).
+  Future<PdfPageDto> pdfPage(String path, int page, {int maxDimension = 2000});
+
+  /// [localPath] and [enhancedPath] are names from `VaultFiles.store`.
   Future<AttachmentDto> addAttachment({
     required int itemId,
     required AttachmentKindDto kind,
@@ -170,6 +175,10 @@ class RustFaroGateway implements FaroGateway {
   @override
   Future<EnhancedReceiptDto> enhanceReceipt(Uint8List bytes, {int maxDimension = 2000}) =>
       vault_api.enhanceReceipt(imageBytes: bytes, maxDimension: maxDimension);
+
+  @override
+  Future<PdfPageDto> pdfPage(String path, int page, {int maxDimension = 2000}) =>
+      vault_api.renderPdfPage(path: path, page: page, maxDimension: maxDimension);
 
   @override
   Future<AttachmentDto> addAttachment({

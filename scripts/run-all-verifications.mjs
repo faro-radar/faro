@@ -199,6 +199,7 @@ const RUST_CATEGORIES = [
   [/^engine::/, 'Motore'],
   [/^storage::/, 'Database SQLite'],
   [/^crypto::/, 'Crittografia'],
+  [/^imaging::pdf/, 'Documenti PDF'],
   [/^imaging::/, 'Scontrini'],
   [/^domain::/, 'Dominio e date'],
 ];
@@ -293,6 +294,7 @@ const BENCHMARKS = {
   'crypto/argon2id_derive_owasp': 'Argon2id: deriva la chiave',
   'search/full_text_500_items': 'Ricerca in 500 schede',
   'imaging/enhance_receipt_720x1280': 'Scontrino 720 × 1280: contrasto',
+  'imaging/render_pdf_page_a4_1600': 'PDF A4 a 1600 pixel: una pagina',
 };
 
 function readCriterion(directory) {

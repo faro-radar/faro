@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:camera/camera.dart';
@@ -10,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/format.dart';
 import '../../core/providers.dart';
+import '../../core/vault_files.dart';
 import '../../design_system/components.dart';
 import '../../design_system/tokens.dart';
 import '../../design_system/typography.dart';
@@ -105,12 +105,8 @@ class _ScanTabState extends ConsumerState<ScanTab> {
     if (picked != null) await _process(picked.bytes, picked.name);
   }
 
-  Future<String> _store(String name, Uint8List bytes) async {
-    final dir = await ref.read(fileServiceProvider).vaultDirectory();
-    final file = File('${dir.path}${Platform.pathSeparator}${DateTime.now().millisecondsSinceEpoch}_$name');
-    await file.writeAsBytes(bytes, flush: true);
-    return file.path;
-  }
+  Future<String> _store(String name, Uint8List bytes) async =>
+      (await ref.read(vaultFilesProvider.future)).store(name, bytes);
 
   Future<void> _saveReceipt() async {
     final original = _original;

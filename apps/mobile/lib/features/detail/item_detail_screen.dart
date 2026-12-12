@@ -1,4 +1,3 @@
-import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -7,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/format.dart';
 import '../../core/providers.dart';
+import '../../core/vault_files.dart';
 import '../../design_system/components.dart';
 import '../../design_system/theme.dart';
 import '../../design_system/tokens.dart';
@@ -153,18 +153,15 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> with Single
     setState(() => _busy = true);
     try {
       final gateway = ref.read(gatewayProvider);
-      final dir = await files.vaultDirectory();
-      final stamp = DateTime.now().millisecondsSinceEpoch;
-      final original = File('${dir.path}${Platform.pathSeparator}${stamp}_${picked.name}');
-      await original.writeAsBytes(picked.bytes, flush: true);
+      final vault = await ref.read(vaultFilesProvider.future);
+      final original = await vault.store(picked.name, picked.bytes);
       final enhanced = await gateway.enhanceReceipt(picked.bytes);
-      final enhancedFile = File('${dir.path}${Platform.pathSeparator}${stamp}_rust.png');
-      await enhancedFile.writeAsBytes(enhanced.bytes, flush: true);
+      final improved = await vault.store('${picked.name.split('.').first}_rust.png', enhanced.bytes);
       await gateway.addAttachment(
         itemId: widget.itemId,
         kind: AttachmentKindDto.receiptScan,
-        localPath: original.path,
-        enhancedPath: enhancedFile.path,
+        localPath: original,
+        enhancedPath: improved,
         label: 'Prova d\'acquisto',
         fileSizeBytes: picked.bytes.length,
       );
@@ -526,22 +523,21 @@ class _InfoChip extends StatelessWidget {
   }
 }
 
-class _AttachmentThumb extends StatelessWidget {
+class _AttachmentThumb extends ConsumerWidget {
   const _AttachmentThumb({required this.attachment});
 
   final AttachmentDto attachment;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final palette = FaroPalette.of(context);
-    final path = attachment.enhancedPath ?? attachment.localPath;
     final isPdf = attachment.kind == AttachmentKindDto.documentPdf;
-    final file = File(path);
+    final file = ref.watch(vaultFilesProvider).value?.resolve(attachment.enhancedPath ?? attachment.localPath);
     return Semantics(
       button: true,
       label: 'Apri ${attachment.label ?? 'allegato'}',
       child: GestureDetector(
-        onTap: () => AttachmentViewer.open(context, path: path, title: attachment.label ?? 'Allegato'),
+        onTap: file == null ? null : () => AttachmentViewer.open(context, file: file, title: attachment.label ?? 'Allegato'),
         child: Container(
           width: 88,
           decoration: BoxDecoration(
@@ -550,7 +546,7 @@ class _AttachmentThumb extends StatelessWidget {
             border: Border.all(color: palette.borderHairline),
           ),
           clipBehavior: Clip.antiAlias,
-          child: isPdf || !file.existsSync()
+          child: isPdf || file == null || !file.existsSync()
               ? Icon(isPdf ? LucideIcons.fileText : LucideIcons.imageOff, color: palette.textSecondary)
               : Image.file(file, fit: BoxFit.cover, cacheWidth: 240),
         ),

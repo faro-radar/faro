@@ -231,6 +231,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ParsedCaptureDto dco_decode_parsed_capture_dto(dynamic raw);
 
   @protected
+  PdfPageDto dco_decode_pdf_page_dto(dynamic raw);
+
+  @protected
   PreferencesDto dco_decode_preferences_dto(dynamic raw);
 
   @protected
@@ -522,6 +525,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ParsedCaptureDto sse_decode_parsed_capture_dto(SseDeserializer deserializer);
+
+  @protected
+  PdfPageDto sse_decode_pdf_page_dto(SseDeserializer deserializer);
 
   @protected
   PreferencesDto sse_decode_preferences_dto(SseDeserializer deserializer);
@@ -890,6 +896,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     ParsedCaptureDto self,
     SseSerializer serializer,
   );
+
+  @protected
+  void sse_encode_pdf_page_dto(PdfPageDto self, SseSerializer serializer);
 
   @protected
   void sse_encode_preferences_dto(

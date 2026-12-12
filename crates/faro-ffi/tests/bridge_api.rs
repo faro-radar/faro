@@ -17,7 +17,7 @@ use faro_ffi::api::settings::{
 use faro_ffi::api::types::{ActionKitKindDto, BucketDto, HorizonStatusDto, SpanKindDto};
 use faro_ffi::api::vault::{
     create_item, enhance_receipt, generate_action_kit, get_item_detail, horizon_snapshot,
-    renew_item, resolve_item, search_vault, snooze_item, vault_overview,
+    render_pdf_page, renew_item, resolve_item, search_vault, snooze_item, vault_overview,
 };
 
 /// FRB async functions do no real awaiting internally: one poll completes them.
@@ -176,4 +176,22 @@ fn bridge_api_end_to_end() {
         block_on(horizon_snapshot(30)).expect("later").today,
         "2027-06-01"
     );
+}
+
+#[test]
+fn pdf_pages_are_rendered_from_disk() {
+    let file = std::env::temp_dir().join(format!("faro-bridge-{}.pdf", std::process::id()));
+    std::fs::write(
+        &file,
+        faro_core::imaging::pdf_preview::synthetic_invoice_pdf(),
+    )
+    .expect("write");
+    let path = file.to_string_lossy().into_owned();
+    let page = block_on(render_pdf_page(path.clone(), 1, 842)).expect("page");
+    assert_eq!((page.width, page.height), (595, 842));
+    assert_eq!((page.page, page.page_count), (1, 2));
+    assert!(page.bytes.starts_with(b"\x89PNG"));
+    assert!(block_on(render_pdf_page(path, 2, 842)).is_err());
+    std::fs::remove_file(&file).expect("clean up");
+    assert!(block_on(render_pdf_page("manca.pdf".into(), 0, 842)).is_err());
 }

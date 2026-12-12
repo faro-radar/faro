@@ -19,7 +19,7 @@ Provalo nel browser, con il motore vero: **[faro-radar.github.io/faro](https://f
 
 - **Finestre d'azione.** Ogni scheda ha una data critica e un preavviso. FARO calcola quando la finestra si apre, quanto ne resta e quanto costa ignorarla, comprese le tariffe promozionali che raddoppiano in silenzio.
 - **Magic Capture.** Scrivi «Fibra Fastweb 24,90€ sale a 39,90€ il 15 novembre preavviso 30gg» e il parser compila la scheda mentre scrivi. Oppure fotografi lo scontrino, o parti da uno dei 28 modelli.
-- **Action Kit.** Codici pronti da copiare e lettere già scritte: disdetta, garanzia legale di 24 mesi, recesso entro 14 giorni, preventivo di rinnovo.
+- **Action Kit.** Prove d'acquisto da ingrandire, anche in PDF, codici pronti da copiare e lettere già scritte: disdetta, garanzia legale di 24 mesi, recesso entro 14 giorni, preventivo di rinnovo.
 - **Storico e Pulse.** Rinnovare archivia il ciclo e mostra quanto è cambiato il prezzo. Pulse anticipa i mesi pesanti e tiene il conto di quanto hai risparmiato.
 - **Tutto sul telefono.** SQLite locale, blocco biometrico, backup cifrati con Argon2id e AES-256-GCM. Nessun account, nessuna telemetria.
 

@@ -14,6 +14,7 @@ use faro_core::engine::action_window::{evaluate, sort_by_urgency, summarize};
 use faro_core::engine::cost_projection::{DEFAULT_PEAK_FACTOR, project_12_months};
 use faro_core::engine::nlp_parser::parse_smart_input;
 use faro_core::engine::search::search;
+use faro_core::imaging::pdf_preview::{render_page, synthetic_invoice_pdf};
 use faro_core::imaging::receipt_enhancer::{
     EnhanceOptions, enhance_receipt, synthetic_faded_receipt,
 };
@@ -126,6 +127,10 @@ fn imaging(c: &mut Criterion) {
     group.sample_size(10);
     group.measurement_time(Duration::from_secs(3));
     let receipt = synthetic_faded_receipt(720, 1_280);
+    let invoice = synthetic_invoice_pdf();
+    group.bench_function("render_pdf_page_a4_1600", |b| {
+        b.iter(|| render_page(black_box(invoice.clone()), 0, 1_600).expect("render"))
+    });
     group.bench_function("enhance_receipt_720x1280", |b| {
         b.iter(|| enhance_receipt(black_box(&receipt), EnhanceOptions::default()))
     });

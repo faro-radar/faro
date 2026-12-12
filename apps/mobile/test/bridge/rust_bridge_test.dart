@@ -1,3 +1,5 @@
+import 'dart:io';
+
 
 import 'package:faro/rust_bridge/api/capture.dart';
 import 'package:faro/rust_bridge/api/engine.dart';
@@ -8,6 +10,7 @@ import 'package:faro/rust_bridge/api/vault.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/native_library.dart';
+import '../support/sample_pdf.dart';
 
 /// These tests execute the generated Dart glue against the real native
 /// `faro_ffi` library: the FFI boundary itself is under test here.
@@ -94,5 +97,21 @@ void main() {
     );
     final restored = await importBackup(json: sealed, passphrase: 'una passphrase lunga');
     expect(restored.items, greaterThanOrEqualTo(12));
+  });
+
+  test('PDF pages are rasterized in Rust, errors included', () async {
+    final folder = await Directory.systemTemp.createTemp('faro_bridge_pdf');
+    addTearDown(() => folder.delete(recursive: true));
+    final invoice = File('${folder.path}/fattura.pdf');
+    await invoice.writeAsBytes(sampleInvoicePdf());
+
+    final page = await renderPdfPage(path: invoice.path, page: 0, maxDimension: 842);
+    expect((page.width, page.height, page.pageCount), (595, 842, 2));
+    expect(page.bytes.take(4), [0x89, 0x50, 0x4E, 0x47], reason: 'PNG signature');
+
+    await expectLater(renderPdfPage(path: invoice.path, page: 7, maxDimension: 842), throwsA(anything));
+    await invoice.writeAsString('non è un PDF');
+    await expectLater(renderPdfPage(path: invoice.path, page: 0, maxDimension: 842), throwsA(anything));
+    await expectLater(renderPdfPage(path: '${folder.path}/manca.pdf', page: 0, maxDimension: 842), throwsA(anything));
   });
 }

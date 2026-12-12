@@ -18,6 +18,7 @@ class FakeFaroGateway implements FaroGateway {
   final EngineFixtures fx;
   PreferencesDto _prefs;
   final List<String> calls = [];
+  final List<AttachmentDto> attachments = [];
   final List<ItemInput> created = [];
   final Map<String, Object?> preferenceWrites = {};
 
@@ -172,8 +173,8 @@ class FakeFaroGateway implements FaroGateway {
     required int fileSizeBytes,
   }) async {
     calls.add('addAttachment:$itemId');
-    return AttachmentDto(
-      id: 1,
+    final attachment = AttachmentDto(
+      id: attachments.length + 1,
       itemId: itemId,
       kind: kind,
       localPath: localPath,
@@ -182,6 +183,14 @@ class FakeFaroGateway implements FaroGateway {
       fileSizeBytes: fileSizeBytes,
       createdAt: '2026-12-12T10:00:00Z',
     );
+    attachments.add(attachment);
+    return attachment;
+  }
+
+  @override
+  Future<PdfPageDto> pdfPage(String path, int page, {int maxDimension = 2000}) async {
+    calls.add('pdfPage:$page');
+    return fx.pdfPages[page];
   }
 
   @override
@@ -298,6 +307,11 @@ class FakeFileService implements FileService {
   final List<String> sharedFiles = [];
   final List<Directory> _created = [];
 
+  /// Returned by the next [pickImage].
+  PickedFile? nextImage;
+
+  Directory? get vault => _created.firstOrNull;
+
   @override
   Future<Directory> vaultDirectory() async {
     final dir = await Directory.systemTemp.createTemp('faro_test_vault');
@@ -323,7 +337,7 @@ class FakeFileService implements FileService {
   Future<PickedFile?> pickBackup() async => null;
 
   @override
-  Future<PickedFile?> pickImage({required bool fromCamera}) async => null;
+  Future<PickedFile?> pickImage({required bool fromCamera}) async => nextImage;
 
   @override
   Future<PickedFile?> pickPdf() async => null;

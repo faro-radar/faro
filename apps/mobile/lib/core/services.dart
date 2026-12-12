@@ -183,7 +183,9 @@ class PlatformFileService implements FileService {
 
   @override
   Future<Directory> vaultDirectory() async {
-    final base = await getApplicationDocumentsDirectory();
+    // Application Support is excluded from iCloud backups (AppDelegate.swift)
+    // and never shows up in the Files app.
+    final base = await getApplicationSupportDirectory();
     final dir = Directory('${base.path}${Platform.pathSeparator}faro_vault');
     if (!dir.existsSync()) await dir.create(recursive: true);
     return dir;

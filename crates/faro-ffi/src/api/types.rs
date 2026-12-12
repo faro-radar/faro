@@ -401,6 +401,16 @@ pub struct EnhancedReceiptDto {
     pub elapsed_millis: f64,
 }
 
+/// One page of a PDF proof, as an opaque PNG.
+#[derive(Debug, Clone, PartialEq)]
+pub struct PdfPageDto {
+    pub bytes: Vec<u8>,
+    pub width: u32,
+    pub height: u32,
+    pub page: u32,
+    pub page_count: u32,
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct HolderDto {
     pub full_name: Option<String>,

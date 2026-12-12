@@ -98,6 +98,18 @@ Future<EnhancedReceiptDto> enhanceReceipt({
   maxDimension: maxDimension,
 );
 
+/// Renders page `page` (from 0) of the PDF stored at `path`, longest side
+/// `max_dimension` pixels. Reading and rasterizing happen off the UI thread.
+Future<PdfPageDto> renderPdfPage({
+  required String path,
+  required int page,
+  required int maxDimension,
+}) => RustLib.instance.api.crateApiVaultRenderPdfPage(
+  path: path,
+  page: page,
+  maxDimension: maxDimension,
+);
+
 Future<AttachmentDto> addAttachment({
   required PlatformInt64 itemId,
   required AttachmentKindDto kind,

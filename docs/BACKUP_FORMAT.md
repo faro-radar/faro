@@ -65,6 +65,6 @@ I campi di ogni scheda corrispondono alla struttura `Item` in [`types.rs`](../cr
 
 ## Cosa resta fuori
 
-Il backup contiene il database, non i file allegati: `attachments` riporta percorso, tipo e nome di foto e PDF, ma non il loro contenuto. Se cambi telefono, copia a parte gli scontrini a cui tieni.
+Il backup contiene il database, non i file allegati: `attachments` riporta nome del file, tipo ed etichetta di foto e PDF, ma non il loro contenuto. Se cambi telefono, copia a parte gli scontrini a cui tieni.
 
 La passphrase non è scritta da nessuna parte. Se la perdi, il backup cifrato non si recupera.

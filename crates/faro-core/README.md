@@ -13,10 +13,11 @@ Il motore di [FARO](https://github.com/faro-radar/faro): tutta la logica, nessun
 | `storage` | SQLite in WAL: migrazioni, repository, dati demo |
 | `crypto::vault_backup` | Argon2id → AES-256-GCM, [formato documentato](../../docs/BACKUP_FORMAT.md) |
 | `imaging::receipt_enhancer` | Contrasto e nitidezza per gli scontrini termici |
+| `imaging::pdf_preview` | Pagine PDF trasformate in immagini, senza componenti di sistema |
 
 Tre regole valgono ovunque: il motore **non legge l'orologio** (`today` è sempre un parametro), il denaro è in **centesimi interi**, e un errore è un `FaroError`, mai un panic.
 
-Le feature `storage`, `crypto` e `imaging` sono attive di default. `faro-wasm` usa solo `crypto`.
+Le feature `storage`, `crypto`, `imaging` e `documents` sono attive di default. `faro-wasm` usa solo `crypto`.
 
 ```bash
 cargo test -p faro-core          # unit, property test e prova end-to-end su SQLite

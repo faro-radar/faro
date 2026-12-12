@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:faro/motion/shader_programs.dart';
 import 'package:flutter/services.dart';
@@ -9,6 +10,7 @@ import 'package:faro/rust_bridge/api/types.dart';
 import 'package:faro/rust_bridge/api/vault.dart';
 
 import 'native_library.dart';
+import 'sample_pdf.dart';
 
 /// The fixed day every widget test lives in.
 final DateTime kTestToday = DateTime(2026, 12, 12);
@@ -27,6 +29,7 @@ class EngineFixtures {
     required this.preferences,
     required this.details,
     required this.kits,
+    required this.pdfPages,
   });
 
   final Map<int, HorizonSnapshot> horizons;
@@ -35,6 +38,9 @@ class EngineFixtures {
   final PreferencesDto preferences;
   final Map<int, ItemDetail> details;
   final Map<(int, ActionKitKindDto), ActionKitDocDto> kits;
+
+  /// The two pages of [sampleInvoicePdf], rasterized by the real engine.
+  final List<PdfPageDto> pdfPages;
 
   static EngineFixtures? _cached;
 
@@ -60,6 +66,13 @@ class EngineFixtures {
         kits[(detail.card.id, kind)] = await generateActionKit(itemId: detail.card.id, kind: kind);
       }
     }
+    final folder = await Directory.systemTemp.createTemp('faro_fixture_pdf');
+    final invoice = File('${folder.path}/fattura.pdf');
+    await invoice.writeAsBytes(sampleInvoicePdf());
+    final pdfPages = [
+      for (final page in const [0, 1]) await renderPdfPage(path: invoice.path, page: page, maxDimension: 800),
+    ];
+    await folder.delete(recursive: true);
     return _cached = EngineFixtures._(
       horizons: horizons,
       pulse: await pulseOverview(),
@@ -67,6 +80,7 @@ class EngineFixtures {
       preferences: await getPreferences(),
       details: details,
       kits: kits,
+      pdfPages: pdfPages,
     );
   }
 
