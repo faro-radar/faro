@@ -1,5 +1,6 @@
 //! Engine lifecycle.
 
+use faro_core::engine::nlp_parser::parse_smart_input;
 use faro_core::storage::repository::Repository;
 
 use crate::api::types::EngineInfo;
@@ -36,6 +37,9 @@ pub async fn init_engine(
         repo.ensure_default_spaces()?;
         false
     };
+    // Builds the parser's rule index now: the first keystroke of Magic Capture
+    // is then as fast as the following ones.
+    parse_smart_input("fibra", today);
     let info = EngineInfo {
         engine_version: faro_core::ENGINE_VERSION.to_owned(),
         schema_version: repo.schema_version()?,

@@ -93,7 +93,9 @@ class _RollingNumberState extends State<RollingNumber> with SingleTickerProvider
 
   @override
   Widget build(BuildContext context) {
-    final style = widget.style.copyWith(fontFeatures: FaroMotionText.tabular);
+    // Measure with the style the Text widgets will really use, inherited
+    // line height included: otherwise columns and glyphs drift apart.
+    final style = DefaultTextStyle.of(context).style.merge(widget.style).copyWith(fontFeatures: FaroMotionText.tabular);
     final painter = TextPainter(
       text: TextSpan(text: '0', style: style),
       textDirection: TextDirection.ltr,
@@ -113,14 +115,18 @@ class _RollingNumberState extends State<RollingNumber> with SingleTickerProvider
             mainAxisSize: MainAxisSize.min,
             children: [
               for (var i = 0; i < _glyphs.length; i++)
-                _to[i] < 0
-                    ? Text(_glyphs[i], style: style)
-                    : _DigitColumn(
-                        position: _position(i),
-                        lineHeight: lineHeight,
-                        width: digitWidth,
-                        style: style,
-                      ),
+                if (_glyphs[i] == ' ')
+                  // A lone space ignores wordSpacing: apply it by hand.
+                  SizedBox(width: digitWidth + (style.wordSpacing ?? 0))
+                else if (_to[i] < 0)
+                  Text(_glyphs[i], style: style)
+                else
+                  _DigitColumn(
+                    position: _position(i),
+                    lineHeight: lineHeight,
+                    width: digitWidth,
+                    style: style,
+                  ),
             ],
           ),
         ),

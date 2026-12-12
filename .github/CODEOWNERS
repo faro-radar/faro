@@ -1,0 +1,8 @@
+# Every change is reviewed by the maintainer; the areas below need extra care.
+*                                   @OnlyG4BB0
+
+# Cryptography, storage and the published verification pipeline
+/crates/faro-core/src/crypto/       @OnlyG4BB0
+/crates/faro-core/src/storage/      @OnlyG4BB0
+/scripts/                           @OnlyG4BB0
+/.github/                           @OnlyG4BB0

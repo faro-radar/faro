@@ -36,8 +36,26 @@ void main() {
       // Mid-flight: columns are travelling, semantics already announce the target.
       expect(find.bySemanticsLabel('€ 39,90'), findsOneWidget);
       await pumpFrames(tester, const Duration(milliseconds: 1500));
-      final digits = tester.widgetList<Text>(find.byType(Text)).map((t) => t.data).toList();
-      expect(digits, containsAll(['€', ' ', ',']));
+      final glyphs = tester.widgetList<Text>(find.byType(Text)).map((t) => t.data).toList();
+      expect(glyphs, containsAll(['€', ',']));
+      // Settled: each column shows exactly its digit of 39,90.
+      final lineHeight = tester.getSize(find.byType(RollingNumber)).height;
+      final columns = find.descendant(of: find.byType(RollingNumber), matching: find.byType(Transform));
+      final shown = tester.widgetList<Transform>(columns).map((t) => -t.transform.getTranslation().y / lineHeight).toList();
+      expect(shown, hasLength(4));
+      for (final (index, digit) in [3, 9, 9, 0].indexed) {
+        expect(shown[index], closeTo(digit, 0.01));
+      }
+    });
+
+    testWidgets('tightens the space after the euro sign', (tester) async {
+      Future<double> widthWith(double? wordSpacing) async {
+        await pumpThemed(tester, RollingNumber(text: '€ 5', style: TextStyle(fontSize: 20, wordSpacing: wordSpacing)));
+        return tester.getSize(find.byType(RollingNumber)).width;
+      }
+
+      final loose = await widthWith(null);
+      expect(await widthWith(-6), closeTo(loose - 6, 0.01));
     });
 
     testWidgets('uses tabular figures for stable width', (tester) async {

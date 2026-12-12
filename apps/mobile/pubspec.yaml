@@ -46,6 +46,10 @@ flutter:
     - shaders/scanner_reticle.frag
     - shaders/savings_ripple.frag
 
+  assets:
+    - assets/fonts/OFL-PlusJakartaSans.txt
+    - assets/fonts/OFL-JetBrainsMono.txt
+
   # Fonts are bundled (SIL OFL 1.1, see assets/fonts): zero runtime network requests.
   fonts:
     - family: PlusJakartaSans

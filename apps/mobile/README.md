@@ -1,17 +1,21 @@
-# faro
+# App FARO per iOS e Android
 
-FARO - Radar privato delle scadenze. Rust core + Flutter Impeller.
+Flutter con Impeller, quattro shader GLSL e il motore Rust `faro-core` chiamato in forma nativa.
 
-## Getting Started
+```bash
+flutter pub get
+flutter run
+```
 
-This project is a starting point for a Flutter application.
+Prerequisiti, test, firma e pubblicazione sono in [docs/MOBILE.md](../../docs/MOBILE.md).
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+| Cartella | Contenuto |
+| --- | --- |
+| `lib/design_system` | Token dei due temi, tipografia, componenti |
+| `lib/motion` | Molle, shader, swipe, mazzi, contatore, grafici, tenda biometrica |
+| `lib/features` | Una cartella per schermata |
+| `lib/core` | Accesso al motore, servizi di piattaforma, provider |
+| `lib/rust_bridge` | Binding generati da flutter_rust_bridge: non modificarli a mano |
+| `rust_builder` | Plugin che compila `crates/faro-ffi` durante la build |
+| `shaders` | I quattro `.frag`; `horizon_radar.frag` è anche lo sfondo della landing |
+| `tool` | Generatore delle icone e delle schermate |

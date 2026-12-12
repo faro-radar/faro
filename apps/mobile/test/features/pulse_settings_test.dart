@@ -99,4 +99,12 @@ void main() {
     addTearDown(container.dispose);
     expect(await container.read(biometricLockProvider.future), isTrue);
   });
+
+  testWidgets('open source licences are one tap away', (tester) async {
+    await pumpFaroApp(tester, fx, location: '/settings');
+    await revealCentered(tester, find.text('Licenze open source'));
+    await tester.tap(find.text('Licenze open source'));
+    await pumpFrames(tester, const Duration(milliseconds: 600));
+    expect(find.byType(LicensePage), findsOneWidget);
+  });
 }

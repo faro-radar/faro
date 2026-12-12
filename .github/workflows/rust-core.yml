@@ -1,0 +1,62 @@
+name: rust-core
+
+on:
+  push:
+    branches: [main]
+    paths: [crates/**, Cargo.*, rust-toolchain.toml, .config/**, .github/workflows/rust-core.yml]
+  pull_request:
+    paths: [crates/**, Cargo.*, rust-toolchain.toml, .config/**, .github/workflows/rust-core.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: fmt, clippy, test e proptest
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain da rust-toolchain.toml
+        run: rustup toolchain install && rustc --version
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Formattazione
+        run: cargo fmt --all --check
+      - name: Clippy, zero avvisi
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Unit test, property test, bridge FFI e facciata WASM
+        run: cargo test --workspace
+
+  wasm:
+    name: faro-core in WebAssembly
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
+        with:
+          tool: wasm-pack@0.15.1
+      - name: wasm-pack build
+        working-directory: apps/landing
+        run: npm run wasm
+      - name: Peso del modulo
+        working-directory: apps/landing/src/wasm
+        run: |
+          raw=$(stat -c%s faro_wasm_bg.wasm)
+          gzip=$(gzip -9 -c faro_wasm_bg.wasm | wc -c)
+          echo "### faro_wasm_bg.wasm" >> "$GITHUB_STEP_SUMMARY"
+          echo "$raw byte, $gzip con gzip" >> "$GITHUB_STEP_SUMMARY"

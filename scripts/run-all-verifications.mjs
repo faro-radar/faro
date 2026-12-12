@@ -415,6 +415,7 @@ async function flutter() {
   const native = await run('cargo-build-ffi', 'cargo', ['build', '-p', 'faro-ffi'], { quiet: true });
   const get = await run('flutter-pub-get', 'flutter', ['pub', 'get', '--enforce-lockfile'], { cwd: MOBILE, quiet: true });
   const analyze = await run('flutter-analyze', 'flutter', ['analyze', '--no-pub'], { cwd: MOBILE });
+  const shaders = await run('check-shaders', 'node', ['scripts/check-shaders.mjs']);
   const test = await run('flutter-test', 'flutter', ['test', '--no-pub', '--machine'], {
     cwd: MOBILE,
     quiet: true,
@@ -432,6 +433,7 @@ async function flutter() {
       check('Libreria nativa per i test', 'cargo build -p faro-ffi', native, native.code === 0 ? 'I test Flutter chiamano il vero motore Rust' : lastLines(native.output)),
       check('Dipendenze bloccate', 'flutter pub get --enforce-lockfile', get, get.code === 0 ? 'pubspec.lock rispettato' : lastLines(get.output)),
       check('Analisi statica', 'flutter analyze', analyze, analyze.code === 0 ? 'Nessun problema' : lastLines(analyze.output)),
+      check('Shader GLSL compilati da Impeller', 'node scripts/check-shaders.mjs', shaders, lastLines(shaders.output, 1)),
       {
         ...check('Suite completa', 'flutter test --machine', test, ''),
         status: test.code === 0 && tests.length > 0 ? 'passed' : 'failed',

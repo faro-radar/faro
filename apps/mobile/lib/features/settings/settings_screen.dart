@@ -313,6 +313,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                 ]),
                 const SectionHeader(label: 'Motore'),
+                _Group(children: [
+                  ListTile(
+                    leading: const Icon(LucideIcons.scrollText),
+                    title: const Text('Licenze open source'),
+                    onTap: () => showLicensePage(
+                      context: context,
+                      applicationName: 'FARO',
+                      applicationVersion: ref.read(gatewayProvider).engineVersion(),
+                    ),
+                  ),
+                ]),
+                const SizedBox(height: FaroSpace.x4),
                 Text(
                   'faro-core ${ref.read(gatewayProvider).engineVersion()} · Rust + SQLite (WAL) via flutter_rust_bridge 2.13 · Impeller',
                   style: FaroType.number(size: 11, color: palette.textSecondary),

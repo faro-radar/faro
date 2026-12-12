@@ -5,7 +5,7 @@ import { MANIFESTO_URL, ORG, ORG_URL, REPO_URL, SECURITY_URL } from '../lib/link
 const PRINCIPLES = [
   { title: 'I tuoi dati restano tuoi', text: 'Database sul telefono, nessun account, nessuna telemetria. Se spariamo domani, la tua app funziona uguale.' },
   { title: 'Niente abbonamento per ricordarti degli abbonamenti', text: 'FARO non ti farà mai pagare ogni mese per avvisarti che stai pagando ogni mese.' },
-  { title: 'Uscire deve essere facile come entrare', text: 'Esporti tutto quando vuoi, in un formato documentato. Con la tua passphrase, non con il nostro permesso.' },
+  { title: 'Uscire deve essere facile come entrare', text: 'Esporti il tuo archivio quando vuoi, in un formato documentato. Con la tua passphrase, non con il nostro permesso.' },
   { title: 'Ti diciamo quando agire, non quando allarmarti', text: 'Un avviso quando la finestra si apre, uno a metà, uno il giorno prima. Poi silenzio.' },
 ];
 

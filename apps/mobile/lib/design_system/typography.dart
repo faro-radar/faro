@@ -30,6 +30,8 @@ abstract final class FaroType {
         height: 1.1,
         fontWeight: weight,
         letterSpacing: letterSpacing,
+        // The space after the euro sign is a full monospace cell: tighten it.
+        wordSpacing: size * -0.33,
         color: color,
         fontFeatures: tabular,
       );
