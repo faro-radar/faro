@@ -10,7 +10,7 @@ Pod::Spec.new do |s|
 FARO Rust engine (faro-ffi) built with cargokit.
                        DESC
   s.homepage         = 'https://github.com/faro-radar/faro'
-  s.license          = { :type => 'MIT OR Apache-2.0' }
+  s.license          = { :type => 'MIT' }
   s.author           = { 'FARO contributors' => 'https://github.com/faro-radar' }
 
   # This will ensure the source files in Classes/ are included in the native

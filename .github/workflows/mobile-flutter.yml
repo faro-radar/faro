@@ -55,8 +55,11 @@ jobs:
           (cd apps/mobile && flutter_rust_bridge_codegen generate)
           git diff --exit-code -- apps/mobile/lib/rust_bridge crates/faro-ffi/src/frb_generated.rs
 
+  # Full device builds: long, and started by hand from the Actions tab
+  # ("Run workflow") before a release.
   android:
     name: APK Android di debug
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -87,6 +90,7 @@ jobs:
 
   ios:
     name: Compilazione iOS senza firma
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-latest
     timeout-minutes: 60
     steps:
