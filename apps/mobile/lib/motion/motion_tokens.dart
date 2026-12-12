@@ -44,6 +44,11 @@ class FaroMotion {
     'odometer': odometer,
   };
 
+  /// Spring from [from] to [to] that keeps the gesture [velocity] and rests
+  /// exactly on the target, so settled content is never left at scale 0.9999.
+  static SpringSimulation spring(SpringDescription description, double from, double to, [double velocity = 0]) =>
+      SpringSimulation(description, from, to, velocity, snapToEnd: true);
+
   /// Damping ratio ζ = c / (2·√(k·m)); < 1 means a little overshoot.
   static double dampingRatio(SpringDescription s) =>
       s.damping / (2 * _sqrt(s.stiffness * s.mass));

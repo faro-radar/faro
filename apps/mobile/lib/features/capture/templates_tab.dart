@@ -71,7 +71,7 @@ class _TemplatesTabState extends ConsumerState<TemplatesTab> {
           ),
         ),
         const SizedBox(height: FaroSpace.x3),
-        Text('${visible.length} template', style: FaroType.overline(palette.textMuted)),
+        Text('${visible.length} TEMPLATE', style: FaroType.overline(palette.textSecondary)),
         const SizedBox(height: FaroSpace.x2),
         GridView.builder(
           shrinkWrap: true,
@@ -117,7 +117,7 @@ class _TemplatesTabState extends ConsumerState<TemplatesTab> {
                           child: Icon(FaroIcons.named(bp.icon), size: 16, color: accent),
                         ),
                         const Spacer(),
-                        Text('${bp.noticePeriodDays} gg', style: FaroType.number(size: 11, color: palette.textMuted)),
+                        Text('${bp.noticePeriodDays} gg', style: FaroType.number(size: 11, color: palette.textSecondary)),
                       ],
                     ),
                     const SizedBox(height: FaroSpace.x2),

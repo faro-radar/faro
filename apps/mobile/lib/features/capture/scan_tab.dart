@@ -400,12 +400,12 @@ class _BeforeAfter extends StatelessWidget {
               Positioned(
                 left: FaroSpace.x3,
                 top: FaroSpace.x3,
-                child: _Tag(label: 'Dopo · Rust', color: palette.beaconGold),
+                child: _Tag(label: 'Dopo · Rust', color: FaroPalette.obsidianStudio.beaconGold),
               ),
             Positioned(
               right: FaroSpace.x3,
               top: FaroSpace.x3,
-              child: _Tag(label: 'Prima', color: palette.textSecondary),
+              child: _Tag(label: 'Prima', color: FaroPalette.obsidianStudio.textPrimary),
             ),
           ],
         ),

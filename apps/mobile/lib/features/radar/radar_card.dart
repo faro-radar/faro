@@ -97,7 +97,7 @@ class RadarCard extends StatelessWidget {
                         card.headline,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: text.bodySmall?.copyWith(color: status, fontWeight: FontWeight.w600),
+                        style: text.bodySmall?.copyWith(color: palette.ink(status), fontWeight: FontWeight.w600),
                       ),
                     ),
                   ],
@@ -167,11 +167,11 @@ class _Countdown extends StatelessWidget {
       children: [
         Text(
           days.abs().toString(),
-          style: FaroType.number(size: 22, weight: FontWeight.w700, color: color, letterSpacing: -0.6),
+          style: FaroType.number(size: 22, weight: FontWeight.w700, color: palette.ink(color), letterSpacing: -0.6),
         ),
         Text(
           expired ? 'gg fa' : (days == 1 ? 'giorno' : 'giorni'),
-          style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, letterSpacing: 0.4, color: palette.textMuted),
+          style: TextStyle(fontSize: 10, fontWeight: FontWeight.w700, letterSpacing: 0.4, color: palette.textSecondary),
         ),
       ],
     );
@@ -198,7 +198,7 @@ class _Badge extends StatelessWidget {
         children: [
           Icon(icon, size: 12, color: color),
           const SizedBox(width: 4),
-          Text(label, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: color)),
+          Text(label, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: FaroPalette.of(context).ink(color))),
         ],
       ),
     );

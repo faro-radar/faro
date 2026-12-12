@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 
-import 'package:flutter/physics.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
@@ -55,7 +54,7 @@ class WalletCardStackState extends State<WalletCardStack> with SingleTickerProvi
     if (MotionScope.reduceMotion(context)) {
       _fan.value = target;
     } else {
-      _fan.animateWith(SpringSimulation(FaroMotion.fluid, _fan.value, target, _fan.velocity));
+      _fan.animateWith(FaroMotion.spring(FaroMotion.fluid, _fan.value, target, _fan.velocity));
     }
   }
 

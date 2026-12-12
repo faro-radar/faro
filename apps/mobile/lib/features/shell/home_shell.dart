@@ -62,14 +62,19 @@ class _HomeShellState extends ConsumerState<HomeShell> {
               right: FaroSpace.x4,
               bottom: bottom + FaroSpace.x3,
               height: _dockHeight,
-              child: GlassPanel(
-                borderRadius: FaroRadius.pill,
-                child: Row(
-                  children: [
-                    for (var i = 0; i < 2; i++) Expanded(child: _DockItem(index: i, shell: widget.shell, icon: _tabs[i].$1, label: _tabs[i].$2)),
-                    const SizedBox(width: _fabSize + FaroSpace.x4),
-                    for (var i = 2; i < 4; i++) Expanded(child: _DockItem(index: i, shell: widget.shell, icon: _tabs[i].$1, label: _tabs[i].$2)),
-                  ],
+              // Opaque to touches: a tap between two tabs must never reach the
+              // card scrolling underneath the glass.
+              child: Listener(
+                behavior: HitTestBehavior.opaque,
+                child: GlassPanel(
+                  borderRadius: FaroRadius.pill,
+                  child: Row(
+                    children: [
+                      for (var i = 0; i < 2; i++) Expanded(child: _DockItem(index: i, shell: widget.shell, icon: _tabs[i].$1, label: _tabs[i].$2)),
+                      const SizedBox(width: _fabSize + FaroSpace.x4),
+                      for (var i = 2; i < 4; i++) Expanded(child: _DockItem(index: i, shell: widget.shell, icon: _tabs[i].$1, label: _tabs[i].$2)),
+                    ],
+                  ),
                 ),
               ),
             ),

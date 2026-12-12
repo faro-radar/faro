@@ -1,3 +1,5 @@
+import 'package:faro/design_system/tokens.dart';
+import 'package:faro/features/capture/capture_sheet.dart';
 import 'package:faro/motion/rolling_number.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,31 +11,89 @@ void main() {
   late EngineFixtures fx;
   setUpAll(() async => fx = await EngineFixtures.load());
 
-  for (final location in ['/radar', '/vault', '/pulse', '/settings']) {
-    testWidgets('$location meets tap-target and labelling guidelines', (tester) async {
-      final handle = tester.ensureSemantics();
-      await pumpFaroApp(tester, fx, location: location);
-      await pumpFrames(tester, const Duration(milliseconds: 900));
-      await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
-      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-      handle.dispose();
+  /// Apple HIG 44 pt targets, labelled controls and WCAG AA text contrast.
+  Future<void> expectAccessible(WidgetTester tester) async {
+    await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    await expectLater(tester, meetsGuideline(textContrastGuideline));
+  }
+
+  for (final (theme, name) in [('dark', 'Obsidian Studio'), ('light', 'Warm Alabaster')]) {
+    group(name, () {
+      for (final location in ['/radar', '/vault', '/pulse', '/settings', '/item', '/onboarding']) {
+        testWidgets('$location: 44 pt targets, labels and WCAG AA contrast', (tester) async {
+          final handle = tester.ensureSemantics();
+          await pumpFaroApp(
+            tester,
+            fx,
+            location: location == '/item' ? '/item/${fx.cardByTitle('Fibra Fastweb').id}' : location,
+            preferences: copyPreferences(fx.preferences, onboardingCompleted: location != '/onboarding', theme: theme),
+          );
+          await pumpFrames(tester, const Duration(milliseconds: 1200));
+          if (location == '/pulse') {
+            // Keep the next section header from being cut by the screen edge.
+            await tester.drag(find.byType(Scrollable).first, const Offset(0, -120));
+            await pumpFrames(tester, const Duration(milliseconds: 400));
+          }
+          await expectAccessible(tester);
+          handle.dispose();
+        });
+      }
+
+      testWidgets('Magic Capture: 44 pt targets, labels and WCAG AA contrast on every tab', (tester) async {
+        final handle = tester.ensureSemantics();
+        await pumpFaroApp(tester, fx, preferences: copyPreferences(fx.preferences, onboardingCompleted: true, theme: theme));
+        await tester.tap(find.bySemanticsLabel('Apri Magic Capture'));
+        await pumpFrames(tester, const Duration(milliseconds: 900));
+        await expectAccessible(tester);
+        await tester.enterText(find.byType(TextField).first, 'Fibra Fastweb 24,90€ sale a 39,90€ il 15 novembre preavviso 30gg');
+        await pumpFrames(tester, const Duration(milliseconds: 900));
+        await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        // Chips, preview and buttons. The input itself mixes several highlight
+        // tints, which the histogram heuristic cannot separate: its colours are
+        // covered by the ink table below.
+        final results = find.descendant(of: find.byType(WriteTab), matching: find.byType(Text)).hitTestable();
+        expect(results.evaluate().length, greaterThan(10));
+        await expectLater(tester, meetsGuideline(CustomMinimumContrastGuideline(finder: results)));
+        for (final tab in ['Scansiona', 'Template']) {
+          await tester.tap(find.text(tab));
+          await pumpFrames(tester, const Duration(milliseconds: 900));
+          await expectAccessible(tester);
+        }
+        handle.dispose();
+      });
     });
   }
 
-  testWidgets('radar text meets WCAG contrast in Obsidian Studio', (tester) async {
-    final handle = tester.ensureSemantics();
-    await pumpFaroApp(tester, fx);
-    await pumpFrames(tester, const Duration(milliseconds: 900));
-    await expectLater(tester, meetsGuideline(textContrastGuideline));
-    handle.dispose();
-  });
-
-  testWidgets('radar text meets WCAG contrast in Warm Alabaster', (tester) async {
-    final handle = tester.ensureSemantics();
-    await pumpFaroApp(tester, fx, preferences: copyPreferences(fx.preferences, onboardingCompleted: true, theme: 'light'));
-    await pumpFrames(tester, const Duration(milliseconds: 900));
-    await expectLater(tester, meetsGuideline(textContrastGuideline));
-    handle.dispose();
+  test('every accent has a text-safe ink on every surface of both themes', () {
+    for (final palette in [FaroPalette.obsidianStudio, FaroPalette.warmAlabaster]) {
+      final accents = {
+        'beaconGold': palette.beaconGold,
+        'statusCalm': palette.statusCalm,
+        'statusApproaching': palette.statusApproaching,
+        'statusActionWindow': palette.statusActionWindow,
+        'statusUrgent': palette.statusUrgent,
+        'identity': FaroCategoryColors.identity,
+        'warranty': FaroCategoryColors.warranty,
+        'subscription': FaroCategoryColors.subscription,
+        'contract': FaroCategoryColors.contract,
+        'vehicle': FaroCategoryColors.vehicle,
+        'home': FaroCategoryColors.home,
+        'health': FaroCategoryColors.health,
+      };
+      for (final MapEntry(key: name, value: accent) in accents.entries) {
+        for (final surface in [palette.bgPrimary, palette.bgElevated1, palette.bgElevated2, palette.tintedSurface(accent)]) {
+          expect(contrastRatio(palette.ink(accent), surface), greaterThanOrEqualTo(4.5), reason: '$name on $surface (dark: ${palette.isDark})');
+        }
+      }
+      for (final surface in [palette.bgPrimary, palette.bgElevated1, palette.bgElevated2]) {
+        expect(contrastRatio(palette.textPrimary, surface), greaterThanOrEqualTo(7), reason: 'primary text is AAA');
+        expect(contrastRatio(palette.textSecondary, surface), greaterThanOrEqualTo(4.5));
+      }
+      expect(contrastRatio(kInkOnGold, palette.beaconGold), greaterThanOrEqualTo(4.5));
+      expect(contrastRatio(kInkOnEmerald, palette.statusCalm), greaterThanOrEqualTo(4.5));
+    }
   });
 
   testWidgets('OS reduced motion turns odometers into instant updates', (tester) async {
@@ -44,11 +104,13 @@ void main() {
         data: const MediaQueryData(disableAnimations: true),
         child: Directionality(
           textDirection: TextDirection.ltr,
-          child: StatefulBuilder(
-            builder: (context, setState) {
-              set = setState;
-              return RollingNumber(text: text, style: const TextStyle(fontSize: 20));
-            },
+          child: Center(
+            child: StatefulBuilder(
+              builder: (context, setState) {
+                set = setState;
+                return RollingNumber(text: text, style: const TextStyle(fontSize: 20));
+              },
+            ),
           ),
         ),
       ),

@@ -1,4 +1,5 @@
 import 'package:faro/features/capture/capture_sheet.dart';
+import 'package:faro/features/capture/item_form.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -74,6 +75,9 @@ void main() {
     await tester.tap(find.text('RCA Auto'));
     await pumpFrames(tester, const Duration(milliseconds: 900));
     expect(find.text('Nuova scadenza'), findsOneWidget);
-    expect(find.textContaining('art. 170-bis CAP'), findsOneWidget);
+    expect(
+      find.descendant(of: find.byType(ItemFormSheet), matching: find.textContaining('art. 170-bis CAP')),
+      findsOneWidget,
+    );
   });
 }

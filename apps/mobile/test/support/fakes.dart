@@ -296,9 +296,22 @@ class FakeSecureStore implements SecureStore {
 class FakeFileService implements FileService {
   final List<String> sharedTexts = [];
   final List<String> sharedFiles = [];
+  final List<Directory> _created = [];
 
   @override
-  Future<Directory> vaultDirectory() async => Directory.systemTemp.createTemp('faro_test_vault');
+  Future<Directory> vaultDirectory() async {
+    final dir = await Directory.systemTemp.createTemp('faro_test_vault');
+    _created.add(dir);
+    return dir;
+  }
+
+  /// Deletes the temporary folders handed out by [vaultDirectory].
+  void cleanUp() {
+    for (final dir in _created) {
+      if (dir.existsSync()) dir.deleteSync(recursive: true);
+    }
+    _created.clear();
+  }
 
   @override
   Future<void> shareText(String text, {String? subject}) async => sharedTexts.add(text);

@@ -35,7 +35,7 @@ class _RollingNumberState extends State<RollingNumber> with SingleTickerProvider
   late List<double> _from;
   late List<double> _to;
   late String _glyphs;
-  static final _spring = SpringSimulation(FaroMotion.odometer, 0, 1, 0);
+  static final _spring = FaroMotion.spring(FaroMotion.odometer, 0, 1, 0);
 
   @override
   void initState() {

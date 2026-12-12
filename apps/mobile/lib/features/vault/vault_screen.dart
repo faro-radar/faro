@@ -127,7 +127,7 @@ class _VaultScreenState extends ConsumerState<VaultScreen> {
           sliver: SliverToBoxAdapter(
             child: SectionHeader(
               label: 'Risultati',
-              trailing: Text('${cards.length}', style: FaroType.number(size: 12, color: palette.textMuted)),
+              trailing: Text('${cards.length}', style: FaroType.number(size: 12, color: palette.textSecondary)),
             ),
           ),
         ),
@@ -239,23 +239,28 @@ class _ViewToggle extends StatelessWidget {
           selected: view == v,
           label: label,
           child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
             onTap: () {
               Haptics.selection(context);
               onChanged(v);
             },
-            child: Container(
-              width: 44,
-              height: 36,
-              decoration: BoxDecoration(
-                color: view == v ? palette.bgElevated1 : Colors.transparent,
-                borderRadius: BorderRadius.circular(FaroRadius.pill),
+            child: SizedBox.square(
+              dimension: kFaroMinTouchTarget,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: view == v ? palette.bgElevated1 : Colors.transparent,
+                    borderRadius: BorderRadius.circular(FaroRadius.pill),
+                  ),
+                  child: Icon(icon, size: 18, color: view == v ? palette.textPrimary : palette.textSecondary),
+                ),
               ),
-              child: Icon(icon, size: 18, color: view == v ? palette.textPrimary : palette.textMuted),
             ),
           ),
         );
     return Container(
-      padding: const EdgeInsets.all(3),
+      padding: const EdgeInsets.symmetric(horizontal: 4),
       decoration: BoxDecoration(color: palette.bgElevated2, borderRadius: BorderRadius.circular(FaroRadius.pill)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -404,7 +409,7 @@ class _WalletPass extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text('SCADENZA', style: FaroType.overline(palette.textMuted)),
+                Text('SCADENZA', style: FaroType.overline(palette.textSecondary)),
                 const SizedBox(height: 4),
                 Text(FaroFormat.shortDate(card.dueDate), style: FaroType.number(size: 14, color: palette.statusColor(card.status))),
               ],

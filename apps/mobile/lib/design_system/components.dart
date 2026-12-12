@@ -166,7 +166,7 @@ class StatusPill extends StatelessWidget {
         children: [
           Container(width: 6, height: 6, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
           const SizedBox(width: 6),
-          Text(label, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: color, letterSpacing: 0.2)),
+          Text(label, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: palette.ink(color), letterSpacing: 0.2)),
         ],
       ),
     );
@@ -189,7 +189,7 @@ class SectionHeader extends StatelessWidget {
           Expanded(
             child: Semantics(
               header: true,
-              child: Text(label.toUpperCase(), style: FaroType.overline(palette.textMuted)),
+              child: Text(label.toUpperCase(), style: FaroType.overline(palette.textSecondary)),
             ),
           ),
           ?trailing,
@@ -221,9 +221,9 @@ class FaroButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = FaroPalette.of(context);
     final (bg, fg, border) = switch (kind) {
-      FaroButtonKind.primary => (palette.beaconGold, palette.isDark ? const Color(0xFF1A1206) : Colors.white, null),
-      FaroButtonKind.success => (palette.statusCalm, palette.isDark ? const Color(0xFF04140E) : Colors.white, null),
-      FaroButtonKind.danger => (palette.statusUrgent.withValues(alpha: 0.12), palette.statusUrgent, palette.statusUrgent.withValues(alpha: 0.4)),
+      FaroButtonKind.primary => (palette.beaconGold, kInkOnGold, null),
+      FaroButtonKind.success => (palette.statusCalm, kInkOnEmerald, null),
+      FaroButtonKind.danger => (palette.statusUrgent.withValues(alpha: 0.12), palette.ink(palette.statusUrgent), palette.statusUrgent.withValues(alpha: 0.4)),
       FaroButtonKind.secondary => (palette.bgElevated2, palette.textPrimary, palette.borderHairline),
       FaroButtonKind.quiet => (Colors.transparent, palette.textSecondary, null),
     };
@@ -305,12 +305,12 @@ class _CopyFieldState extends State<CopyField> {
           children: [
             Row(
               children: [
-                Expanded(child: Text(widget.label, style: FaroType.overline(palette.textMuted))),
+                Expanded(child: Text(widget.label, style: FaroType.overline(palette.textSecondary))),
                 AnimatedSwitcher(
                   duration: const Duration(milliseconds: 220),
                   transitionBuilder: (child, animation) => ScaleTransition(scale: animation, child: child),
                   child: _copied
-                      ? Text('Copiato', key: const ValueKey('ok'), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: palette.statusCalm))
+                      ? Text('Copiato', key: const ValueKey('ok'), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: palette.ink(palette.statusCalm)))
                       : Icon(LucideIcons.copy, key: const ValueKey('copy'), size: 14, color: palette.textSecondary),
                 ),
               ],

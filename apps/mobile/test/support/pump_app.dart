@@ -70,6 +70,7 @@ Future<TestHarness> pumpFaroApp(
     FakeFaroGateway(fx, preferences: preferences ?? copyPreferences(fx.preferences, onboardingCompleted: true)),
   );
   recordHaptics(tester, harness.haptics);
+  addTearDown(harness.files.cleanUp);
   await tester.pumpWidget(
     ProviderScope(
       overrides: harness.overrides,
@@ -108,6 +109,23 @@ Future<void> pumpThemed(
 Future<void> pumpFrames(WidgetTester tester, Duration duration) async {
   final steps = (duration.inMilliseconds / 16).ceil();
   for (var i = 0; i < steps; i++) {
+    await tester.pump(const Duration(milliseconds: 16));
+  }
+}
+
+/// Scrolls until [finder] is built, then centres it in the viewport so the
+/// pinned header and the floating dock cannot cover it when tapped.
+Future<void> revealCentered(WidgetTester tester, Finder finder) async {
+  await tester.scrollUntilVisible(finder, 200, scrollable: find.byType(Scrollable).first);
+  await Scrollable.ensureVisible(tester.element(finder), alignment: 0.5);
+  await pumpFrames(tester, const Duration(milliseconds: 200));
+}
+
+/// Lets real file I/O started by the app finish: alternates between the real
+/// event loop and test frames until [done] holds (or 5 seconds pass).
+Future<void> pumpRealIo(WidgetTester tester, bool Function() done) async {
+  for (var i = 0; i < 100 && !done(); i++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
     await tester.pump(const Duration(milliseconds: 16));
   }
 }

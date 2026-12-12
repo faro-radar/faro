@@ -167,7 +167,7 @@ class HeavyMonthsPainter extends CustomPainter {
           style: TextStyle(
             fontSize: 10,
             fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-            color: isSelected ? palette.textPrimary : palette.textMuted,
+            color: isSelected ? palette.textPrimary : palette.textSecondary,
           ),
         ),
         textDirection: TextDirection.ltr,

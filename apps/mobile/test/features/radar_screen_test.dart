@@ -81,8 +81,7 @@ void main() {
 
   testWidgets('tapping a card opens the detail with a Hero flight', (tester) async {
     await pumpFaroApp(tester, fx);
-    await tester.scrollUntilVisible(find.text('Fibra Fastweb'), 200, scrollable: find.byType(Scrollable).first);
-    await pumpFrames(tester, const Duration(milliseconds: 200));
+    await revealCentered(tester, find.text('Fibra Fastweb'));
     await tester.tap(find.text('Fibra Fastweb'));
     await pumpFrames(tester, const Duration(milliseconds: 800));
     expect(find.text('Promo Cliff: da € 24,90 a € 39,90 il ${fx.cardByTitle('Fibra Fastweb').dueLabel} · € 180,00 l\'anno se non agisci'), findsOneWidget);

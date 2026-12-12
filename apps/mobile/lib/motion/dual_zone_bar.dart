@@ -1,6 +1,5 @@
 import 'dart:math' as math;
 
-import 'package:flutter/physics.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../design_system/tokens.dart';
@@ -46,7 +45,7 @@ class _DualZoneProgressBarState extends State<DualZoneProgressBar> with TickerPr
     if (MotionScope.reduceMotion(context)) {
       _fill.value = widget.progress;
     } else {
-      _fill.animateWith(SpringSimulation(FaroMotion.pop, 0, widget.progress.clamp(0, 1), 0));
+      _fill.animateWith(FaroMotion.spring(FaroMotion.pop, 0, widget.progress.clamp(0, 1), 0));
       _pulse.repeat();
     }
   }
@@ -59,7 +58,7 @@ class _DualZoneProgressBarState extends State<DualZoneProgressBar> with TickerPr
         _fill.value = widget.progress;
       } else {
         _fill.animateWith(
-          SpringSimulation(FaroMotion.fluid, _fill.value, widget.progress.clamp(0, 1), _fill.velocity),
+          FaroMotion.spring(FaroMotion.fluid, _fill.value, widget.progress.clamp(0, 1), _fill.velocity),
         );
       }
     }

@@ -56,7 +56,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               padding: const EdgeInsets.symmetric(horizontal: FaroSpace.x4, vertical: FaroSpace.x2),
               child: Row(
                 children: [
-                  Text('FARO', style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 6, color: palette.beaconGold)),
+                  Text('FARO', style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 6, color: palette.ink(palette.beaconGold))),
                   const Spacer(),
                   TextButton(onPressed: () => _finish(keepDemo: true), child: const Text('Salta')),
                 ],
@@ -212,9 +212,9 @@ class _PromoCliffDemo extends StatelessWidget {
               const SizedBox(width: FaroSpace.x2),
               Icon(LucideIcons.arrowRight, size: 16, color: color),
               const SizedBox(width: FaroSpace.x2),
-              Text(FaroFormat.money(3990), style: TextStyle(fontFamily: 'JetBrainsMono', color: color, fontWeight: FontWeight.w700)),
+              Text(FaroFormat.money(3990), style: TextStyle(fontFamily: 'JetBrainsMono', color: palette.ink(color), fontWeight: FontWeight.w700)),
               const Spacer(),
-              Text('+€ 180/anno', style: TextStyle(fontFamily: 'JetBrainsMono', color: color, fontWeight: FontWeight.w700, fontSize: 12)),
+              Text('+€ 180/anno', style: TextStyle(fontFamily: 'JetBrainsMono', color: palette.ink(color), fontWeight: FontWeight.w700, fontSize: 12)),
             ],
           ),
         ],
@@ -244,7 +244,7 @@ class _PermissionsPanelState extends ConsumerState<_PermissionsPanel> {
           subtitle: Text(subtitle),
           trailing: granted == null
               ? TextButton(onPressed: onTap, child: const Text('Consenti'))
-              : Icon(granted ? LucideIcons.circleCheck : LucideIcons.circleX, color: granted ? palette.statusCalm : palette.textMuted),
+              : Icon(granted ? LucideIcons.circleCheck : LucideIcons.circleX, color: granted ? palette.statusCalm : palette.textSecondary),
         );
     return FaroSurface(
       child: Column(

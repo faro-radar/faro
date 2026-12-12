@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:faro/design_system/tokens.dart';
 import 'package:faro/motion/interactive_charts.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -50,7 +52,7 @@ void main() {
 
   testWidgets('reduce motion and haptics toggles are stored', (tester) async {
     final harness = await pumpFaroApp(tester, fx, location: '/settings');
-    await tester.scrollUntilVisible(find.text('Riduci Movimento'), 200, scrollable: find.byType(Scrollable).first);
+    await revealCentered(tester, find.text('Riduci Movimento'));
     await tester.tap(find.text('Riduci Movimento'));
     await pumpFrames(tester, const Duration(milliseconds: 300));
     expect(harness.gateway.preferenceWrites['reduceMotion'], isTrue);
@@ -61,7 +63,7 @@ void main() {
 
   testWidgets('encrypted export asks for a confirmed passphrase and shares the file', (tester) async {
     final harness = await pumpFaroApp(tester, fx, location: '/settings');
-    await tester.scrollUntilVisible(find.text('Esporta backup cifrato'), 200, scrollable: find.byType(Scrollable).first);
+    await revealCentered(tester, find.text('Esporta backup cifrato'));
     await tester.tap(find.text('Esporta backup cifrato'));
     await pumpFrames(tester, const Duration(milliseconds: 400));
     final fields = find.byType(TextField);
@@ -72,9 +74,10 @@ void main() {
     expect(find.text('Le passphrase non coincidono'), findsOneWidget);
     await tester.enterText(fields.at(1), 'passphrase-lunga');
     await tester.tap(find.text('OK'));
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
-    await pumpFrames(tester, const Duration(milliseconds: 300));
+    await pumpRealIo(tester, () => harness.files.sharedFiles.isNotEmpty);
     expect(harness.gateway.calls, contains('exportBackup:sealed'));
     expect(harness.files.sharedFiles.single, endsWith('.faro.json'));
+    expect(File(harness.files.sharedFiles.single).readAsStringSync(), contains('faro-backup-encrypted'));
+    await pumpFrames(tester, const Duration(milliseconds: 300));
   });
 }

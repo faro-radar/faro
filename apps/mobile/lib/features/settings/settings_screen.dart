@@ -14,6 +14,8 @@ import '../../design_system/typography.dart';
 import '../../motion/motion_scope.dart';
 import '../../rust_bridge/api/types.dart';
 import '../shared/item_actions.dart';
+import 'holder_sheet.dart';
+import 'passphrase_dialog.dart';
 
 /// Tab 4 — Settings, security & portability.
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -73,51 +75,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     });
   }
 
-  Future<String?> _askPassphrase({required String title, required bool confirm}) async {
-    final first = TextEditingController();
-    final second = TextEditingController();
-    String? error;
-    final result = await showDialog<String>(
-      context: context,
-      builder: (context) => StatefulBuilder(
-        builder: (context, setLocal) => AlertDialog(
-          title: Text(title),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextField(controller: first, obscureText: true, decoration: const InputDecoration(labelText: 'Passphrase (min. 8 caratteri)')),
-              if (confirm) ...[
-                const SizedBox(height: FaroSpace.x3),
-                TextField(controller: second, obscureText: true, decoration: const InputDecoration(labelText: 'Ripeti passphrase')),
-              ],
-              if (error != null) Padding(padding: const EdgeInsets.only(top: FaroSpace.x2), child: Text(error!, style: const TextStyle(color: Colors.redAccent))),
-            ],
-          ),
-          actions: [
-            TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Annulla')),
-            TextButton(
-              onPressed: () {
-                if (first.text.length < 8) {
-                  setLocal(() => error = 'Almeno 8 caratteri');
-                } else if (confirm && first.text != second.text) {
-                  setLocal(() => error = 'Le passphrase non coincidono');
-                } else {
-                  Navigator.of(context).pop(first.text);
-                }
-              },
-              child: const Text('OK'),
-            ),
-          ],
-        ),
-      ),
-    );
-    first.dispose();
-    second.dispose();
-    return result;
-  }
-
   Future<void> _export() async {
-    final passphrase = await _askPassphrase(title: 'Cifra il backup (Argon2id + AES-256-GCM)', confirm: true);
+    final passphrase = await PassphraseDialog.show(context, title: 'Cifra il backup (Argon2id + AES-256-GCM)', confirm: true);
     if (passphrase == null) return;
     setState(() => _busy = true);
     try {
@@ -144,7 +103,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       final info = await gateway.inspectBackup(json);
       String? passphrase;
       if (info.encrypted) {
-        passphrase = await _askPassphrase(title: 'Passphrase del backup', confirm: false);
+        if (!mounted) return;
+        passphrase = await PassphraseDialog.show(context, title: 'Passphrase del backup', confirm: false);
         if (passphrase == null) return;
       }
       final summary = await gateway.importBackup(json, passphrase: passphrase);
@@ -172,46 +132,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   }
 
   Future<void> _editHolder(PreferencesDto prefs) async {
-    final h = prefs.holder;
-    final controllers = {
-      'fullName': TextEditingController(text: h.fullName ?? ''),
-      'address': TextEditingController(text: h.address ?? ''),
-      'city': TextEditingController(text: h.city ?? ''),
-      'email': TextEditingController(text: h.email ?? ''),
-      'phone': TextEditingController(text: h.phone ?? ''),
-    };
-    const labels = {'fullName': 'Nome e cognome', 'address': 'Indirizzo', 'city': 'Città', 'email': 'E-mail', 'phone': 'Telefono'};
-    final saved = await showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (context) => Padding(
-        padding: EdgeInsets.fromLTRB(FaroSpace.x5, FaroSpace.x5, FaroSpace.x5, MediaQuery.viewInsetsOf(context).bottom + FaroSpace.x5),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text('Profilo documenti', style: Theme.of(context).textTheme.headlineMedium),
-            const SizedBox(height: FaroSpace.x2),
-            Text('Serve solo a precompilare i testi dell\'Action Kit. Resta nel database locale.', style: Theme.of(context).textTheme.bodySmall),
-            for (final entry in controllers.entries)
-              Padding(
-                padding: const EdgeInsets.only(top: FaroSpace.x3),
-                child: TextField(controller: entry.value, decoration: InputDecoration(labelText: labels[entry.key])),
-              ),
-            const SizedBox(height: FaroSpace.x5),
-            FaroButton(label: 'Salva profilo', expand: true, onPressed: () => Navigator.of(context).pop(true)),
-          ],
-        ),
-      ),
-    );
-    if (saved == true) {
-      String? v(String k) => controllers[k]!.text.trim().isEmpty ? null : controllers[k]!.text.trim();
-      await _set('holder', {'fullName': v('fullName'), 'address': v('address'), 'city': v('city'), 'email': v('email'), 'phone': v('phone')});
-    }
-    for (final c in controllers.values) {
-      c.dispose();
-    }
+    final holder = await HolderSheet.show(context, prefs.holder);
+    if (holder != null) await _set('holder', holder);
   }
 
   @override
@@ -236,7 +158,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     Icon(LucideIcons.shieldCheck, size: 14, color: palette.statusCalm),
                     const SizedBox(width: 6),
                     Expanded(
-                      child: Text('100% local-first · zero login · zero tracking', style: Theme.of(context).textTheme.bodySmall?.copyWith(color: palette.statusCalm)),
+                      child: Text('100% local-first · zero login · zero tracking', style: Theme.of(context).textTheme.bodySmall?.copyWith(color: palette.ink(palette.statusCalm), fontWeight: FontWeight.w700)),
                     ),
                   ],
                 ),
@@ -375,7 +297,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                   ListTile(
                     leading: Icon(LucideIcons.trash2, color: palette.statusUrgent),
-                    title: Text('Svuota tutto', style: TextStyle(color: palette.statusUrgent)),
+                    title: Text('Svuota tutto', style: TextStyle(color: palette.ink(palette.statusUrgent))),
                     onTap: () => _confirmDanger(
                       title: 'Svuotare il vault?',
                       message: 'Tutte le schede, lo storico e i risparmi verranno eliminati da questo dispositivo.',
@@ -389,7 +311,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 const SectionHeader(label: 'Motore'),
                 Text(
                   'faro-core ${ref.read(gatewayProvider).engineVersion()} · Rust + SQLite (WAL) via flutter_rust_bridge 2.13 · Impeller',
-                  style: FaroType.number(size: 11, color: palette.textMuted),
+                  style: FaroType.number(size: 11, color: palette.textSecondary),
                 ),
               ],
             ),
@@ -411,7 +333,12 @@ class _Group extends StatelessWidget {
   Widget build(BuildContext context) {
     return FaroSurface(
       padding: const EdgeInsets.symmetric(vertical: FaroSpace.x1),
-      child: Column(children: children),
+      // Tiles paint their ink on the nearest Material: without this one the
+      // opaque surface would hide every tap highlight.
+      child: Material(
+        type: MaterialType.transparency,
+        child: Column(children: children),
+      ),
     );
   }
 }

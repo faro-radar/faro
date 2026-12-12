@@ -34,11 +34,11 @@ abstract final class FaroTheme {
     final scheme = ColorScheme(
       brightness: brightness,
       primary: p.beaconGold,
-      onPrimary: p.isDark ? const Color(0xFF1A1206) : Colors.white,
+      onPrimary: kInkOnGold,
       secondary: p.statusCalm,
-      onSecondary: p.isDark ? const Color(0xFF04140E) : Colors.white,
+      onSecondary: kInkOnEmerald,
       error: p.statusUrgent,
-      onError: Colors.white,
+      onError: p.isDark ? const Color(0xFF1A0509) : Colors.white,
       surface: p.bgPrimary,
       onSurface: p.textPrimary,
       surfaceContainerLowest: p.bgPrimary,
@@ -62,6 +62,9 @@ abstract final class FaroTheme {
       extensions: [p],
       splashFactory: NoSplash.splashFactory,
       highlightColor: Colors.transparent,
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(foregroundColor: p.ink(p.beaconGold), minimumSize: const Size(kFaroMinTouchTarget, kFaroMinTouchTarget)),
+      ),
       dividerTheme: DividerThemeData(color: p.borderHairline, thickness: 1, space: 1),
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
@@ -75,7 +78,7 @@ abstract final class FaroTheme {
         behavior: SnackBarBehavior.floating,
         backgroundColor: p.bgElevated2,
         contentTextStyle: text.bodyMedium?.copyWith(color: p.textPrimary),
-        actionTextColor: p.beaconGold,
+        actionTextColor: p.ink(p.beaconGold),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(FaroRadius.control)),
       ),
       bottomSheetTheme: BottomSheetThemeData(
@@ -88,7 +91,9 @@ abstract final class FaroTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: p.bgElevated2,
-        hintStyle: text.bodyMedium?.copyWith(color: p.textMuted),
+        hintStyle: text.bodyMedium,
+        errorStyle: text.bodySmall?.copyWith(color: p.ink(p.statusUrgent)),
+        errorMaxLines: 2,
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(FaroRadius.control),
           borderSide: BorderSide(color: p.borderHairline),

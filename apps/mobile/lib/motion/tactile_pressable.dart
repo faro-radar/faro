@@ -39,7 +39,7 @@ class _TactilePressableState extends State<TactilePressable>
       return;
     }
     _scale.animateWith(
-      SpringSimulation(FaroMotion.snappy, _scale.value, target, _scale.velocity),
+      FaroMotion.spring(FaroMotion.snappy, _scale.value, target, _scale.velocity),
     );
   }
 
@@ -52,9 +52,16 @@ class _TactilePressableState extends State<TactilePressable>
   @override
   Widget build(BuildContext context) {
     final enabled = widget.onTap != null || widget.onLongPress != null;
+    final label = widget.semanticLabel;
     return Semantics(
-      button: enabled,
-      label: widget.semanticLabel,
+      button: true,
+      enabled: enabled,
+      label: label,
+      // A custom label replaces the inner texts: screen readers announce the
+      // control once instead of repeating every fragment.
+      excludeSemantics: label != null,
+      onTap: label == null ? null : widget.onTap,
+      onLongPress: label == null ? null : widget.onLongPress,
       child: ConstrainedBox(
         constraints: const BoxConstraints(minWidth: kFaroMinTouchTarget, minHeight: kFaroMinTouchTarget),
         child: GestureDetector(

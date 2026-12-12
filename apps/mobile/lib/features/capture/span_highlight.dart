@@ -52,8 +52,8 @@ class SpanHighlightController extends TextEditingController {
         TextSpan(
           text: value.substring(start, end),
           style: TextStyle(
-            backgroundColor: color.withValues(alpha: 0.18),
-            color: span.kind == SpanKindDto.provider ? null : color,
+            backgroundColor: color.withValues(alpha: 0.14),
+            color: span.kind == SpanKindDto.provider ? null : _palette.ink(color),
             fontWeight: FontWeight.w700,
           ),
         ),

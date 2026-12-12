@@ -143,7 +143,7 @@ class _RadarScreenState extends ConsumerState<RadarScreen> {
             label: label,
             trailing: trailing == null
                 ? null
-                : Text(trailing, style: FaroType.number(size: 12, color: FaroPalette.of(context).textMuted)),
+                : Text(trailing, style: FaroType.number(size: 12, color: FaroPalette.of(context).textSecondary)),
           ),
         ),
       );
@@ -181,11 +181,12 @@ class _RadarHeader extends ConsumerWidget {
     final nodes = RadarNode.unpack(snapshot.radarNodes, snapshot.radarItemIds.inner);
     final topInset = MediaQuery.paddingOf(context).top;
     final tone = palette.statusColor(snapshot.tone);
+    String counted(int n, String one, String many) => '$n ${n == 1 ? one : many}';
     final subtitle = [
-      if (snapshot.urgentCount > 0) '${snapshot.urgentCount} urgenti',
-      if (snapshot.actionWindowCount > 0) '${snapshot.actionWindowCount} finestre aperte',
+      if (snapshot.urgentCount > 0) counted(snapshot.urgentCount, 'urgente', 'urgenti'),
+      if (snapshot.actionWindowCount > 0) counted(snapshot.actionWindowCount, 'finestra aperta', 'finestre aperte'),
       if (snapshot.approachingCount > 0) '${snapshot.approachingCount} in arrivo',
-      if (snapshot.calmCount > 0) '${snapshot.calmCount} serene',
+      if (snapshot.calmCount > 0) counted(snapshot.calmCount, 'serena', 'serene'),
     ].join(' · ');
     return RepaintBoundary(
       child: Stack(
@@ -209,12 +210,12 @@ class _RadarHeader extends ConsumerWidget {
             ),
           ),
           Positioned(
-            top: topInset + FaroSpace.x3,
+            top: topInset + FaroSpace.x1,
             left: FaroSpace.x5,
             right: FaroSpace.x4,
             child: Row(
               children: [
-                Text('FARO', style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 5, fontSize: 13, color: palette.beaconGold)),
+                Text('FARO', style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 5, fontSize: 13, color: palette.ink(palette.beaconGold))),
                 const SizedBox(width: FaroSpace.x3),
                 Expanded(
                   child: Text(
@@ -247,7 +248,7 @@ class _RadarHeader extends ConsumerWidget {
                     child: Text(snapshot.headline, style: Theme.of(context).textTheme.displayMedium?.copyWith(color: palette.textPrimary)),
                   ),
                   const SizedBox(height: FaroSpace.x1),
-                  Text(subtitle, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: tone.withValues(alpha: 0.95))),
+                  Text(subtitle, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: palette.ink(tone))),
                 ],
               ),
             ),
@@ -288,43 +289,64 @@ class _RangeSelector extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final palette = FaroPalette.of(context);
     final selected = ref.watch(horizonRangeProvider);
-    return GlassPanel(
-      borderRadius: FaroRadius.pill,
-      blur: 14,
-      padding: const EdgeInsets.all(3),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
+    void select(int days) {
+      Haptics.selection(context);
+      ref.read(horizonRangeProvider.notifier).select(days);
+    }
+
+    // The glass pill is 38 px tall; each option keeps a full 44 px hit area.
+    return SizedBox(
+      height: kFaroMinTouchTarget,
+      child: Stack(
         children: [
-          for (final days in HorizonRange.options)
-            Semantics(
-              selected: days == selected,
-              button: true,
-              label: 'Orizzonte ${label(days)}',
-              child: GestureDetector(
-                onTap: () {
-                  Haptics.selection(context);
-                  ref.read(horizonRangeProvider.notifier).select(days);
-                },
-                child: AnimatedContainer(
-                  duration: FaroMotion.fast,
-                  constraints: const BoxConstraints(minHeight: 32, minWidth: 44),
-                  alignment: Alignment.center,
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  decoration: BoxDecoration(
-                    color: days == selected ? palette.beaconGold : Colors.transparent,
-                    borderRadius: BorderRadius.circular(FaroRadius.pill),
-                  ),
-                  child: Text(
-                    label(days),
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: days == selected ? const Color(0xFF1A1206) : palette.textSecondary,
+          const Positioned.fill(
+            top: 3,
+            bottom: 3,
+            child: GlassPanel(borderRadius: FaroRadius.pill, blur: 14, child: SizedBox.expand()),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 3),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final days in HorizonRange.options)
+                  Semantics(
+                    selected: days == selected,
+                    button: true,
+                    label: 'Orizzonte ${label(days)}',
+                    excludeSemantics: true,
+                    onTap: () => select(days),
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => select(days),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minWidth: kFaroMinTouchTarget),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 6),
+                          child: AnimatedContainer(
+                            duration: FaroMotion.fast,
+                            alignment: Alignment.center,
+                            padding: const EdgeInsets.symmetric(horizontal: 10),
+                            decoration: BoxDecoration(
+                              color: days == selected ? palette.beaconGold : Colors.transparent,
+                              borderRadius: BorderRadius.circular(FaroRadius.pill),
+                            ),
+                            child: Text(
+                              label(days),
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                color: days == selected ? kInkOnGold : palette.textSecondary,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
                     ),
                   ),
-                ),
-              ),
+              ],
             ),
+          ),
         ],
       ),
     );
@@ -441,7 +463,7 @@ class _PulseStrip extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: FaroType.overline(palette.textMuted)),
+                      Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: FaroType.overline(palette.textSecondary)),
                       const SizedBox(height: 4),
                       FittedBox(
                         fit: BoxFit.scaleDown,

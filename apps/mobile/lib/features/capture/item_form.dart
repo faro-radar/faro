@@ -247,7 +247,7 @@ class _ItemFormSheetState extends ConsumerState<ItemFormSheet> {
               ),
             ],
             const SizedBox(height: FaroSpace.x4),
-            if (preview != null) _Preview(card: preview) else if (previewError != null) Text(previewError, style: TextStyle(color: palette.statusUrgent)),
+            if (preview != null) _Preview(card: preview) else if (previewError != null) Text(previewError, style: TextStyle(color: palette.ink(palette.statusUrgent))),
             const SizedBox(height: FaroSpace.x4),
             _field('Titolo', _title, hint: 'Es. Fibra Fastweb', onChanged: (_) => setState(() {})),
             _field('Fornitore', _provider, hint: 'Es. Fastweb, MediaWorld'),
@@ -350,7 +350,7 @@ class _ItemFormSheetState extends ConsumerState<ItemFormSheet> {
             ),
             if (_error != null) ...[
               const SizedBox(height: FaroSpace.x3),
-              Text(_error!, style: TextStyle(color: palette.statusUrgent, fontWeight: FontWeight.w600)),
+              Text(_error!, style: TextStyle(color: palette.ink(palette.statusUrgent), fontWeight: FontWeight.w600)),
             ],
             const SizedBox(height: FaroSpace.x5),
             FaroButton(
@@ -367,7 +367,7 @@ class _ItemFormSheetState extends ConsumerState<ItemFormSheet> {
 
   Widget _label(String label) => Padding(
         padding: const EdgeInsets.only(top: FaroSpace.x5, bottom: FaroSpace.x2),
-        child: Text(label.toUpperCase(), style: FaroType.overline(FaroPalette.of(context).textMuted)),
+        child: Text(label.toUpperCase(), style: FaroType.overline(FaroPalette.of(context).textSecondary)),
       );
 
   Widget _field(
@@ -454,7 +454,7 @@ class _DateButton extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(label, style: FaroType.overline(palette.textMuted)),
+                    Text(label, style: FaroType.overline(palette.textSecondary)),
                     const SizedBox(height: 2),
                     Text(value, style: FaroType.number(size: 14, color: palette.textPrimary)),
                   ],
@@ -495,7 +495,7 @@ class _Preview extends StatelessWidget {
             ],
           ),
           const SizedBox(height: FaroSpace.x3),
-          Text(card.headline, style: TextStyle(color: color, fontWeight: FontWeight.w700)),
+          Text(card.headline, style: TextStyle(color: FaroPalette.of(context).ink(color), fontWeight: FontWeight.w700)),
           const SizedBox(height: FaroSpace.x3),
           DualZoneProgressBar(
             progress: card.progressRatio,

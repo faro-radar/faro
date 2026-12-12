@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:flutter/physics.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -73,7 +72,7 @@ class _MorphingCaptureOverlayState extends State<MorphingCaptureOverlay> with Si
     if (MotionScope.reduceMotion(context)) {
       _morph.value = target;
     } else {
-      _morph.animateWith(SpringSimulation(FaroMotion.fluid, _morph.value, target, _morph.velocity));
+      _morph.animateWith(FaroMotion.spring(FaroMotion.fluid, _morph.value, target, _morph.velocity));
     }
     setState(() {});
   }
@@ -101,52 +100,67 @@ class _MorphingCaptureOverlayState extends State<MorphingCaptureOverlay> with Si
         );
         return AnimatedBuilder(
           animation: _morph,
-          builder: (context, _) {
+          // Built once and reused by every frame of the spring: the morph only
+          // moves and clips the sheet, it never rebuilds it.
+          child: RepaintBoundary(
+            // Own Material: ink of tiles and chips is painted above the glass.
+            child: Material(type: MaterialType.transparency, child: Builder(builder: widget.sheetBuilder)),
+          ),
+          builder: (context, sheet) {
             final t = _morph.value;
             final visible = t > 0.001 || widget.controller.isOpen;
             if (!visible) return const SizedBox.shrink();
             final rect = Rect.lerp(from, to, t)!;
             final radius = ui.lerpDouble(from.height / 2, FaroRadius.sheet, t.clamp(0.0, 1.0))!;
             final contentOpacity = ((t - 0.55) / 0.45).clamp(0.0, 1.0);
-            return Stack(
-              children: [
-                // Scrim
-                Positioned.fill(
-                  child: GestureDetector(
-                    onTap: widget.controller.close,
-                    child: ColoredBox(color: Colors.black.withValues(alpha: 0.45 * t.clamp(0.0, 1.0))),
+            // Modal for assistive technologies too: the tab underneath is
+            // neither reachable nor announced while the sheet is open.
+            return BlockSemantics(
+              child: Stack(
+                children: [
+                  // Scrim
+                  Positioned.fill(
+                    child: Semantics(
+                      button: true,
+                      label: 'Chiudi Magic Capture',
+                      child: GestureDetector(
+                        onTap: widget.controller.close,
+                        child: ColoredBox(color: Colors.black.withValues(alpha: 0.45 * t.clamp(0.0, 1.0))),
+                      ),
+                    ),
                   ),
-                ),
-                Positioned.fromRect(
-                  rect: rect,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(radius),
-                    child: BackdropFilter(
-                      filter: ui.ImageFilter.blur(sigmaX: 24, sigmaY: 24),
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: palette.bgGlass,
-                          border: Border.all(color: palette.borderHairline),
-                          borderRadius: BorderRadius.circular(radius),
-                        ),
-                        child: Opacity(
-                          opacity: contentOpacity,
-                          child: contentOpacity == 0
-                              ? const SizedBox.shrink()
-                              : OverflowBox(
-                                  alignment: Alignment.topCenter,
-                                  minWidth: to.width,
-                                  maxWidth: to.width,
-                                  minHeight: to.height,
-                                  maxHeight: to.height,
-                                  child: widget.sheetBuilder(context),
-                                ),
+                  Positioned.fromRect(
+                    rect: rect,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(radius),
+                      child: BackdropFilter(
+                        filter: ui.ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            // Glass while it travels, a solid reading surface at rest.
+                            color: Color.lerp(palette.bgGlass, palette.bgPrimary.withValues(alpha: 0.97), t.clamp(0.0, 1.0)),
+                            border: Border.all(color: palette.borderHairline),
+                            borderRadius: BorderRadius.circular(radius),
+                          ),
+                          child: Opacity(
+                            opacity: contentOpacity,
+                            child: contentOpacity == 0
+                                ? const SizedBox.shrink()
+                                : OverflowBox(
+                                    alignment: Alignment.topCenter,
+                                    minWidth: to.width,
+                                    maxWidth: to.width,
+                                    minHeight: to.height,
+                                    maxHeight: to.height,
+                                    child: sheet,
+                                  ),
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             );
           },
         );
@@ -191,7 +205,7 @@ class CaptureFab extends StatelessWidget {
               duration: MotionScope.reduceMotion(context) ? Duration.zero : FaroMotion.normal,
               curve: Curves.easeOutBack,
               builder: (context, angle, child) => Transform.rotate(angle: angle, child: child),
-              child: const Icon(LucideIcons.plus, size: 26, color: Color(0xFF1A1206)),
+              child: const Icon(LucideIcons.plus, size: 26, color: kInkOnGold),
             ),
           ),
         ),

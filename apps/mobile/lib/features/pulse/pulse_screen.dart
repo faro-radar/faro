@@ -9,6 +9,7 @@ import '../../design_system/components.dart';
 import '../../design_system/tokens.dart';
 import '../../design_system/typography.dart';
 import '../../motion/interactive_charts.dart';
+import '../../motion/motion_scope.dart';
 import '../../motion/rolling_number.dart';
 import '../../rust_bridge/api/types.dart';
 import '../radar/radar_card.dart';
@@ -88,7 +89,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(month.label.toUpperCase(), style: FaroType.overline(palette.textMuted)),
+                          Text(month.label.toUpperCase(), style: FaroType.overline(palette.textSecondary)),
                           const SizedBox(height: 4),
                           RollingNumber(
                             text: FaroFormat.money(month.totalCents),
@@ -104,7 +105,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen> {
                           color: palette.statusActionWindow.withValues(alpha: 0.14),
                           borderRadius: BorderRadius.circular(FaroRadius.pill),
                         ),
-                        child: Text('Mese pesante', style: TextStyle(color: palette.statusActionWindow, fontWeight: FontWeight.w700, fontSize: 12)),
+                        child: Text('Mese pesante', style: TextStyle(color: palette.ink(palette.statusActionWindow), fontWeight: FontWeight.w700, fontSize: 12)),
                       ),
                   ],
                 ),
@@ -129,7 +130,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen> {
                     padding: const EdgeInsets.only(bottom: FaroSpace.x2),
                     child: Row(
                       children: [
-                        Text(p.dateLabel.split(' ').first.padLeft(2), style: FaroType.number(size: 13, color: palette.textMuted)),
+                        Text(p.dateLabel.split(' ').first.padLeft(2), style: FaroType.number(size: 13, color: palette.textSecondary)),
                         const SizedBox(width: FaroSpace.x3),
                         Expanded(child: Text(p.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.titleSmall)),
                         if (p.isPostPromo) Padding(padding: const EdgeInsets.only(right: 6), child: Icon(LucideIcons.trendingUp, size: 14, color: palette.statusActionWindow)),
@@ -152,7 +153,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen> {
                 center: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(selectedSlice == null ? '12 MESI' : '${(selectedSlice.ratio * 100).round()}%', style: FaroType.overline(palette.textMuted)),
+                    Text(selectedSlice == null ? '12 MESI' : '${(selectedSlice.ratio * 100).round()}%', style: FaroType.overline(palette.textSecondary)),
                     Text(
                       FaroFormat.moneyShort(selectedSlice?.totalCents ?? pulse.twelveMonthTotalCents),
                       style: FaroType.number(size: 15, weight: FontWeight.w700, color: palette.textPrimary),
@@ -166,11 +167,18 @@ class _PulseScreenState extends ConsumerState<PulseScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     for (var i = 0; i < pulse.categories.length; i++)
-                      GestureDetector(
-                        onTap: () => setState(() => _slice = _slice == i ? null : i),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 5),
-                          child: Row(
+                      Semantics(
+                        button: true,
+                        selected: _slice == i,
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: () {
+                            Haptics.selection(context);
+                            setState(() => _slice = _slice == i ? null : i);
+                          },
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(minHeight: kFaroMinTouchTarget),
+                            child: Row(
                             children: [
                               Container(width: 8, height: 8, decoration: BoxDecoration(color: colorFromHex(pulse.categories[i].accentHex), shape: BoxShape.circle)),
                               const SizedBox(width: FaroSpace.x2),
@@ -185,6 +193,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen> {
                               Text('${(pulse.categories[i].ratio * 100).round()}%', style: FaroType.number(size: 12, color: palette.textSecondary)),
                             ],
                           ),
+                          ),
                         ),
                       ),
                   ],
@@ -198,7 +207,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen> {
             label: 'Watchlist Promo Cliff',
             trailing: Text(
               pulse.promoExposureCents > 0 ? '${FaroFormat.moneyShort(pulse.promoExposureCents)} a rischio' : '',
-              style: FaroType.number(size: 12, color: palette.statusActionWindow),
+              style: FaroType.number(size: 12, color: palette.ink(palette.statusActionWindow)),
             ),
           ),
           for (final card in pulse.promoWatchlist)
@@ -210,7 +219,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen> {
         if (pulse.savings.isNotEmpty) ...[
           SectionHeader(
             label: 'Registro risparmi',
-            trailing: Text(FaroFormat.moneyShort(pulse.savedAllTimeCents), style: FaroType.number(size: 12, color: palette.statusCalm)),
+            trailing: Text(FaroFormat.moneyShort(pulse.savedAllTimeCents), style: FaroType.number(size: 12, color: palette.ink(palette.statusCalm))),
           ),
           for (final s in pulse.savings)
             Padding(
@@ -230,7 +239,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen> {
                         ],
                       ),
                     ),
-                    Text(FaroFormat.money(s.amountCents), style: FaroType.number(size: 13, color: palette.statusCalm)),
+                    Text(FaroFormat.money(s.amountCents), style: FaroType.number(size: 13, color: palette.ink(palette.statusCalm))),
                   ],
                 ),
               ),
@@ -256,14 +265,14 @@ class _Kpi extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis, style: FaroType.overline(palette.textMuted)),
+          Text(label.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis, style: FaroType.overline(palette.textSecondary)),
           const SizedBox(height: FaroSpace.x2),
           FittedBox(
             fit: BoxFit.scaleDown,
             alignment: Alignment.centerLeft,
             child: RollingNumber(
               text: FaroFormat.money(cents),
-              style: FaroType.number(size: wide ? 26 : 21, weight: FontWeight.w700, color: color),
+              style: FaroType.number(size: wide ? 26 : 21, weight: FontWeight.w700, color: palette.ink(color)),
             ),
           ),
         ],

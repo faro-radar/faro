@@ -1,6 +1,5 @@
 import 'dart:ui' show PathMetric;
 
-import 'package:flutter/physics.dart';
 import 'package:flutter/semantics.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -92,7 +91,7 @@ class SwipeableRadarCardState extends State<SwipeableRadarCard> with SingleTicke
     if (MotionScope.reduceMotion(context)) {
       _offset.value = 0;
     } else {
-      _offset.animateWith(SpringSimulation(FaroMotion.snappy, _offset.value, 0, velocity));
+      _offset.animateWith(FaroMotion.spring(FaroMotion.snappy, _offset.value, 0, velocity));
     }
   }
 
@@ -131,6 +130,7 @@ class SwipeableRadarCardState extends State<SwipeableRadarCard> with SingleTicke
                             progress: (dx / FaroMotion.swipeCommitPx).clamp(0.0, 1.0),
                             armed: _armedRight,
                             color: palette.statusCalm,
+                            textColor: palette.textPrimary,
                             label: widget.rightLabel,
                           )
                         : _LeftReveal(offset: -dx, notch: _notch, palette: palette),
@@ -148,11 +148,12 @@ class SwipeableRadarCardState extends State<SwipeableRadarCard> with SingleTicke
 }
 
 class _RightReveal extends StatelessWidget {
-  const _RightReveal({required this.progress, required this.armed, required this.color, required this.label});
+  const _RightReveal({required this.progress, required this.armed, required this.color, required this.textColor, required this.label});
 
   final double progress;
   final bool armed;
   final Color color;
+  final Color textColor;
   final String label;
 
   @override
@@ -177,12 +178,12 @@ class _RightReveal extends StatelessWidget {
                 children: [
                   CustomPaint(
                     size: const Size(22, 22),
-                    painter: CheckmarkPainter(progress: progress, color: Colors.white),
+                    painter: CheckmarkPainter(progress: progress, color: armed ? kInkOnEmerald : textColor),
                   ),
                   const SizedBox(width: FaroSpace.x2),
                   Opacity(
                     opacity: progress,
-                    child: Text(label, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+                    child: Text(label, style: TextStyle(color: armed ? kInkOnEmerald : textColor, fontWeight: FontWeight.w700)),
                   ),
                 ],
               ),
@@ -293,7 +294,7 @@ class _Notch extends StatelessWidget {
               fontFamily: 'JetBrainsMono',
               fontWeight: FontWeight.w700,
               fontSize: 12,
-              color: active ? const Color(0xFF1A1206) : palette.textPrimary,
+              color: active ? kInkOnGold : palette.textPrimary,
             ),
           ),
         ),

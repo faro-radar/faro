@@ -19,6 +19,7 @@ import '../../motion/rolling_number.dart';
 import '../../motion/savings_ripple_overlay.dart';
 import '../../rust_bridge/api/types.dart';
 import '../capture/item_form.dart';
+import '../shared/amount_sheet.dart';
 import '../shared/item_actions.dart';
 import 'action_kit_sheet.dart';
 import 'attachment_viewer.dart';
@@ -76,41 +77,21 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> with Single
   Future<void> _renew(ItemDetail detail) async {
     final card = detail.card;
     final suggested = card.isPromoCliff ? card.postPromoAmountCents : card.amountCents;
-    final controller = TextEditingController(text: suggested == null ? '' : FaroFormat.money(suggested).replaceFirst('€ ', '').replaceAll('.', ''));
-    final confirmed = await showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (context) => Padding(
-        padding: EdgeInsets.fromLTRB(FaroSpace.x5, FaroSpace.x5, FaroSpace.x5, MediaQuery.viewInsetsOf(context).bottom + FaroSpace.x5),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text('Rinnova & Archivia', style: Theme.of(context).textTheme.headlineMedium),
-            const SizedBox(height: FaroSpace.x2),
-            Text(
-              'Il ciclo attuale finisce nella timeline dell\'asset con il suo importo; la nuova scadenza viene calcolata dalla ricorrenza.',
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-            const SizedBox(height: FaroSpace.x4),
-            TextField(
-              controller: controller,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              decoration: const InputDecoration(labelText: 'Nuovo importo per periodo (€)'),
-            ),
-            const SizedBox(height: FaroSpace.x5),
-            FaroButton(label: 'Conferma rinnovo', icon: LucideIcons.refreshCw, expand: true, onPressed: () => Navigator.of(context).pop(true)),
-          ],
-        ),
+    final confirmed = await AmountSheet.show(
+      context,
+      AmountSheet(
+        title: 'Rinnova & Archivia',
+        message: 'Il ciclo attuale finisce nella timeline dell\'asset con il suo importo; la nuova scadenza viene calcolata dalla ricorrenza.',
+        fieldLabel: 'Nuovo importo per periodo (€)',
+        confirmLabel: 'Conferma rinnovo',
+        confirmIcon: LucideIcons.refreshCw,
+        initialCents: suggested,
       ),
     );
-    final amount = FaroFormat.parseMoneyInput(controller.text);
-    controller.dispose();
-    if (confirmed != true || !mounted) return;
+    if (confirmed == null || !mounted) return;
     setState(() => _busy = true);
     try {
-      final result = await ref.read(gatewayProvider).renew(widget.itemId, newAmountCents: amount);
+      final result = await ref.read(gatewayProvider).renew(widget.itemId, newAmountCents: confirmed.cents);
       if (!mounted) return;
       Haptics.medium(context);
       final delta = result.deltaCents;
@@ -129,43 +110,22 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> with Single
 
   Future<void> _resolve(ItemDetail detail) async {
     final suggestion = detail.savingSuggestion;
-    final controller = TextEditingController(
-      text: suggestion == null ? '' : FaroFormat.money(suggestion.amountCents).replaceFirst('€ ', '').replaceAll('.', ''),
-    );
-    final confirmed = await showModalBottomSheet<bool>(
-      context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
-      builder: (context) => Padding(
-        padding: EdgeInsets.fromLTRB(FaroSpace.x5, FaroSpace.x5, FaroSpace.x5, MediaQuery.viewInsetsOf(context).bottom + FaroSpace.x5),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text('Completa & Registra Risparmio', style: Theme.of(context).textTheme.headlineMedium),
-            const SizedBox(height: FaroSpace.x2),
-            Text(
-              suggestion?.explanation ?? 'Segna la scadenza come completata. Puoi registrare quanto hai risparmiato agendo in tempo.',
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-            const SizedBox(height: FaroSpace.x4),
-            TextField(
-              controller: controller,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              decoration: InputDecoration(labelText: suggestion == null ? 'Risparmio (€, facoltativo)' : 'Risparmio · ${suggestion.reasonLabel} (€)'),
-            ),
-            const SizedBox(height: FaroSpace.x5),
-            FaroButton(label: 'Completa', kind: FaroButtonKind.success, icon: LucideIcons.badgeCheck, expand: true, onPressed: () => Navigator.of(context).pop(true)),
-          ],
-        ),
+    final confirmed = await AmountSheet.show(
+      context,
+      AmountSheet(
+        title: 'Completa & Registra Risparmio',
+        message: suggestion?.explanation ?? 'Segna la scadenza come completata. Puoi registrare quanto hai risparmiato agendo in tempo.',
+        fieldLabel: suggestion == null ? 'Risparmio (€, facoltativo)' : 'Risparmio · ${suggestion.reasonLabel} (€)',
+        confirmLabel: 'Completa',
+        confirmIcon: LucideIcons.badgeCheck,
+        confirmKind: FaroButtonKind.success,
+        initialCents: suggestion?.amountCents,
       ),
     );
-    final saved = FaroFormat.parseMoneyInput(controller.text);
-    controller.dispose();
-    if (confirmed != true || !mounted) return;
+    if (confirmed == null || !mounted) return;
     setState(() => _busy = true);
     try {
-      final result = await ref.read(gatewayProvider).resolve(widget.itemId, savedAmountCents: saved);
+      final result = await ref.read(gatewayProvider).resolve(widget.itemId, savedAmountCents: confirmed.cents);
       if (!mounted) return;
       final box = _resolveKey.currentContext?.findRenderObject() as RenderBox?;
       final origin = box == null ? MediaQuery.sizeOf(context).center(Offset.zero) : box.localToGlobal(box.size.center(Offset.zero));
@@ -322,7 +282,7 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> with Single
                                 ),
                               ],
                             ),
-                            Text(card.headline, style: TextStyle(color: status, fontWeight: FontWeight.w700)),
+                            Text(card.headline, style: TextStyle(color: palette.ink(status), fontWeight: FontWeight.w700)),
                           ],
                         ),
                       ),
@@ -337,7 +297,7 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> with Single
                         children: [
                           Row(
                             children: [
-                              Text('FINESTRA D\'AZIONE', style: FaroType.overline(palette.textMuted)),
+                              Text('FINESTRA D\'AZIONE', style: FaroType.overline(palette.textSecondary)),
                               const Spacer(),
                               Text('dal ${FaroFormat.shortDate(card.actionWindowStart)}', style: FaroType.number(size: 12, color: palette.textSecondary)),
                             ],
@@ -353,9 +313,9 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> with Single
                           const SizedBox(height: FaroSpace.x3),
                           Row(
                             children: [
-                              Text(FaroFormat.shortDate(detail.cycleStart), style: FaroType.number(size: 11, color: palette.textMuted)),
+                              Text(FaroFormat.shortDate(detail.cycleStart), style: FaroType.number(size: 11, color: palette.textSecondary)),
                               const Spacer(),
-                              Text(FaroFormat.shortDate(card.focusDate), style: FaroType.number(size: 11, color: palette.textMuted)),
+                              Text(FaroFormat.shortDate(card.focusDate), style: FaroType.number(size: 11, color: palette.textSecondary)),
                             ],
                           ),
                           if (card.isPromoCliff && card.postPromoAmountCents != null && card.amountCents != null) ...[
@@ -374,7 +334,7 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> with Single
                                     child: Text(
                                       'Promo Cliff: da ${FaroFormat.money(card.amountCents!)} a ${FaroFormat.money(card.postPromoAmountCents!)} il ${FaroFormat.shortDate(card.dueDate)}'
                                       '${card.annualPromoRiskCents != null ? ' · ${FaroFormat.money(card.annualPromoRiskCents!)} l\'anno se non agisci' : ''}',
-                                      style: TextStyle(color: palette.statusActionWindow, fontWeight: FontWeight.w600, fontSize: 13),
+                                      style: TextStyle(color: palette.ink(palette.statusActionWindow), fontWeight: FontWeight.w600, fontSize: 13),
                                     ),
                                   ),
                                 ],
@@ -596,7 +556,7 @@ class _TimelineRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = FaroPalette.of(context);
     final delta = entry.deltaCents;
-    final deltaColor = delta == null ? palette.textMuted : (delta <= 0 ? palette.statusCalm : palette.statusUrgent);
+    final deltaColor = palette.ink((delta ?? 0) <= 0 ? palette.statusCalm : palette.statusUrgent);
     return TweenAnimationBuilder<double>(
       key: ValueKey('${entry.cycleStartDate}-${entry.amountPaidCents}'),
       tween: Tween(begin: 0, end: 1),
@@ -663,7 +623,7 @@ class _SavedDialog extends StatelessWidget {
             const SizedBox(height: FaroSpace.x3),
             Text('Risparmio registrato', style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: FaroSpace.x3),
-            RollingNumber(text: FaroFormat.money(saved), style: FaroType.number(size: 32, weight: FontWeight.w700, color: palette.statusCalm)),
+            RollingNumber(text: FaroFormat.money(saved), style: FaroType.number(size: 32, weight: FontWeight.w700, color: palette.ink(palette.statusCalm))),
             const SizedBox(height: FaroSpace.x2),
             Text('Quest\'anno: ${FaroFormat.money(yearTotal)}', style: Theme.of(context).textTheme.bodyMedium),
             const SizedBox(height: FaroSpace.x5),

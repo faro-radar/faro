@@ -1,4 +1,3 @@
-import 'package:flutter/physics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
@@ -81,8 +80,7 @@ class _CaptureSheetState extends State<CaptureSheet> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: FaroSpace.x4),
           child: Container(
-            height: 44,
-            padding: const EdgeInsets.all(4),
+            height: kFaroMinTouchTarget,
             decoration: BoxDecoration(
               color: palette.bgElevated2,
               borderRadius: BorderRadius.circular(FaroRadius.pill),
@@ -99,11 +97,14 @@ class _CaptureSheetState extends State<CaptureSheet> {
                       top: 0,
                       bottom: 0,
                       width: width,
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: palette.bgElevated1,
-                          borderRadius: BorderRadius.circular(FaroRadius.pill),
-                          border: Border.all(color: palette.borderHairline),
+                      child: Padding(
+                        padding: const EdgeInsets.all(4),
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: palette.bgElevated1,
+                            borderRadius: BorderRadius.circular(FaroRadius.pill),
+                            border: Border.all(color: palette.borderHairline),
+                          ),
                         ),
                       ),
                     ),
@@ -265,7 +266,7 @@ class WriteTabState extends ConsumerState<WriteTab> {
                 parsed == null
                     ? 'Parser Rust locale · nessun dato lascia il dispositivo'
                     : 'Parser Rust · ${parsed.parseMicros.toStringAsFixed(1).replaceAll('.', ',')} µs · confidenza ${(parsed.confidence * 100).round()}%',
-                style: FaroType.number(size: 11, color: palette.textMuted, weight: FontWeight.w500),
+                style: FaroType.number(size: 11, color: palette.textSecondary, weight: FontWeight.w500),
               ),
             ),
           ],
@@ -302,7 +303,6 @@ class WriteTabState extends ConsumerState<WriteTab> {
         ] else ...[
           Wrap(
             spacing: FaroSpace.x2,
-            runSpacing: FaroSpace.x2,
             children: [
               if (parsed.title != null)
                 _PopChip(key: ValueKey('title-${parsed.title}'), label: parsed.title!, color: palette.textPrimary, icon: LucideIcons.type),
@@ -339,7 +339,7 @@ class WriteTabState extends ConsumerState<WriteTab> {
                     ],
                   ),
                   const SizedBox(height: FaroSpace.x3),
-                  Text(preview.headline, style: TextStyle(fontWeight: FontWeight.w700, color: palette.statusColor(preview.status))),
+                  Text(preview.headline, style: TextStyle(fontWeight: FontWeight.w700, color: palette.ink(palette.statusColor(preview.status)))),
                   const SizedBox(height: FaroSpace.x3),
                   DualZoneProgressBar(
                     progress: preview.progressRatio,
@@ -406,7 +406,7 @@ class _PopChipState extends State<_PopChip> with SingleTickerProviderStateMixin 
     if (MotionScope.reduceMotion(context)) {
       _pop.value = 1;
     } else {
-      _pop.animateWith(SpringSimulation(FaroMotion.pop, 0, 1, 0));
+      _pop.animateWith(FaroMotion.spring(FaroMotion.pop, 0, 1, 0));
     }
   }
 
@@ -431,27 +431,42 @@ class _PopChipState extends State<_PopChip> with SingleTickerProviderStateMixin 
       child: Semantics(
         button: widget.onTap != null,
         label: widget.label,
+        excludeSemantics: true,
+        onTap: widget.onTap,
         child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
           onTap: widget.onTap,
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 32),
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-            decoration: BoxDecoration(
-              color: widget.inferred ? palette.bgElevated1 : widget.color.withValues(alpha: 0.14),
-              borderRadius: BorderRadius.circular(FaroRadius.pill),
-              border: Border.all(color: widget.color.withValues(alpha: widget.inferred ? 0.25 : 0.4)),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (widget.icon != null) ...[Icon(widget.icon, size: 13, color: widget.color), const SizedBox(width: 6)],
-                Flexible(
-                  child: Text(
-                    widget.label,
-                    style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: widget.inferred ? palette.textSecondary : widget.color),
-                  ),
+          // 32 px chip inside a 44 px touch row.
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: kFaroMinTouchTarget, minWidth: kFaroMinTouchTarget),
+            child: Align(
+              widthFactor: 1,
+              heightFactor: 1,
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 32),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                decoration: BoxDecoration(
+                  color: widget.inferred ? palette.bgElevated1 : widget.color.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(FaroRadius.pill),
+                  border: Border.all(color: widget.color.withValues(alpha: widget.inferred ? 0.25 : 0.4)),
                 ),
-              ],
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (widget.icon != null) ...[Icon(widget.icon, size: 13, color: widget.color), const SizedBox(width: 6)],
+                    Flexible(
+                      child: Text(
+                        widget.label,
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700,
+                          color: widget.inferred ? palette.textSecondary : palette.ink(widget.color),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
         ),

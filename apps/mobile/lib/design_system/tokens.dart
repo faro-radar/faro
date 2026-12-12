@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
@@ -34,6 +35,8 @@ class FaroPalette extends ThemeExtension<FaroPalette> {
   final Color borderTopSpecular;
   final Color textPrimary;
   final Color textSecondary;
+  /// Decorative marks only (ornaments, resolved dots): below 4.5:1 on purpose,
+  /// so readable copy always uses [textSecondary] or stronger.
   final Color textMuted;
   final Color beaconGold;
   final Color statusCalm;
@@ -111,6 +114,39 @@ class FaroPalette extends ThemeExtension<FaroPalette> {
       foilMaxAlpha: lerpDouble(foilMaxAlpha, other.foilMaxAlpha, t)!,
     );
   }
+}
+
+/// WCAG 2.x contrast ratio between two opaque colours (1..21).
+double contrastRatio(Color a, Color b) {
+  final la = a.computeLuminance();
+  final lb = b.computeLuminance();
+  return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
+}
+
+/// Text drawn on a solid gold or emerald fill (both themes).
+const Color kInkOnGold = Color(0xFF1A1206);
+const Color kInkOnEmerald = Color(0xFF04140E);
+
+/// Text-safe accents.
+///
+/// The accent tokens are specified for graphics (bars, nodes, icons, fills).
+/// Small text needs 4.5:1, so [ink] moves an accent towards the primary text
+/// colour only as far as required to read on the least favourable surface of
+/// the theme: `bgElevated2` under a 14% tint of the accent itself (pills).
+extension FaroInk on FaroPalette {
+  static final Map<(int, bool), Color> _cache = {};
+
+  /// Surface used as the worst case when deriving [ink].
+  Color tintedSurface(Color accent) => Color.alphaBlend(accent.withValues(alpha: 0.14), bgElevated2);
+
+  Color ink(Color accent) => _cache.putIfAbsent((accent.toARGB32(), isDark), () {
+        final surface = tintedSurface(accent);
+        for (var step = 0; step <= 50; step++) {
+          final candidate = Color.lerp(accent, textPrimary, step / 50)!;
+          if (contrastRatio(candidate, surface) >= 4.8) return candidate;
+        }
+        return textPrimary;
+      });
 }
 
 /// Category accents (identical in both themes).

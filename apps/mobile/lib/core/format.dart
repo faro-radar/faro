@@ -79,12 +79,20 @@ abstract final class FaroFormat {
         _ => '${days.abs()} giorni fa',
       };
 
-  /// Euro amount typed by the user (`24,90`, `24.90`, `1.299,00`) → cents.
+  /// Amount pre-filled in a text field: `1299,00` (no symbol, no grouping).
+  static String moneyInput(int cents) => '${cents ~/ 100},${(cents % 100).toString().padLeft(2, '0')}';
+
+  static final _thousandsOnly = RegExp(r'^\d{1,3}(\.\d{3})+$');
+
+  /// Euro amount typed by the user → cents. Accepts `24,90`, `24.90`,
+  /// `1.299,00` and, as Italians write it, `1.299` for one thousand.
   static int? parseMoneyInput(String text) {
-    final cleaned = text.replaceAll('€', '').replaceAll(' ', '').trim();
+    final cleaned = text.replaceAll('€', '').replaceAll(RegExp(r'\s'), '');
     if (cleaned.isEmpty) return null;
     String normalized;
-    if (cleaned.contains(',') && cleaned.contains('.')) {
+    if (_thousandsOnly.hasMatch(cleaned)) {
+      normalized = cleaned.replaceAll('.', '');
+    } else if (cleaned.contains(',') && cleaned.contains('.')) {
       normalized = cleaned.lastIndexOf(',') > cleaned.lastIndexOf('.')
           ? cleaned.replaceAll('.', '').replaceAll(',', '.')
           : cleaned.replaceAll(',', '');
@@ -92,7 +100,7 @@ abstract final class FaroFormat {
       normalized = cleaned.replaceAll(',', '.');
     }
     final value = double.tryParse(normalized);
-    if (value == null || value < 0) return null;
+    if (value == null || !value.isFinite || value < 0) return null;
     return (value * 100).round();
   }
 }
