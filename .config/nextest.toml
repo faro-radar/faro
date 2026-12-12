@@ -1,0 +1,7 @@
+# Profile used by scripts/run-all-verifications.mjs: every test runs (no
+# fail-fast) and names, results and durations land in a JUnit file.
+[profile.verify]
+fail-fast = false
+
+[profile.verify.junit]
+path = "junit.xml"

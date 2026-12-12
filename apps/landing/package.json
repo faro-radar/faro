@@ -1,0 +1,40 @@
+{
+  "name": "@faro/landing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FARO landing page: the real faro-core engine in WebAssembly and the verified test dashboard.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "wasm": "wasm-pack build ../../crates/faro-wasm --target web --release --out-dir ../../apps/landing/src/wasm --out-name faro_wasm --no-pack",
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "5.3.1",
+    "lucide-react": "1.91.0",
+    "motion": "15.0.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vite-plugin-wasm": "3.6.0"
+  }
+}

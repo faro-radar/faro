@@ -106,7 +106,13 @@ impl ParsedCapture {
         draft.provider = self.provider.clone();
         draft.purchase_date = self
             .purchase_date
-            .filter(|p| *p <= due || self.return_window_days.is_some());
+            .filter(|p| *p <= due || self.return_window_days.is_some())
+            // A trial of N days ending on `due` started N days before.
+            .or_else(|| {
+                self.trial_days
+                    .map(|days| add_days(due, -i64::from(days)))
+                    .filter(|start| *start < due)
+            });
         draft.notice_period_days = self
             .notice_period_days
             .unwrap_or_else(|| category.default_notice_days());

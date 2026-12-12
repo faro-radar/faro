@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="it" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- No third parties, enforced by the browser: everything on this page comes from this origin. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <title>FARO — Illumina ciò che conta, prima che scada</title>
+    <meta
+      name="description"
+      content="Il radar privato di scadenze, garanzie, contratti e abbonamenti. Motore in Rust, UI Flutter Impeller, tutto sul tuo dispositivo: provalo qui, compilato in WebAssembly."
+    />
+    <meta name="theme-color" content="#0A0C0F" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="canonical" href="https://faro-radar.github.io/faro/" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:title" content="FARO — Illumina ciò che conta, prima che scada" />
+    <meta property="og:description" content="Non ti ricorda quando scade. Ti mostra da quando conviene agire. Locale, cifrato, senza abbonamenti." />
+    <meta property="og:url" content="https://faro-radar.github.io/faro/" />
+    <meta property="og:image" content="https://faro-radar.github.io/faro/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 3rem 1.5rem; font-family: sans-serif; color: #f3f5f8">
+        FARO è un radar privato per scadenze, garanzie, contratti e abbonamenti. Questa pagina esegue il motore Rust in
+        WebAssembly e richiede JavaScript. Il codice è su
+        <a style="color: #e8b85f" href="https://github.com/faro-radar/faro">github.com/faro-radar/faro</a>.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

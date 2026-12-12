@@ -270,6 +270,7 @@ pub fn demo_dataset(today: NaiveDate) -> DemoDataset {
         2,
     );
     adobe.provider = s("Adobe");
+    adobe.purchase_date = Some(add_days(today, -6)); // 7-day trial
     adobe.amount_cents = Some(0);
     adobe.post_promo_amount_cents = Some(2_459);
     adobe.is_promo_cliff = true;

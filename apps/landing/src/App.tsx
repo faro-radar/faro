@@ -1,0 +1,39 @@
+import { MotionConfig } from 'motion/react';
+import { Backstage } from './components/backstage/Backstage';
+import { Footer } from './components/Footer';
+import { Hero } from './components/hero/Hero';
+import { Nav } from './components/Nav';
+import { Playground } from './components/playground/Playground';
+import { Problem } from './components/problem/Problem';
+import { VerifiedTestsDashboard } from './components/tests/VerifiedTestsDashboard';
+import { EngineProvider } from './lib/engine';
+import { ReportProvider } from './lib/report';
+import { ThemeProvider } from './lib/theme';
+
+export function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider>
+        <EngineProvider>
+          <ReportProvider>
+            <a
+              href="#contenuto"
+              className="fixed top-3 left-3 z-[60] -translate-y-20 rounded-full bg-gold px-4 py-2.5 text-sm font-bold text-on-gold focus:translate-y-0"
+            >
+              Vai al contenuto
+            </a>
+            <Nav />
+            <main id="contenuto">
+              <Hero />
+              <Problem />
+              <Playground />
+              <Backstage />
+              <VerifiedTestsDashboard />
+            </main>
+            <Footer />
+          </ReportProvider>
+        </EngineProvider>
+      </ThemeProvider>
+    </MotionConfig>
+  );
+}

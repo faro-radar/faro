@@ -1,0 +1,296 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/plus-jakarta-sans/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+
+/*
+ * Design tokens, value for value those of apps/mobile/lib/design_system/tokens.dart
+ * (checked by tests/e2e/design-tokens.spec.ts).
+ * `*-ink` are the text-safe accents derived by FaroInk.ink(): WCAG AA on every surface.
+ */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-primary: #0a0c0f;
+  --bg-elevated-1: #12161c;
+  --bg-elevated-2: #1a2029;
+  --bg-glass: rgba(18, 22, 28, 0.78);
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-top-specular: rgba(255, 255, 255, 0.14);
+  --text-primary: #f3f5f8;
+  --text-secondary: #94a0b2;
+  --text-muted: #5e6978;
+  --beacon-gold: #e8b85f;
+  --status-calm: #2dd4a3;
+  --status-approaching: #f4b03e;
+  --status-action-window: #ff6b4a;
+  --status-urgent: #f43f5e;
+  --gold-ink: #e8b85f;
+  --calm-ink: #2dd4a3;
+  --approaching-ink: #f4b03e;
+  --window-ink: #ff6e4d;
+  --urgent-ink: #f46780;
+  --identity-ink: #60a5fa;
+  --warranty-ink: #34d399;
+  --subscription-ink: #f59e0b;
+  --contract-ink: #fb7185;
+  --vehicle-ink: #38bdf8;
+  --home-ink: #a98dfa;
+  --health-ink: #2dd4bf;
+  --foil-alpha: 0.09;
+  --shadow-card: 0 24px 60px -28px rgba(0, 0, 0, 0.75);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg-primary: #f5f4ef;
+  --bg-elevated-1: #ffffff;
+  --bg-elevated-2: #eceae2;
+  --bg-glass: rgba(245, 244, 239, 0.84);
+  --border-hairline: rgba(15, 23, 42, 0.08);
+  --border-top-specular: rgba(255, 255, 255, 0.92);
+  --text-primary: #11161f;
+  --text-secondary: #525e70;
+  --text-muted: #8a94a3;
+  --beacon-gold: #c68b1c;
+  --status-calm: #0f9d75;
+  --status-approaching: #d9820b;
+  --status-action-window: #e04726;
+  --status-urgent: #d61f42;
+  --gold-ink: #76581d;
+  --calm-ink: #106753;
+  --approaching-ink: #815214;
+  --window-ink: #9e3724;
+  --urgent-ink: #a71d3a;
+  --identity-ink: #3a6091;
+  --warranty-ink: #206955;
+  --subscription-ink: #7e5715;
+  --contract-ink: #8f4756;
+  --vehicle-ink: #236383;
+  --home-ink: #625595;
+  --health-ink: #1d6a65;
+  --foil-alpha: 0.18;
+  --shadow-card: 0 24px 50px -30px rgba(15, 23, 42, 0.28);
+}
+
+:root {
+  --cat-identity: #60a5fa;
+  --cat-warranty: #34d399;
+  --cat-subscription: #f59e0b;
+  --cat-contract: #fb7185;
+  --cat-vehicle: #38bdf8;
+  --cat-home: #a78bfa;
+  --cat-health: #2dd4bf;
+  --ink-on-gold: #1a1206;
+  --ink-on-emerald: #04140e;
+}
+
+@theme inline {
+  --color-page: var(--bg-primary);
+  --color-raised: var(--bg-elevated-1);
+  --color-raised-2: var(--bg-elevated-2);
+  --color-glass: var(--bg-glass);
+  --color-hairline: var(--border-hairline);
+  --color-specular: var(--border-top-specular);
+  --color-ink: var(--text-primary);
+  --color-ink-2: var(--text-secondary);
+  --color-ornament: var(--text-muted);
+  --color-gold: var(--beacon-gold);
+  --color-calm: var(--status-calm);
+  --color-approaching: var(--status-approaching);
+  --color-window: var(--status-action-window);
+  --color-urgent: var(--status-urgent);
+  --color-gold-ink: var(--gold-ink);
+  --color-calm-ink: var(--calm-ink);
+  --color-window-ink: var(--window-ink);
+  --color-urgent-ink: var(--urgent-ink);
+  --color-on-gold: var(--ink-on-gold);
+  --color-on-emerald: var(--ink-on-emerald);
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+  --radius-card: 24px;
+  --radius-inner: 12px;
+  --radius-control: 14px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    background: var(--bg-primary);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-weight: 450;
+    font-feature-settings: 'ss01', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    transition: background-color 260ms ease, color 260ms ease;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--beacon-gold) 34%, transparent);
+  }
+  :focus-visible {
+    outline: 2px solid var(--gold-ink);
+    outline-offset: 3px;
+  }
+  button,
+  [role='button'] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4.5vw, 48px);
+  }
+  .eyebrow {
+    font-size: 11px;
+    line-height: 1.2;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  .display {
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    /* The space after the euro sign is a full monospace cell: tighten it. */
+    word-spacing: -0.33em;
+  }
+  /* Code and JSON keep the real monospace grid, indentation included. */
+  .code {
+    word-spacing: normal;
+    letter-spacing: 0;
+  }
+  .card {
+    background: var(--bg-elevated-1);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-card);
+  }
+  /* Anodized surface: a thin diagonal sheen under the content. */
+  .foil {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, var(--bg-elevated-1)), var(--bg-elevated-1) 70%);
+  }
+  .foil::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(
+      114deg,
+      transparent calc(var(--tilt, 50%) - 16%),
+      rgb(255 246 224 / calc(var(--foil-alpha) * 0.5)) calc(var(--tilt, 50%) - 5%),
+      rgb(255 246 224 / var(--foil-alpha)) var(--tilt, 50%),
+      rgb(255 246 224 / calc(var(--foil-alpha) * 0.5)) calc(var(--tilt, 50%) + 5%),
+      transparent calc(var(--tilt, 50%) + 16%)
+    );
+  }
+  .odometer {
+    --row: 1.2em;
+    line-height: 1.2em;
+  }
+  @supports (height: round(up, 1.2em, 1px)) {
+    .odometer {
+      --row: round(up, 1.2em, 1px);
+      line-height: round(up, 1.2em, 1px);
+    }
+  }
+  .odometer-window {
+    position: relative;
+    display: inline-block;
+    width: 1ch;
+    height: var(--row);
+    overflow: hidden;
+  }
+  .odometer-column {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    display: grid;
+    grid-auto-rows: var(--row);
+    justify-items: center;
+    transform: translateY(calc(var(--digit, 0) * var(--row) * -1));
+    will-change: transform;
+  }
+  .hatch {
+    background-image: repeating-linear-gradient(
+      135deg,
+      color-mix(in srgb, currentColor 34%, transparent) 0 1px,
+      transparent 1px 5px
+    );
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .range {
+    appearance: none;
+    width: 100%;
+    height: 44px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    border: 1px solid var(--border-hairline);
+    background: linear-gradient(to right, var(--beacon-gold) var(--fill, 0%), var(--bg-elevated-2) var(--fill, 0%)) border-box;
+  }
+  .range::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(to right, var(--beacon-gold) var(--fill, 0%), var(--bg-elevated-2) var(--fill, 0%)) border-box;
+  }
+  .range::-webkit-slider-thumb {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    margin-top: -10px;
+    border-radius: 999px;
+    background: var(--text-primary);
+    border: 7px solid var(--bg-elevated-1);
+    box-shadow: 0 0 0 1.5px var(--beacon-gold), 0 6px 16px -4px rgba(0, 0, 0, 0.5);
+  }
+  .range::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--text-primary);
+    border: 6px solid var(--bg-elevated-1);
+    box-shadow: 0 0 0 1.5px var(--beacon-gold);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

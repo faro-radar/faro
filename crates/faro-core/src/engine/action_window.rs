@@ -141,13 +141,21 @@ fn cycle_start_for(
 ) -> NaiveDate {
     let candidate = match focus {
         FocusKind::ReturnWindow => item.purchase_date,
-        FocusKind::Due => step_recurrence(
-            focus_date,
-            item.recurrence_type,
-            item.recurrence_interval_days,
-            -1,
-        )
-        .or(item.purchase_date),
+        FocusKind::Due => {
+            let cycle = step_recurrence(
+                focus_date,
+                item.recurrence_type,
+                item.recurrence_interval_days,
+                -1,
+            );
+            // Bought or started inside the current cycle (a 7-day trial that
+            // becomes a monthly plan): the story begins there, not before.
+            let started = item.purchase_date.filter(|start| *start < focus_date);
+            match (cycle, started) {
+                (Some(cycle), Some(started)) => Some(cycle.max(started)),
+                (cycle, started) => cycle.or(started),
+            }
+        }
     };
     let fallback = {
         let notice = days_between(window_start, focus_date).max(0);
@@ -674,6 +682,22 @@ mod tests {
         assert_eq!(h.cycle_start, h.action_window_start);
         assert_eq!(h.action_zone_start_ratio, 0.0);
         assert!(h.progress_ratio > 0.0);
+    }
+
+    #[test]
+    fn a_trial_starts_when_it_was_activated() {
+        // 7-day trial started yesterday, then 24 €/month.
+        let today = d(2026, 12, 12);
+        let mut it = item(Category::SubscriptionTrial, d(2026, 12, 18), 2);
+        it.recurrence_type = RecurrenceType::Monthly;
+        it.purchase_date = Some(d(2026, 12, 11));
+        let h = evaluate(&it, today);
+        assert_eq!(h.cycle_start, d(2026, 12, 11));
+        assert!((h.progress_ratio - 1.0 / 7.0).abs() < 1e-9);
+        assert!((h.action_zone_start_ratio - 5.0 / 7.0).abs() < 1e-9);
+        // Once it is a regular monthly plan the purchase date is history.
+        it.due_date = d(2027, 3, 18);
+        assert_eq!(evaluate(&it, d(2027, 3, 1)).cycle_start, d(2027, 2, 18));
     }
 
     #[test]
