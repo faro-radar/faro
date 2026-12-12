@@ -1,13 +1,13 @@
-import Flutter
-import Testing
-import UIKit
+import XCTest
 
-struct RunnerTests {
+@testable import Runner
 
-  func testExample() {
-    // If you add code to the Runner application, consider adding tests here.
-    // See https://developer.apple.com/xcode/swift-testing/ for more information about using
-    // Swift Testing.
+/// Runs inside the app: by then AppDelegate has finished launching.
+final class RunnerTests: XCTestCase {
+  func testTheVaultFolderIsExcludedFromBackups() throws {
+    let folder = try XCTUnwrap(
+      FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first)
+    let values = try folder.resourceValues(forKeys: [.isExcludedFromBackupKey])
+    XCTAssertEqual(values.isExcludedFromBackup, true)
   }
-
 }
