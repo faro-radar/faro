@@ -25,7 +25,7 @@ function pubVersions(lock: string, names: readonly string[]): Record<string, str
 }
 
 const CRATES = [
-  'rusqlite', 'chrono', 'serde', 'aes-gcm', 'argon2', 'getrandom', 'image', 'thiserror',
+  'rusqlite', 'chrono', 'serde', 'aes-gcm', 'argon2', 'getrandom', 'image', 'hayro', 'thiserror',
   'proptest', 'criterion', 'flutter_rust_bridge', 'wasm-bindgen', 'serde-wasm-bindgen',
   'faro-core', 'faro-ffi', 'faro-wasm',
 ] as const;

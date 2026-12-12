@@ -67,7 +67,7 @@ node scripts/run-all-verifications.mjs
 
 Lo script esegue formattazione, clippy, test e property test in Rust, benchmark, `flutter analyze`, test Flutter, compilazione degli shader, build della landing e test Playwright su desktop e mobile. Poi scrive [`verified-test-report.json`](apps/landing/public/verified-test-report.json), l'unica fonte della [dashboard pubblica](https://faro-radar.github.io/faro/#test). Nomi, esiti e durate arrivano dagli strumenti: se un test fallisce, il report lo dice e il sito non viene pubblicato.
 
-**Cosa non è verificato.** I 120 fotogrammi al secondo sono un obiettivo di progetto: nessun test li misura su un telefono. Vale lo stesso per vibrazione, biometria e fotocamera, che i test simulano.
+**Cosa non è verificato.** I 120 fotogrammi al secondo sono un obiettivo di progetto: nessun test li misura su un telefono. Vale lo stesso per vibrazione, biometria e fotocamera, che i test simulano. Anche la compilazione completa per Android e iOS resta fuori dal report: si avvia a mano dal workflow [`mobile-flutter`](https://github.com/faro-radar/faro/actions/workflows/mobile-flutter.yml).
 
 ## Documenti
 

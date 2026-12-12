@@ -3,9 +3,9 @@ name: mobile-flutter
 on:
   push:
     branches: [main]
-    paths: [apps/mobile/**, crates/**, Cargo.*, rust-toolchain.toml, scripts/check-shaders.mjs, .github/workflows/mobile-flutter.yml]
+    paths: [apps/mobile/**, crates/**, Cargo.*, rust-toolchain.toml, scripts/check-shaders.mjs, scripts/rust-licenses.mjs, .github/workflows/mobile-flutter.yml]
   pull_request:
-    paths: [apps/mobile/**, crates/**, Cargo.*, rust-toolchain.toml, scripts/check-shaders.mjs, .github/workflows/mobile-flutter.yml]
+    paths: [apps/mobile/**, crates/**, Cargo.*, rust-toolchain.toml, scripts/check-shaders.mjs, scripts/rust-licenses.mjs, .github/workflows/mobile-flutter.yml]
   workflow_dispatch:
 
 permissions:
@@ -42,6 +42,8 @@ jobs:
         run: flutter analyze --no-pub
       - name: Shader GLSL per Metal, Vulkan e OpenGL ES
         run: node scripts/check-shaders.mjs
+      - name: Le licenze delle librerie Rust sono aggiornate
+        run: node scripts/rust-licenses.mjs --check
       - name: Libreria Rust per i test
         run: cargo build -p faro-ffi
       - name: flutter test, sul vero motore Rust

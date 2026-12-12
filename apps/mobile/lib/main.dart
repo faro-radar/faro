@@ -1,13 +1,12 @@
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'app.dart';
 import 'core/gateway.dart';
+import 'core/licenses.dart';
 import 'core/providers.dart';
 import 'motion/shader_programs.dart';
 import 'rust_bridge/frb_generated.dart';
@@ -28,7 +27,7 @@ Future<void> main() async {
     seedDemo: true,
   );
   await FaroShaders.preloadAll();
-  LicenseRegistry.addLicense(_fontLicenses);
+  registerBundledLicenses();
 
   runApp(
     ProviderScope(
@@ -36,15 +35,4 @@ Future<void> main() async {
       child: const FaroApp(),
     ),
   );
-}
-
-/// The bundled fonts are under the SIL Open Font License, which asks to ship
-/// its text with them: shown in Impostazioni → Licenze open source.
-Stream<LicenseEntry> _fontLicenses() async* {
-  for (final (font, file) in const [
-    ('Plus Jakarta Sans', 'OFL-PlusJakartaSans.txt'),
-    ('JetBrains Mono', 'OFL-JetBrainsMono.txt'),
-  ]) {
-    yield LicenseEntryWithLineBreaks([font], await rootBundle.loadString('assets/fonts/$file'));
-  }
 }

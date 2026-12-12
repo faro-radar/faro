@@ -90,6 +90,12 @@ flutter_rust_bridge_codegen generate
 
 I file generati (`lib/rust_bridge` e `crates/faro-ffi/src/frb_generated.rs`) vanno nel commit: la CI li rigenera e si ferma se non coincidono.
 
+Se cambi una dipendenza Rust, aggiorna anche i testi delle licenze mostrati nell'app:
+
+```bash
+node scripts/rust-licenses.mjs
+```
+
 ## Pubblicare sugli store
 
 **Android.** Crea una chiave di upload e un file `android/key.properties`, già escluso da git:

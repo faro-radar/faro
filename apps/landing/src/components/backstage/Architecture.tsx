@@ -30,14 +30,14 @@ const BLOCKS: readonly Block[] = [
     role: 'Il motore',
     icon: Cog,
     path: 'crates/faro-core',
-    summary: 'Finestre d’azione, parser, proiezioni, lettere, database e cifratura. Rust puro, nessuna dipendenza dalla UI.',
+    summary: 'Finestre d’azione, parser, proiezioni, lettere, database, cifratura e PDF. Nessuna dipendenza dalla UI.',
     flow: ['Frase o scheda', 'Item validato', 'SQLite in WAL', 'evaluate(item, oggi)', 'Horizon'],
     facts: [
       'Niente garbage collector: la memoria si libera quando il valore esce di scena.',
       'Non legge mai l’orologio: «oggi» è sempre un parametro, quindi ogni risultato si può rifare in un test.',
       'Il denaro è in centesimi interi a 64 bit: nessun arrotondamento in virgola mobile.',
     ],
-    stack: pick(crates, ['rusqlite', 'chrono', 'aes-gcm', 'argon2', 'image', 'proptest', 'criterion']),
+    stack: pick(crates, ['rusqlite', 'chrono', 'aes-gcm', 'argon2', 'image', 'hayro', 'proptest', 'criterion']),
   },
   {
     id: 'ffi',
@@ -48,7 +48,7 @@ const BLOCKS: readonly Block[] = [
     summary: 'Collega Dart e Rust nello stesso processo. I/O, crittografia e immagini girano fuori dal thread della UI.',
     flow: ['Gesto in Dart', 'async fn in Rust', 'Scrittura su SQLite', 'StreamSink', 'Provider Riverpod'],
     facts: [
-      'Database, backup e scontrini sono async fn: il thread della UI non aspetta mai.',
+      'Database, backup, scontrini e PDF sono async fn: il thread della UI non aspetta mai.',
       'Due stream reattivi, watch_horizon e watch_pulse, avvisano la UI a ogni modifica.',
       'I nodi del radar attraversano il confine in un solo Float32List, mai uno per uno e mai a ogni fotogramma.',
     ],

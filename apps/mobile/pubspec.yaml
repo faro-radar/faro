@@ -49,6 +49,7 @@ flutter:
   assets:
     - assets/fonts/OFL-PlusJakartaSans.txt
     - assets/fonts/OFL-JetBrainsMono.txt
+    - assets/licenses/rust.json
 
   # Fonts are bundled (SIL OFL 1.1, see assets/fonts): zero runtime network requests.
   fonts:
