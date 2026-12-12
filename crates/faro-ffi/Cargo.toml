@@ -1,0 +1,27 @@
+[package]
+name = "faro-ffi"
+description = "Native bridge between the FARO Flutter app and faro-core (flutter_rust_bridge v2)."
+version.workspace = true
+edition = "2021"
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[lib]
+name = "faro_ffi"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+faro-core = { workspace = true, features = ["storage", "crypto", "imaging"] }
+flutter_rust_bridge.workspace = true
+anyhow = "1.0.100"
+chrono.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }
