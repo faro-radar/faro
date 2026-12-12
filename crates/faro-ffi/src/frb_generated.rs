@@ -39,7 +39,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1660153199;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -91110126;
 
 // Section: executor
 
@@ -1296,6 +1296,42 @@ fn wire__crate__api__vault__snooze_item_impl(
         },
     )
 }
+fn wire__crate__api__engine__unwatch_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_async::<flutter_rust_bridge::for_generated::SseCodec, _, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "unwatch",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_subscription_id = <u32>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| async move {
+                transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
+                    (move || async move {
+                        let output_ok = crate::api::engine::unwatch(api_subscription_id).await?;
+                        std::result::Result::Ok(output_ok)
+                    })()
+                    .await,
+                )
+            }
+        },
+    )
+}
 fn wire__crate__api__vault__update_item_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -1391,6 +1427,7 @@ fn wire__crate__api__vault__watch_horizon_impl(
             };
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_subscription_id = <u32>::sse_decode(&mut deserializer);
             let api_horizon_days = <u32>::sse_decode(&mut deserializer);
             let api_sink = <StreamSink<
                 crate::api::types::HorizonSnapshot,
@@ -1400,8 +1437,11 @@ fn wire__crate__api__vault__watch_horizon_impl(
             move |context| {
                 transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
                     (move || {
-                        let output_ok =
-                            crate::api::vault::watch_horizon(api_horizon_days, api_sink)?;
+                        let output_ok = crate::api::vault::watch_horizon(
+                            api_subscription_id,
+                            api_horizon_days,
+                            api_sink,
+                        )?;
                         std::result::Result::Ok(output_ok)
                     })(),
                 )
@@ -1431,6 +1471,7 @@ fn wire__crate__api__pulse__watch_pulse_impl(
             };
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_subscription_id = <u32>::sse_decode(&mut deserializer);
             let api_sink = <StreamSink<
                 crate::api::types::PulseSnapshot,
                 flutter_rust_bridge::for_generated::SseCodec,
@@ -1439,7 +1480,8 @@ fn wire__crate__api__pulse__watch_pulse_impl(
             move |context| {
                 transform_result_sse::<_, flutter_rust_bridge::for_generated::anyhow::Error>(
                     (move || {
-                        let output_ok = crate::api::pulse::watch_pulse(api_sink)?;
+                        let output_ok =
+                            crate::api::pulse::watch_pulse(api_subscription_id, api_sink)?;
                         std::result::Result::Ok(output_ok)
                     })(),
                 )
@@ -2794,10 +2836,11 @@ fn pde_ffi_dispatcher_primary_impl(
         32 => wire__crate__api__settings__set_preference_impl(port, ptr, rust_vec_len, data_len),
         33 => wire__crate__api__engine__set_today_impl(port, ptr, rust_vec_len, data_len),
         34 => wire__crate__api__vault__snooze_item_impl(port, ptr, rust_vec_len, data_len),
-        35 => wire__crate__api__vault__update_item_impl(port, ptr, rust_vec_len, data_len),
-        36 => wire__crate__api__vault__vault_overview_impl(port, ptr, rust_vec_len, data_len),
-        37 => wire__crate__api__vault__watch_horizon_impl(port, ptr, rust_vec_len, data_len),
-        38 => wire__crate__api__pulse__watch_pulse_impl(port, ptr, rust_vec_len, data_len),
+        35 => wire__crate__api__engine__unwatch_impl(port, ptr, rust_vec_len, data_len),
+        36 => wire__crate__api__vault__update_item_impl(port, ptr, rust_vec_len, data_len),
+        37 => wire__crate__api__vault__vault_overview_impl(port, ptr, rust_vec_len, data_len),
+        38 => wire__crate__api__vault__watch_horizon_impl(port, ptr, rust_vec_len, data_len),
+        39 => wire__crate__api__pulse__watch_pulse_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }

@@ -1,0 +1,374 @@
+import 'dart:ui' as ui;
+
+import 'package:flutter/services.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../motion/motion_scope.dart';
+import '../motion/tactile_pressable.dart';
+import '../rust_bridge/api/types.dart';
+import 'theme.dart';
+import 'tokens.dart';
+import 'typography.dart';
+
+/// Lucide icon vocabulary (vector icons only, never emoji).
+abstract final class FaroIcons {
+  static IconData category(CategoryDto c) => switch (c) {
+        CategoryDto.identityDocument => LucideIcons.idCard,
+        CategoryDto.warrantyReturn => LucideIcons.shieldCheck,
+        CategoryDto.subscriptionTrial => LucideIcons.repeat,
+        CategoryDto.contractPromo => LucideIcons.fileSignature,
+        CategoryDto.vehicleAsset => LucideIcons.car,
+        CategoryDto.homeMaintenance => LucideIcons.house,
+        CategoryDto.healthRecurring => LucideIcons.heartPulse,
+        CategoryDto.custom => LucideIcons.sparkles,
+      };
+
+  /// Icon names coming from Rust (spaces, blueprints).
+  static IconData named(String name) => switch (name) {
+        'user' => LucideIcons.user,
+        'users' => LucideIcons.users,
+        'house' => LucideIcons.house,
+        'car' => LucideIcons.car,
+        'cpu' => LucideIcons.cpu,
+        'repeat' => LucideIcons.repeat,
+        'plane' => LucideIcons.plane,
+        'id-card' => LucideIcons.idCard,
+        'car-front' => LucideIcons.carFront,
+        'heart-pulse' => LucideIcons.heartPulse,
+        'stamp' => LucideIcons.stamp,
+        'smartphone' => LucideIcons.smartphone,
+        'washing-machine' => LucideIcons.washingMachine,
+        'package-open' => LucideIcons.packageOpen,
+        'wifi' => LucideIcons.wifi,
+        'zap' => LucideIcons.zap,
+        'key-round' => LucideIcons.keyRound,
+        'smartphone-nfc' => LucideIcons.smartphoneNfc,
+        'credit-card' => LucideIcons.creditCard,
+        'timer' => LucideIcons.timer,
+        'tv' => LucideIcons.tv,
+        'app-window' => LucideIcons.appWindow,
+        'dumbbell' => LucideIcons.dumbbell,
+        'globe' => LucideIcons.globe,
+        'shield' => LucideIcons.shield,
+        'clipboard-check' => LucideIcons.clipboardCheck,
+        'receipt' => LucideIcons.receipt,
+        'wrench' => LucideIcons.wrench,
+        'flame' => LucideIcons.flame,
+        'air-vent' => LucideIcons.airVent,
+        'house-plus' => LucideIcons.housePlus,
+        'smile' => LucideIcons.smile,
+        'stethoscope' => LucideIcons.stethoscope,
+        'pill' => LucideIcons.pill,
+        'shield-check' => LucideIcons.shieldCheck,
+        'file-signature' => LucideIcons.fileSignature,
+        'sparkles' => LucideIcons.sparkles,
+        _ => LucideIcons.circleDot,
+      };
+}
+
+/// Frosted glass surface with an isolated BackdropFilter.
+class GlassPanel extends StatelessWidget {
+  const GlassPanel({
+    super.key,
+    required this.child,
+    this.borderRadius = FaroRadius.card,
+    this.padding = EdgeInsets.zero,
+    this.blur = 22,
+  });
+
+  final Widget child;
+  final double borderRadius;
+  final EdgeInsets padding;
+  final double blur;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = FaroPalette.of(context);
+    final radius = BorderRadius.circular(borderRadius);
+    return RepaintBoundary(
+      child: ClipRRect(
+        borderRadius: radius,
+        child: BackdropFilter(
+          filter: ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: palette.bgGlass,
+              borderRadius: radius,
+              border: Border.all(color: palette.borderHairline),
+            ),
+            child: Stack(
+              children: [
+                Positioned(
+                  top: 0,
+                  left: borderRadius / 2,
+                  right: borderRadius / 2,
+                  child: Container(height: 1, color: palette.borderTopSpecular.withValues(alpha: palette.isDark ? 0.5 : 0.9)),
+                ),
+                Padding(padding: padding, child: child),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Elevated editorial surface (cards, sections).
+class FaroSurface extends StatelessWidget {
+  const FaroSurface({
+    super.key,
+    required this.child,
+    this.padding = const EdgeInsets.all(FaroRadius.cardPadding),
+    this.borderRadius = FaroRadius.card,
+    this.color,
+  });
+
+  final Widget child;
+  final EdgeInsets padding;
+  final double borderRadius;
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = FaroPalette.of(context);
+    return Container(
+      padding: padding,
+      decoration: BoxDecoration(
+        color: color ?? palette.bgElevated1,
+        borderRadius: BorderRadius.circular(borderRadius),
+        border: Border.all(color: palette.borderHairline),
+      ),
+      child: child,
+    );
+  }
+}
+
+class StatusPill extends StatelessWidget {
+  const StatusPill({super.key, required this.status, required this.label});
+
+  final HorizonStatusDto status;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = FaroPalette.of(context);
+    final color = palette.statusColor(status);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.14),
+        borderRadius: BorderRadius.circular(FaroRadius.pill),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(width: 6, height: 6, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
+          const SizedBox(width: 6),
+          Text(label, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: color, letterSpacing: 0.2)),
+        ],
+      ),
+    );
+  }
+}
+
+class SectionHeader extends StatelessWidget {
+  const SectionHeader({super.key, required this.label, this.trailing});
+
+  final String label;
+  final Widget? trailing;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = FaroPalette.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(FaroSpace.x1, FaroSpace.x6, FaroSpace.x1, FaroSpace.x3),
+      child: Row(
+        children: [
+          Expanded(
+            child: Semantics(
+              header: true,
+              child: Text(label.toUpperCase(), style: FaroType.overline(palette.textMuted)),
+            ),
+          ),
+          ?trailing,
+        ],
+      ),
+    );
+  }
+}
+
+enum FaroButtonKind { primary, secondary, quiet, success, danger }
+
+class FaroButton extends StatelessWidget {
+  const FaroButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.icon,
+    this.kind = FaroButtonKind.primary,
+    this.expand = false,
+  });
+
+  final String label;
+  final VoidCallback? onPressed;
+  final IconData? icon;
+  final FaroButtonKind kind;
+  final bool expand;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = FaroPalette.of(context);
+    final (bg, fg, border) = switch (kind) {
+      FaroButtonKind.primary => (palette.beaconGold, palette.isDark ? const Color(0xFF1A1206) : Colors.white, null),
+      FaroButtonKind.success => (palette.statusCalm, palette.isDark ? const Color(0xFF04140E) : Colors.white, null),
+      FaroButtonKind.danger => (palette.statusUrgent.withValues(alpha: 0.12), palette.statusUrgent, palette.statusUrgent.withValues(alpha: 0.4)),
+      FaroButtonKind.secondary => (palette.bgElevated2, palette.textPrimary, palette.borderHairline),
+      FaroButtonKind.quiet => (Colors.transparent, palette.textSecondary, null),
+    };
+    final content = Row(
+      mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        if (icon != null) ...[Icon(icon, size: 18, color: fg), const SizedBox(width: FaroSpace.x2)],
+        Flexible(
+          child: Text(
+            label,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(color: fg, fontWeight: FontWeight.w700, fontSize: 15, letterSpacing: -0.1),
+          ),
+        ),
+      ],
+    );
+    return Opacity(
+      opacity: onPressed == null ? 0.45 : 1,
+      child: TactilePressable(
+        onTap: onPressed,
+        semanticLabel: label,
+        child: Container(
+          height: 52,
+          padding: const EdgeInsets.symmetric(horizontal: FaroSpace.x5),
+          decoration: BoxDecoration(
+            color: bg,
+            borderRadius: BorderRadius.circular(FaroRadius.control + 2),
+            border: border == null ? null : Border.all(color: border),
+          ),
+          child: content,
+        ),
+      ),
+    );
+  }
+}
+
+/// Copyable field of the Action Kit (customer code, serial, policy, amount):
+/// one tap copies it and shows a morphing micro-toast.
+class CopyField extends StatefulWidget {
+  const CopyField({super.key, required this.label, required this.value, this.mono = true});
+
+  final String label;
+  final String value;
+  final bool mono;
+
+  @override
+  State<CopyField> createState() => _CopyFieldState();
+}
+
+class _CopyFieldState extends State<CopyField> {
+  bool _copied = false;
+
+  Future<void> _copy() async {
+    await Clipboard.setData(ClipboardData(text: widget.value));
+    if (!mounted) return;
+    Haptics.selection(context);
+    setState(() => _copied = true);
+    await Future<void>.delayed(const Duration(milliseconds: 1400));
+    if (mounted) setState(() => _copied = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = FaroPalette.of(context);
+    return TactilePressable(
+      onTap: _copy,
+      semanticLabel: 'Copia ${widget.label}: ${widget.value}',
+      child: Container(
+        padding: const EdgeInsets.all(FaroSpace.x3),
+        decoration: BoxDecoration(
+          color: palette.bgElevated2,
+          borderRadius: BorderRadius.circular(FaroRadius.control),
+          border: Border.all(color: _copied ? palette.statusCalm.withValues(alpha: 0.6) : palette.borderHairline),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              children: [
+                Expanded(child: Text(widget.label, style: FaroType.overline(palette.textMuted))),
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 220),
+                  transitionBuilder: (child, animation) => ScaleTransition(scale: animation, child: child),
+                  child: _copied
+                      ? Text('Copiato', key: const ValueKey('ok'), style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: palette.statusCalm))
+                      : Icon(LucideIcons.copy, key: const ValueKey('copy'), size: 14, color: palette.textSecondary),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              widget.value,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: widget.mono
+                  ? FaroType.number(size: 14, color: palette.textPrimary)
+                  : TextStyle(fontWeight: FontWeight.w600, color: palette.textPrimary),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class EmptyState extends StatelessWidget {
+  const EmptyState({super.key, required this.icon, required this.title, required this.message, this.action});
+
+  final IconData icon;
+  final String title;
+  final String message;
+  final Widget? action;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = FaroPalette.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: FaroSpace.x10, horizontal: FaroSpace.x6),
+      child: Column(
+        children: [
+          Icon(icon, size: 36, color: palette.beaconGold),
+          const SizedBox(height: FaroSpace.x4),
+          Text(title, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: FaroSpace.x2),
+          Text(message, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium),
+          if (action != null) ...[const SizedBox(height: FaroSpace.x5), action!],
+        ],
+      ),
+    );
+  }
+}
+
+/// Shows a floating SnackBar with an optional undo action.
+void showFaroSnack(BuildContext context, String message, {String? actionLabel, VoidCallback? onAction}) {
+  final messenger = ScaffoldMessenger.maybeOf(context);
+  if (messenger == null) return;
+  messenger
+    ..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        content: Text(message),
+        duration: const Duration(seconds: 4),
+        action: actionLabel == null || onAction == null ? null : SnackBarAction(label: actionLabel, onPressed: onAction),
+      ),
+    );
+}

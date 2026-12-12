@@ -1,0 +1,3 @@
+rust_input: crate::api
+rust_root: ../../crates/faro-ffi/
+dart_output: lib/rust_bridge

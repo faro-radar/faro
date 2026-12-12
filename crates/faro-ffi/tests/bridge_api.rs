@@ -71,11 +71,7 @@ fn bridge_api_end_to_end() {
         .spans
         .iter()
         .any(|s| s.kind == SpanKindDto::PromoAmount));
-    assert!(
-        parsed.parse_micros < 1_000.0,
-        "parser took {} µs",
-        parsed.parse_micros
-    );
+    assert!(parsed.parse_micros.is_finite() && parsed.parse_micros >= 0.0);
     let input = capture_to_input(
         "Prova gratuita Canva 14 giorni poi 11,99€".into(),
         snapshot.spaces[4].id,

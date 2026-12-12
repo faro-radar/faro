@@ -15,8 +15,10 @@ use crate::frb_generated::StreamSink;
 pub struct Engine {
     pub repo: Repository,
     pub today: NaiveDate,
-    pub horizon_sinks: Vec<(u32, StreamSink<HorizonSnapshot>)>,
-    pub pulse_sinks: Vec<StreamSink<PulseSnapshot>>,
+    /// `(subscription id, horizon days, sink)`.
+    pub horizon_sinks: Vec<(u32, u32, StreamSink<HorizonSnapshot>)>,
+    /// `(subscription id, sink)`.
+    pub pulse_sinks: Vec<(u32, StreamSink<PulseSnapshot>)>,
 }
 
 impl Engine {
@@ -24,7 +26,7 @@ impl Engine {
     pub fn broadcast(&mut self) {
         let mut horizon_sinks = std::mem::take(&mut self.horizon_sinks);
         horizon_sinks.retain(
-            |(days, sink)| match convert::horizon_snapshot(self, *days) {
+            |(_, days, sink)| match convert::horizon_snapshot(self, *days) {
                 Ok(snapshot) => sink.add(snapshot).is_ok(),
                 Err(_) => true,
             },
@@ -33,10 +35,20 @@ impl Engine {
         if !self.pulse_sinks.is_empty() {
             if let Ok(snapshot) = convert::pulse_snapshot(self) {
                 let mut pulse_sinks = std::mem::take(&mut self.pulse_sinks);
-                pulse_sinks.retain(|sink| sink.add(snapshot.clone()).is_ok());
+                pulse_sinks.retain(|(_, sink)| sink.add(snapshot.clone()).is_ok());
                 self.pulse_sinks = pulse_sinks;
             }
         }
+    }
+}
+
+impl Engine {
+    /// Drops the sinks of `subscription_id`: flutter_rust_bridge then closes
+    /// the Dart stream, so `StreamSubscription.cancel()` completes promptly.
+    pub fn unwatch(&mut self, subscription_id: u32) {
+        self.horizon_sinks
+            .retain(|(id, _, _)| *id != subscription_id);
+        self.pulse_sinks.retain(|(id, _)| *id != subscription_id);
     }
 }
 

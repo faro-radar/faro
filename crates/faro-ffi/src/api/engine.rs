@@ -60,3 +60,11 @@ pub async fn set_today(today_iso: String) -> anyhow::Result<()> {
         Ok(())
     })
 }
+
+/// Closes the reactive streams opened with `subscription_id`.
+pub async fn unwatch(subscription_id: u32) -> anyhow::Result<()> {
+    state::with_engine(|engine| {
+        engine.unwatch(subscription_id);
+        Ok(())
+    })
+}

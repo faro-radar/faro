@@ -1,0 +1,72 @@
+name: faro
+description: "FARO - Radar privato delle scadenze. Rust core + Flutter Impeller."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+  flutter_rust_bridge: 2.13.0
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.2.0
+  local_auth: ^3.0.3
+  flutter_local_notifications: ^23.0.4
+  timezone: ^0.11.2
+  flutter_timezone: ^5.1.1
+  camera: ^0.12.2
+  image_picker: ^1.2.4
+  file_picker: ^13.6.1
+  share_plus: ^13.3.1
+  path_provider: ^2.1.6
+  flutter_secure_storage: ^11.2.0
+  lucide_icons_flutter: ^4.0.5
+  url_launcher: ^6.3.3
+  intl: ^0.20.3
+  faro_native:
+    path: rust_builder
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # GLSL fragment shaders, compiled ahead of time by impellerc for Impeller
+  # (Metal on iOS, Vulkan/GLES on Android).
+  shaders:
+    - shaders/horizon_radar.frag
+    - shaders/foil_sheen.frag
+    - shaders/scanner_reticle.frag
+    - shaders/savings_ripple.frag
+
+  # Fonts are bundled (SIL OFL 1.1, see assets/fonts): zero runtime network requests.
+  fonts:
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/PlusJakartaSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/PlusJakartaSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlusJakartaSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/PlusJakartaSans-ExtraBold.ttf
+          weight: 800
+    - family: JetBrainsMono
+      fonts:
+        - asset: assets/fonts/JetBrainsMono-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/JetBrainsMono-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/JetBrainsMono-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/JetBrainsMono-Bold.ttf
+          weight: 700

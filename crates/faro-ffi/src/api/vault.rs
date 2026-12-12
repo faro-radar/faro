@@ -25,13 +25,18 @@ pub async fn horizon_snapshot(horizon_days: u32) -> anyhow::Result<HorizonSnapsh
     with_engine(|e| Ok(convert::horizon_snapshot(e, horizon_days)?))
 }
 
-/// Reactive Living Horizon: emits now and after every mutation.
-pub fn watch_horizon(horizon_days: u32, sink: StreamSink<HorizonSnapshot>) -> anyhow::Result<()> {
+/// Reactive Living Horizon: emits now and after every mutation until
+/// [`crate::api::engine::unwatch`] is called with the same `subscription_id`.
+pub fn watch_horizon(
+    subscription_id: u32,
+    horizon_days: u32,
+    sink: StreamSink<HorizonSnapshot>,
+) -> anyhow::Result<()> {
     with_engine(|e| {
         let snapshot = convert::horizon_snapshot(e, horizon_days)?;
         sink.add(snapshot)
             .map_err(|_| anyhow::anyhow!("stream chiuso"))?;
-        e.horizon_sinks.push((horizon_days, sink));
+        e.horizon_sinks.push((subscription_id, horizon_days, sink));
         Ok(())
     })
 }
