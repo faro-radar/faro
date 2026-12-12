@@ -1,0 +1,20 @@
+# Rust
+/target/
+
+# Node / landing
+node_modules/
+apps/landing/dist/
+apps/landing/test-results/
+apps/landing/playwright-report/
+apps/landing/blob-report/
+apps/landing/.vite/
+
+# Verification pipeline scratch output (the published report lives in apps/landing/public)
+/reports/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/

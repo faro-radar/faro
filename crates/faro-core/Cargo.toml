@@ -1,0 +1,45 @@
+[package]
+name = "faro-core"
+description = "FARO local-first engine: action windows, NLP capture, cost projection, action kit, SQLite vault, encrypted backups and receipt enhancement."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+readme = "README.md"
+
+[features]
+default = ["storage", "crypto", "imaging"]
+# SQLite persistence (bundled C library: native targets only, not wasm32-unknown-unknown).
+storage = ["dep:rusqlite", "chrono/clock"]
+# Argon2id + AES-256-GCM encrypted vault backups.
+crypto = ["dep:aes-gcm", "dep:argon2", "dep:getrandom", "dep:base64", "dep:zeroize"]
+# Thermal receipt enhancement (decode, flatten, stretch, sharpen, encode).
+imaging = ["dep:image"]
+
+[dependencies]
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+rusqlite = { workspace = true, optional = true }
+aes-gcm = { workspace = true, optional = true }
+argon2 = { workspace = true, optional = true }
+getrandom = { workspace = true, optional = true }
+base64 = { workspace = true, optional = true }
+zeroize = { workspace = true, optional = true }
+image = { workspace = true, optional = true }
+
+[dev-dependencies]
+proptest.workspace = true
+criterion.workspace = true
+tempfile.workspace = true
+
+[[bench]]
+name = "engine"
+harness = false
+required-features = ["storage", "crypto", "imaging"]
+
+[lints]
+workspace = true

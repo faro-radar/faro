@@ -1,0 +1,11 @@
+# Normalize to LF everywhere (shell scripts used by cargokit on macOS/Linux, rustfmt on CI).
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.ttf binary
+*.otf binary
+*.woff2 binary
+*.wasm binary
+*.jar binary
