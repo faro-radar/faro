@@ -6,7 +6,7 @@ import '../../rust_bridge/api/types.dart';
 /// Color of each kind of recognized fragment (shared by chips and the
 /// in-field highlight).
 Color spanColor(FaroPalette palette, SpanKindDto kind) => switch (kind) {
-      SpanKindDto.amount => palette.beaconGold,
+      SpanKindDto.amount => palette.beacon,
       SpanKindDto.promoAmount => palette.statusActionWindow,
       SpanKindDto.dueDate => palette.statusApproaching,
       SpanKindDto.purchaseDate => FaroCategoryColors.warranty,
@@ -26,7 +26,7 @@ class SpanHighlightController extends TextEditingController {
   SpanHighlightController({super.text});
 
   List<TokenSpanDto> _spans = const [];
-  FaroPalette _palette = FaroPalette.obsidianStudio;
+  FaroPalette _palette = FaroPalette.aeroNight;
 
   void applySpans(List<TokenSpanDto> spans, FaroPalette palette) {
     _spans = spans;

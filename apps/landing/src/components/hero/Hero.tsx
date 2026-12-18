@@ -33,7 +33,7 @@ function VerifiedBadge() {
       data-testid="verified-badge"
       className="group inline-flex max-w-full items-center gap-2.5 rounded-full border border-hairline bg-glass py-2 pr-3.5 pl-2.5 text-[12px] leading-snug font-semibold text-ink-2 backdrop-blur-md transition-colors hover:text-ink"
     >
-      <Icon size={17} aria-hidden="true" className={`shrink-0 ${verified ? 'text-calm-ink' : failed ? 'text-urgent-ink' : 'text-gold-ink'}`} />
+      <Icon size={17} aria-hidden="true" className={`shrink-0 ${verified ? 'text-calm-ink' : failed ? 'text-urgent-ink' : 'text-beacon-ink'}`} />
       <span>100% Rust Core • 120fps Impeller • Zero Cloud • {verdict}</span>
       <ArrowDown size={13} aria-hidden="true" className="shrink-0 transition-transform group-hover:translate-y-0.5" />
     </a>
@@ -110,7 +110,6 @@ export function Hero() {
         trackPointer
         className="absolute inset-x-0 top-0 h-[130%] w-full"
       />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-linear-to-t from-page to-transparent" />
       {vault && size.width >= 1024 && (
         <div className="absolute inset-0">
           <HorizonNodes vault={vault} size={size} onPick={(id) => setFocus((current) => ({ id, pick: (current?.pick ?? 0) + 1 }))} />
@@ -131,13 +130,13 @@ export function Hero() {
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <a
               href="#playground"
-              className="inline-flex min-h-13 items-center gap-2 rounded-[16px] bg-gold px-6 text-[15px] font-bold text-on-gold transition-[filter] hover:brightness-108"
+              className="inline-flex min-h-13 items-center gap-2 gel rounded-full px-6 text-[15px] font-bold text-on-beacon transition-[filter] hover:brightness-108"
             >
               Prova il motore qui sotto
             </a>
             <a
               href={REPO_URL}
-              className="inline-flex min-h-13 items-center gap-1.5 rounded-[16px] border border-hairline bg-glass px-5 text-[15px] font-bold backdrop-blur-md transition-colors hover:bg-raised-2"
+              className="card inline-flex min-h-13 items-center gap-1.5 rounded-full! px-5 text-[15px] font-bold text-ink transition-colors hover:bg-raised-2"
             >
               Leggi il codice <ArrowUpRight size={16} aria-hidden="true" />
             </a>

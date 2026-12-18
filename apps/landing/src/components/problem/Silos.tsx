@@ -90,7 +90,7 @@ export function Silos({ vault }: { vault: DemoVault }) {
         {view === 'faro' && (
           <motion.div
             aria-hidden="true"
-            className="absolute top-4 bottom-4 left-[17px] w-px origin-top bg-linear-to-b from-window via-gold to-calm md:left-[21px]"
+            className="absolute top-4 bottom-4 left-[17px] w-px origin-top bg-linear-to-b from-window via-beacon to-calm md:left-[21px]"
             initial={{ scaleY: 0 }}
             animate={{ scaleY: 1 }}
             transition={springTransition('heavy')}

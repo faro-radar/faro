@@ -240,7 +240,7 @@ class _ItemFormSheetState extends ConsumerState<ItemFormSheet> {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(LucideIcons.lightbulb, size: 16, color: palette.beaconGold),
+                  Icon(LucideIcons.lightbulb, size: 16, color: palette.beacon),
                   const SizedBox(width: FaroSpace.x2),
                   Expanded(child: Text(widget.ruleNote!, style: text.bodySmall)),
                 ],

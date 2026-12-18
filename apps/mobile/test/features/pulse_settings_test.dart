@@ -44,13 +44,13 @@ void main() {
     expect(harness.haptics.count('HapticFeedbackType.selectionClick'), greaterThanOrEqualTo(6));
   });
 
-  testWidgets('theme switch to Warm Alabaster persists through Rust preferences', (tester) async {
+  testWidgets('theme switch to Notte persists through Rust preferences', (tester) async {
     final harness = await pumpFaroApp(tester, fx, location: '/settings');
-    expect(FaroPalette.of(tester.element(find.text('Impostazioni').first)).isDark, isTrue);
-    await tester.tap(find.text('Warm Alabaster'));
+    expect(FaroPalette.of(tester.element(find.text('Impostazioni').first)).isDark, isFalse, reason: 'Cielo is the default');
+    await tester.tap(find.text('Notte'));
     await pumpFrames(tester, const Duration(milliseconds: 600));
-    expect(harness.gateway.preferenceWrites['theme'], 'light');
-    expect(FaroPalette.of(tester.element(find.text('Impostazioni').first)).isDark, isFalse);
+    expect(harness.gateway.preferenceWrites['theme'], 'dark');
+    expect(FaroPalette.of(tester.element(find.text('Impostazioni').first)).isDark, isTrue);
   });
 
   testWidgets('reduce motion and haptics toggles are stored', (tester) async {

@@ -36,7 +36,7 @@ function Step({ icon, title, children, done }: { icon: ReactNode; title: string;
   return (
     <li className="relative flex gap-4 pb-7 last:pb-0">
       <span aria-hidden="true" className="absolute top-11 bottom-0 left-[21px] w-px bg-hairline [li:last-child>&]:hidden" />
-      <span className={`z-10 grid size-11 shrink-0 place-items-center rounded-inner transition-colors ${done ? 'bg-gold text-on-gold' : 'bg-raised-2 text-ink-2'}`}>{icon}</span>
+      <span className={`z-10 grid size-11 shrink-0 place-items-center rounded-inner transition-colors ${done ? 'bg-beacon text-on-beacon' : 'bg-raised-2 text-ink-2'}`}>{icon}</span>
       <div className="min-w-0 flex-1 pt-1">
         <h4 className="text-[15px] font-bold">{title}</h4>
         <div className="mt-1 text-[13.5px] leading-relaxed text-ink-2">{children}</div>
@@ -87,7 +87,7 @@ function Demo({ engine }: { engine: FaroEngine }) {
     setBusy(null);
   };
 
-  const field = 'w-full rounded-[14px] border border-hairline bg-raised-2 px-4 text-[14px] outline-none focus:border-gold/70';
+  const field = 'w-full rounded-[14px] border border-hairline bg-raised-2 px-4 text-[14px] outline-none focus:border-beacon/70';
 
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14" data-testid="crypto-demo">
@@ -146,7 +146,7 @@ function Demo({ engine }: { engine: FaroEngine }) {
           <Pressable
             onClick={() => void seal()}
             disabled={busy !== null}
-            className="inline-flex h-12 items-center justify-center gap-2 rounded-[14px] bg-gold px-5 text-[14px] font-bold text-on-gold disabled:opacity-60"
+            className="inline-flex h-12 items-center justify-center gap-2 gel rounded-full px-5 text-[14px] font-bold text-on-beacon disabled:opacity-60"
           >
             <Lock size={16} aria-hidden="true" /> {busy === 'seal' ? 'Derivo la chiave…' : 'Cifra'}
           </Pressable>
@@ -178,7 +178,7 @@ function Demo({ engine }: { engine: FaroEngine }) {
                     setSealed({ ...sealed, envelope: tamper(sealed.envelope), tampered: !sealed.tampered });
                     setOpened(null);
                   }}
-                  className="mt-1 min-h-11 text-[13px] font-bold text-gold-ink hover:underline"
+                  className="mt-1 min-h-11 text-[13px] font-bold text-beacon-ink hover:underline"
                 >
                   {sealed.tampered ? 'Ripristina il bit' : 'Altera un bit e prova ad aprirlo'}
                 </button>

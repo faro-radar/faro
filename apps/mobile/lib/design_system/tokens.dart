@@ -3,8 +3,9 @@ import 'dart:ui';
 
 import 'package:material_ui/material_ui.dart';
 
-/// Obsidian Studio (dark, default) and Warm Alabaster (light) tokens.
-/// Values are the exact design-system specification, shared with apps/landing.
+/// Frutiger Aero, modern take: "Cielo" (day, default) and "Notte" (night).
+/// Sky gradients, glossy glass and aqua/green accents; every text pairing is
+/// checked against WCAG AA in test/a11y. Shared with apps/landing.
 @immutable
 class FaroPalette extends ThemeExtension<FaroPalette> {
   const FaroPalette({
@@ -18,15 +19,24 @@ class FaroPalette extends ThemeExtension<FaroPalette> {
     required this.textPrimary,
     required this.textSecondary,
     required this.textMuted,
-    required this.beaconGold,
+    required this.beacon,
+    required this.onBeacon,
+    required this.onCalm,
     required this.statusCalm,
     required this.statusApproaching,
     required this.statusActionWindow,
     required this.statusUrgent,
     required this.foilMaxAlpha,
+    required this.skyTop,
+    required this.skyMid,
+    required this.skyBottom,
+    required this.glossAlpha,
+    required this.shadow,
   });
 
   final bool isDark;
+
+  /// Solid stand-in for the sky (fades, painters that need an opaque colour).
   final Color bgPrimary;
   final Color bgElevated1;
   final Color bgElevated2;
@@ -38,63 +48,93 @@ class FaroPalette extends ThemeExtension<FaroPalette> {
   /// Decorative marks only (ornaments, resolved dots): below 4.5:1 on purpose,
   /// so readable copy always uses [textSecondary] or stronger.
   final Color textMuted;
-  final Color beaconGold;
+
+  /// Brand accent: Aero aqua.
+  final Color beacon;
+  /// Text and icons on a solid [beacon] fill.
+  final Color onBeacon;
+  /// Text and icons on a solid [statusCalm] fill.
+  final Color onCalm;
   final Color statusCalm;
   final Color statusApproaching;
   final Color statusActionWindow;
   final Color statusUrgent;
   final double foilMaxAlpha;
 
-  static const obsidianStudio = FaroPalette(
-    isDark: true,
-    bgPrimary: Color(0xFF0A0C0F),
-    bgElevated1: Color(0xFF12161C),
-    bgElevated2: Color(0xFF1A2029),
-    bgGlass: Color.fromRGBO(18, 22, 28, 0.78),
-    borderHairline: Color.fromRGBO(255, 255, 255, 0.08),
-    borderTopSpecular: Color.fromRGBO(255, 255, 255, 0.14),
-    textPrimary: Color(0xFFF3F5F8),
-    textSecondary: Color(0xFF94A0B2),
-    textMuted: Color(0xFF5E6978),
-    beaconGold: Color(0xFFE8B85F),
-    statusCalm: Color(0xFF2DD4A3),
-    statusApproaching: Color(0xFFF4B03E),
-    statusActionWindow: Color(0xFFFF6B4A),
-    statusUrgent: Color(0xFFF43F5E),
-    foilMaxAlpha: 0.09,
+  /// Background sky, top to horizon.
+  final Color skyTop;
+  final Color skyMid;
+  final Color skyBottom;
+
+  /// Strength of the white gloss band on glass and gel buttons.
+  final double glossAlpha;
+  final Color shadow;
+
+  static const aeroDay = FaroPalette(
+    isDark: false,
+    bgPrimary: Color(0xFFE4F3FC),
+    bgElevated1: Color(0xFFF8FCFF),
+    bgElevated2: Color(0xFFE2EFF8),
+    bgGlass: Color.fromRGBO(255, 255, 255, 0.66),
+    borderHairline: Color.fromRGBO(16, 92, 140, 0.16),
+    borderTopSpecular: Color.fromRGBO(255, 255, 255, 0.96),
+    textPrimary: Color(0xFF0A2840),
+    textSecondary: Color(0xFF2C4A60),
+    textMuted: Color(0xFF7C95A8),
+    beacon: Color(0xFF08669F),
+    onBeacon: Color(0xFFFFFFFF),
+    onCalm: Color(0xFFFFFFFF),
+    statusCalm: Color(0xFF1A6E28),
+    statusApproaching: Color(0xFFC77A06),
+    statusActionWindow: Color(0xFFD9531C),
+    statusUrgent: Color(0xFFCC1F46),
+    foilMaxAlpha: 0.24,
+    skyTop: Color(0xFFA9DBF7),
+    skyMid: Color(0xFFDDF1FC),
+    skyBottom: Color(0xFFEEF8EA),
+    glossAlpha: 0.14,
+    shadow: Color.fromRGBO(12, 74, 120, 0.16),
   );
 
-  static const warmAlabaster = FaroPalette(
-    isDark: false,
-    bgPrimary: Color(0xFFF5F4EF),
-    bgElevated1: Color(0xFFFFFFFF),
-    bgElevated2: Color(0xFFECEAE2),
-    bgGlass: Color.fromRGBO(245, 244, 239, 0.84),
-    borderHairline: Color.fromRGBO(15, 23, 42, 0.08),
-    borderTopSpecular: Color.fromRGBO(255, 255, 255, 0.92),
-    textPrimary: Color(0xFF11161F),
-    textSecondary: Color(0xFF525E70),
-    textMuted: Color(0xFF8A94A3),
-    beaconGold: Color(0xFFC68B1C),
-    statusCalm: Color(0xFF0F9D75),
-    statusApproaching: Color(0xFFD9820B),
-    statusActionWindow: Color(0xFFE04726),
-    statusUrgent: Color(0xFFD61F42),
-    foilMaxAlpha: 0.18,
+  static const aeroNight = FaroPalette(
+    isDark: true,
+    bgPrimary: Color(0xFF0A2440),
+    bgElevated1: Color(0xFF0F304F),
+    bgElevated2: Color(0xFF15405F),
+    bgGlass: Color.fromRGBO(14, 46, 76, 0.66),
+    borderHairline: Color.fromRGBO(150, 214, 255, 0.18),
+    borderTopSpecular: Color.fromRGBO(255, 255, 255, 0.32),
+    textPrimary: Color(0xFFEEF7FF),
+    textSecondary: Color(0xFFA6C4DA),
+    textMuted: Color(0xFF6C8BA3),
+    beacon: Color(0xFF4FC3F7),
+    onBeacon: Color(0xFF032337),
+    onCalm: Color(0xFF062A0A),
+    statusCalm: Color(0xFF6FDB5A),
+    statusApproaching: Color(0xFFFFC04A),
+    statusActionWindow: Color(0xFFFF8A5B),
+    statusUrgent: Color(0xFFFF5C7A),
+    foilMaxAlpha: 0.12,
+    skyTop: Color(0xFF051730),
+    skyMid: Color(0xFF0B2C50),
+    skyBottom: Color(0xFF0B3D4C),
+    glossAlpha: 0.12,
+    shadow: Color.fromRGBO(0, 8, 20, 0.45),
   );
 
   static FaroPalette of(BuildContext context) =>
-      Theme.of(context).extension<FaroPalette>() ?? obsidianStudio;
+      Theme.of(context).extension<FaroPalette>() ?? aeroDay;
 
   @override
   FaroPalette copyWith({bool? isDark}) => isDark == null
       ? this
-      : (isDark ? obsidianStudio : warmAlabaster);
+      : (isDark ? aeroNight : aeroDay);
 
   @override
   FaroPalette lerp(covariant ThemeExtension<FaroPalette>? other, double t) {
     if (other is! FaroPalette) return this;
     Color c(Color a, Color b) => Color.lerp(a, b, t)!;
+    double d(double a, double b) => lerpDouble(a, b, t)!;
     return FaroPalette(
       isDark: t < 0.5 ? isDark : other.isDark,
       bgPrimary: c(bgPrimary, other.bgPrimary),
@@ -106,12 +146,19 @@ class FaroPalette extends ThemeExtension<FaroPalette> {
       textPrimary: c(textPrimary, other.textPrimary),
       textSecondary: c(textSecondary, other.textSecondary),
       textMuted: c(textMuted, other.textMuted),
-      beaconGold: c(beaconGold, other.beaconGold),
+      beacon: c(beacon, other.beacon),
+      onBeacon: c(onBeacon, other.onBeacon),
+      onCalm: c(onCalm, other.onCalm),
       statusCalm: c(statusCalm, other.statusCalm),
       statusApproaching: c(statusApproaching, other.statusApproaching),
       statusActionWindow: c(statusActionWindow, other.statusActionWindow),
       statusUrgent: c(statusUrgent, other.statusUrgent),
-      foilMaxAlpha: lerpDouble(foilMaxAlpha, other.foilMaxAlpha, t)!,
+      foilMaxAlpha: d(foilMaxAlpha, other.foilMaxAlpha),
+      skyTop: c(skyTop, other.skyTop),
+      skyMid: c(skyMid, other.skyMid),
+      skyBottom: c(skyBottom, other.skyBottom),
+      glossAlpha: d(glossAlpha, other.glossAlpha),
+      shadow: c(shadow, other.shadow),
     );
   }
 }
@@ -123,27 +170,29 @@ double contrastRatio(Color a, Color b) {
   return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05);
 }
 
-/// Text drawn on a solid gold or emerald fill (both themes).
-const Color kInkOnGold = Color(0xFF1A1206);
-const Color kInkOnEmerald = Color(0xFF04140E);
-
 /// Text-safe accents.
 ///
 /// The accent tokens are specified for graphics (bars, nodes, icons, fills).
-/// Small text needs 4.5:1, so [ink] moves an accent towards the primary text
+/// Small text needs 4.5:1, so [ink] moves an accent towards black (day) or white (night)
 /// colour only as far as required to read on the least favourable surface of
-/// the theme: `bgElevated2` under a 14% tint of the accent itself (pills).
+/// the theme: `bgElevated2` under a 14% tint of the accent itself (pills),
+/// and the sky under the radar haze ([hazedSky]).
 extension FaroInk on FaroPalette {
   static final Map<(int, bool), Color> _cache = {};
 
   /// Surface used as the worst case when deriving [ink].
   Color tintedSurface(Color accent) => Color.alphaBlend(accent.withValues(alpha: 0.14), bgElevated2);
 
+  /// The sky behind headers, with an allowance for the radar haze over it.
+  Color get hazedSky => Color.lerp(isDark ? skyBottom : skyTop, textPrimary, 0.12)!;
+
   Color ink(Color accent) => _cache.putIfAbsent((accent.toARGB32(), isDark), () {
-        final surface = tintedSurface(accent);
+        final surfaces = [tintedSurface(accent), hazedSky];
         for (var step = 0; step <= 50; step++) {
-          final candidate = Color.lerp(accent, textPrimary, step / 50)!;
-          if (contrastRatio(candidate, surface) >= 4.8) return candidate;
+          // Towards black by day and white by night: the hue survives (no
+          // brown oranges from mixing with navy).
+          final candidate = Color.lerp(accent, isDark ? const Color(0xFFFFFFFF) : const Color(0xFF000000), step / 50)!;
+          if (surfaces.every((surface) => contrastRatio(candidate, surface) >= 4.8)) return candidate;
         }
         return textPrimary;
       });

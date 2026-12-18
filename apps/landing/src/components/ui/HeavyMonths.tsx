@@ -67,7 +67,7 @@ export function HeavyMonths({ projection, selected, onSelect, height = 150 }: Pr
           />
           {months.map((month, index) => {
             const isSelected = index === selected;
-            const color = month.isHeavy ? 'var(--status-action-window)' : 'var(--beacon-gold)';
+            const color = month.isHeavy ? 'var(--status-action-window)' : 'var(--beacon)';
             return (
               <div key={month.label} className="relative flex h-full flex-1 items-end justify-center">
                 {isSelected && <span aria-hidden="true" className="absolute inset-y-0 left-1/2 w-px bg-ink/30" />}

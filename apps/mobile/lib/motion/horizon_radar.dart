@@ -233,13 +233,11 @@ class _HorizonPainter extends CustomPainter {
         timeSeconds: t,
         collapse: c,
         tone: tone,
-        beacon: palette.beaconGold,
-        background: palette.bgPrimary,
+        beacon: palette.beacon,
+        background: palette.isDark ? const Color(0xFF1E8A86) : const Color(0xFF8BD46E),
         fullMotion: fullMotion,
       );
       canvas.drawRect(Offset.zero & size, Paint()..shader = s);
-    } else {
-      canvas.drawRect(Offset.zero & size, Paint()..color = palette.bgPrimary);
     }
 
     // Beam angle mirrored from the shader: nodes light up as the beam passes.
@@ -258,8 +256,10 @@ class _HorizonPainter extends CustomPainter {
       final baseRadius = (3.2 + 2.2 * node.weight) * (1 - 0.35 * c) * (isFocused ? 1.45 : 1);
       final haloRadius = baseRadius * (2.4 + (pressing ? breath * 1.4 : 0.6) + lit * 1.2);
       canvas.drawCircle(p, haloRadius, Paint()..color = color.withValues(alpha: 0.10 + 0.16 * lit + (isFocused ? 0.2 : 0)));
-      canvas.drawCircle(p, baseRadius + 1.4, Paint()..color = palette.bgPrimary);
+      // Aero bubble node: white rim, status fill, specular dot.
+      canvas.drawCircle(p, baseRadius + 1.4, Paint()..color = Colors.white.withValues(alpha: palette.isDark ? 0.55 : 0.92));
       canvas.drawCircle(p, baseRadius, Paint()..color = color);
+      canvas.drawCircle(p.translate(-baseRadius * 0.32, -baseRadius * 0.36), baseRadius * 0.34, Paint()..color = Colors.white.withValues(alpha: 0.7));
       if (isFocused || lit > 0.6) {
         canvas.drawCircle(
           p,

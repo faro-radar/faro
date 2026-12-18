@@ -121,10 +121,10 @@ export function Phone({ engine, vault, focus }: Props) {
     <div className="relative w-full max-w-[320px]" data-testid="hero-phone">
       <div className="rounded-[56px] bg-linear-to-b from-[#3b414b] via-[#1b1f26] to-[#2c313a] p-[3px] shadow-[0_50px_100px_-30px_rgba(0,0,0,0.65)]">
         <div className="rounded-[53px] bg-black p-[9px]">
-          <div ref={screen} className="relative h-[640px] overflow-hidden rounded-[44px] bg-page text-ink">
+          <div ref={screen} className="relative h-[640px] overflow-hidden rounded-[44px] bg-[linear-gradient(180deg,var(--sky-top),var(--sky-mid)_55%,var(--sky-bottom))] text-ink">
             <div
               aria-hidden="true"
-              className="absolute inset-x-0 top-0 z-20 flex h-11 items-center justify-between bg-linear-to-b from-page via-page/80 to-transparent px-6 text-[12px] font-bold"
+              className="absolute inset-x-0 top-0 z-20 flex h-11 items-center justify-between bg-linear-to-b from-[var(--sky-top)] via-[color-mix(in_srgb,var(--sky-top)_80%,transparent)] to-transparent px-6 text-[12px] font-bold"
             >
               <span className="num">9:41</span>
               <span className="absolute top-2 left-1/2 h-[24px] w-[84px] -translate-x-1/2 rounded-full bg-black" />
@@ -159,7 +159,7 @@ export function Phone({ engine, vault, focus }: Props) {
             <AnimatePresence>{toast && <PhoneToast key={toast.text} message={toast.text} onUndo={toast.undo} onExpire={() => setToast(null)} />}</AnimatePresence>
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 bg-linear-to-t from-page via-page/85 to-transparent"
+              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 bg-linear-to-t from-[var(--sky-bottom)] via-[color-mix(in_srgb,var(--sky-bottom)_85%,transparent)] to-transparent"
             />
             <div className="absolute inset-x-3 bottom-3 z-20 flex h-[60px] items-center rounded-full border border-hairline bg-glass px-2 backdrop-blur-xl">
               <div role="tablist" aria-label="Schede dell’app" className="flex flex-1">
@@ -172,14 +172,14 @@ export function Phone({ engine, vault, focus }: Props) {
                     aria-controls={`phone-panel-${id}`}
                     aria-label={label}
                     onClick={() => setTab(id)}
-                    className={`relative grid h-11 flex-1 place-items-center rounded-full transition-colors ${tab === id ? 'text-gold-ink' : 'text-ink-2 hover:text-ink'}`}
+                    className={`relative grid h-11 flex-1 place-items-center rounded-full transition-colors ${tab === id ? 'text-beacon-ink' : 'text-ink-2 hover:text-ink'}`}
                   >
                     <Icon size={20} aria-hidden="true" />
                     {tab === id && (
                       <motion.span
                         layoutId="phone-dock"
                         transition={springTransition('snappy')}
-                        className="absolute bottom-0.5 h-[3px] w-4 rounded-full bg-gold"
+                        className="absolute bottom-0.5 h-[3px] w-4 rounded-full bg-beacon"
                       />
                     )}
                   </button>
@@ -188,7 +188,7 @@ export function Phone({ engine, vault, focus }: Props) {
               <a
                 href="#playground"
                 aria-label="Apri Magic Capture nel playground"
-                className="grid size-12 shrink-0 place-items-center rounded-full bg-linear-to-br from-gold to-[color-mix(in_srgb,var(--beacon-gold)_65%,var(--status-action-window))] text-on-gold shadow-[0_8px_22px_-4px_color-mix(in_srgb,var(--beacon-gold)_60%,transparent)]"
+                className="grid size-12 shrink-0 place-items-center rounded-full gel text-on-beacon shadow-[0_8px_22px_-4px_color-mix(in_srgb,var(--beacon)_60%,transparent)]"
               >
                 <Plus size={22} aria-hidden="true" />
               </a>

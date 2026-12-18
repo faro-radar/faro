@@ -160,6 +160,7 @@ class _RightReveal extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
+        final palette = FaroPalette.of(context);
         final width = constraints.maxWidth;
         final expanded = armed ? width : FaroMotion.swipeCommitPx * progress + 24;
         return Stack(
@@ -178,12 +179,12 @@ class _RightReveal extends StatelessWidget {
                 children: [
                   CustomPaint(
                     size: const Size(22, 22),
-                    painter: CheckmarkPainter(progress: progress, color: armed ? kInkOnEmerald : textColor),
+                    painter: CheckmarkPainter(progress: progress, color: armed ? palette.onCalm : textColor),
                   ),
                   const SizedBox(width: FaroSpace.x2),
                   Opacity(
                     opacity: progress,
-                    child: Text(label, style: TextStyle(color: armed ? kInkOnEmerald : textColor, fontWeight: FontWeight.w700)),
+                    child: Text(label, style: TextStyle(color: armed ? palette.onCalm : textColor, fontWeight: FontWeight.w700)),
                   ),
                 ],
               ),
@@ -284,7 +285,7 @@ class _Notch extends StatelessWidget {
           margin: const EdgeInsets.symmetric(horizontal: 3),
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
           decoration: BoxDecoration(
-            color: active ? palette.statusApproaching : palette.bgElevated1,
+            color: active ? palette.beacon : palette.bgElevated1,
             borderRadius: BorderRadius.circular(FaroRadius.pill),
             border: Border.all(color: palette.borderHairline),
           ),
@@ -294,7 +295,7 @@ class _Notch extends StatelessWidget {
               fontFamily: 'JetBrainsMono',
               fontWeight: FontWeight.w700,
               fontSize: 12,
-              color: active ? kInkOnGold : palette.textPrimary,
+              color: active ? palette.onBeacon : palette.textPrimary,
             ),
           ),
         ),

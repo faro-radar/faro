@@ -51,8 +51,8 @@ export function Benchmarks({ suite }: { suite: ReportSuite }) {
               return (
                 <g key={item.id} onPointerEnter={() => setActive(item.id)} onPointerLeave={() => setActive(null)}>
                   <rect x={0} y={index * ROW} width={WIDTH + 96} height={ROW} fill={on ? 'var(--bg-elevated-2)' : 'transparent'} rx={8} opacity={0.6} />
-                  <line x1={x(item.lowUs)} x2={x(item.highUs)} y1={cy} y2={cy} stroke="var(--beacon-gold)" strokeWidth={2} opacity={0.6} />
-                  <circle cx={x(item.meanUs)} cy={cy} r={5} fill="var(--beacon-gold)" stroke="var(--bg-elevated-1)" strokeWidth={2} />
+                  <line x1={x(item.lowUs)} x2={x(item.highUs)} y1={cy} y2={cy} stroke="var(--beacon)" strokeWidth={2} opacity={0.6} />
+                  <circle cx={x(item.meanUs)} cy={cy} r={5} fill="var(--beacon)" stroke="var(--bg-elevated-1)" strokeWidth={2} />
                   <text x={x(item.meanUs) + LABEL_GAP + 3} y={cy + 4} className="num fill-ink text-[12px] font-semibold">
                     {micros(item.meanUs)}
                   </text>

@@ -5,12 +5,13 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/providers.dart';
+import 'design_system/aero.dart';
 import 'design_system/theme.dart';
 import 'motion/biometric_curtain.dart';
 import 'motion/motion_scope.dart';
 import 'router.dart';
 
-/// Root widget: theme (Obsidian Studio / Warm Alabaster / system), motion &
+/// Root widget: theme (Aero Cielo / Notte / system), motion &
 /// haptics policy, biometric privacy curtain, day rollover and notification
 /// rescheduling.
 class FaroApp extends ConsumerStatefulWidget {
@@ -76,8 +77,8 @@ class _FaroAppState extends ConsumerState<FaroApp> with WidgetsBindingObserver {
     if (p == null || (!lock.hasValue && !lock.hasError)) {
       return MaterialApp(
         debugShowCheckedModeBanner: false,
-        theme: FaroTheme.dark(),
-        home: const Scaffold(body: Center(child: CircularProgressIndicator(strokeWidth: 2))),
+        theme: FaroTheme.light(),
+        home: const Scaffold(backgroundColor: Color(0xFFDDF1FC), body: Center(child: CircularProgressIndicator(strokeWidth: 2))),
       );
     }
     final router = _router ??= buildRouter(onboardingCompleted: p.onboardingCompleted, initialLocation: widget.initialLocation);
@@ -96,7 +97,8 @@ class _FaroAppState extends ConsumerState<FaroApp> with WidgetsBindingObserver {
           lockEnabled: lock.value ?? p.biometricEnabled,
           lockOnStart: widget.lockOnStart,
           authenticate: () => ref.read(biometricServiceProvider).authenticate('Sblocca FARO'),
-          child: child ?? const SizedBox.shrink(),
+          // One Aero sky behind every route; pages are transparent glass.
+          child: Stack(children: [const Positioned.fill(child: AeroSky()), child ?? const SizedBox.shrink()]),
         ),
       ),
     );

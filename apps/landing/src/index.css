@@ -3,73 +3,94 @@
 @import '@fontsource-variable/jetbrains-mono/wght.css';
 
 /*
- * Design tokens, value for value those of apps/mobile/lib/design_system/tokens.dart
- * (checked by tests/e2e/design-tokens.spec.ts).
+ * Frutiger Aero, modern take. Design tokens, value for value those of
+ * apps/mobile/lib/design_system/tokens.dart (checked by tests/e2e/quality.spec.ts).
  * `*-ink` are the text-safe accents derived by FaroInk.ink(): WCAG AA on every surface.
+ * "Cielo" (day) is the default, "Notte" (night) the alternative.
  */
 :root,
-[data-theme='dark'] {
-  color-scheme: dark;
-  --bg-primary: #0a0c0f;
-  --bg-elevated-1: #12161c;
-  --bg-elevated-2: #1a2029;
-  --bg-glass: rgba(18, 22, 28, 0.78);
-  --border-hairline: rgba(255, 255, 255, 0.08);
-  --border-top-specular: rgba(255, 255, 255, 0.14);
-  --text-primary: #f3f5f8;
-  --text-secondary: #94a0b2;
-  --text-muted: #5e6978;
-  --beacon-gold: #e8b85f;
-  --status-calm: #2dd4a3;
-  --status-approaching: #f4b03e;
-  --status-action-window: #ff6b4a;
-  --status-urgent: #f43f5e;
-  --gold-ink: #e8b85f;
-  --calm-ink: #2dd4a3;
-  --approaching-ink: #f4b03e;
-  --window-ink: #ff6e4d;
-  --urgent-ink: #f46780;
-  --identity-ink: #60a5fa;
-  --warranty-ink: #34d399;
-  --subscription-ink: #f59e0b;
-  --contract-ink: #fb7185;
-  --vehicle-ink: #38bdf8;
-  --home-ink: #a98dfa;
-  --health-ink: #2dd4bf;
-  --foil-alpha: 0.09;
-  --shadow-card: 0 24px 60px -28px rgba(0, 0, 0, 0.75);
-}
-
 [data-theme='light'] {
   color-scheme: light;
-  --bg-primary: #f5f4ef;
-  --bg-elevated-1: #ffffff;
-  --bg-elevated-2: #eceae2;
-  --bg-glass: rgba(245, 244, 239, 0.84);
-  --border-hairline: rgba(15, 23, 42, 0.08);
-  --border-top-specular: rgba(255, 255, 255, 0.92);
-  --text-primary: #11161f;
-  --text-secondary: #525e70;
-  --text-muted: #8a94a3;
-  --beacon-gold: #c68b1c;
-  --status-calm: #0f9d75;
-  --status-approaching: #d9820b;
-  --status-action-window: #e04726;
-  --status-urgent: #d61f42;
-  --gold-ink: #76581d;
-  --calm-ink: #106753;
-  --approaching-ink: #815214;
-  --window-ink: #9e3724;
-  --urgent-ink: #a71d3a;
-  --identity-ink: #3a6091;
-  --warranty-ink: #206955;
-  --subscription-ink: #7e5715;
-  --contract-ink: #8f4756;
-  --vehicle-ink: #236383;
-  --home-ink: #625595;
-  --health-ink: #1d6a65;
-  --foil-alpha: 0.18;
-  --shadow-card: 0 24px 50px -30px rgba(15, 23, 42, 0.28);
+  --bg-primary: #e4f3fc;
+  --bg-elevated-1: #f8fcff;
+  --bg-elevated-2: #e2eff8;
+  --bg-glass: rgba(255, 255, 255, 0.66);
+  --border-hairline: rgba(16, 92, 140, 0.16);
+  --border-top-specular: rgba(255, 255, 255, 0.96);
+  --text-primary: #0a2840;
+  --text-secondary: #2c4a60;
+  --text-muted: #7c95a8;
+  --beacon: #08669f;
+  --status-calm: #1a6e28;
+  --status-approaching: #c77a06;
+  --status-action-window: #d9531c;
+  --status-urgent: #cc1f46;
+  --sky-top: #a9dbf7;
+  --sky-mid: #ddf1fc;
+  --sky-bottom: #eef8ea;
+  --ground: #8bd46e;
+  --ink-on-beacon: #ffffff;
+  --ink-on-calm: #ffffff;
+  --beacon-ink: #064e79;
+  --calm-ink: #14561f;
+  --approaching-ink: #673f03;
+  --window-ink: #7e3010;
+  --urgent-ink: #8f1631;
+  --identity-ink: #2a496e;
+  --warranty-ink: #14503a;
+  --subscription-ink: #674205;
+  --contract-ink: #73343d;
+  --vehicle-ink: #184f68;
+  --home-ink: #4d4073;
+  --health-ink: #115149;
+  --foil-alpha: 0.24;
+  --gloss: 0.55;
+  --gel-gloss: 0.14;
+  --bubble: rgba(255, 255, 255, 0.34);
+  --meadow: rgba(155, 226, 122, 0.22);
+  --shadow-card: 0 18px 40px -24px rgba(12, 74, 120, 0.38);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-primary: #0a2440;
+  --bg-elevated-1: #0f304f;
+  --bg-elevated-2: #15405f;
+  --bg-glass: rgba(14, 46, 76, 0.66);
+  --border-hairline: rgba(150, 214, 255, 0.18);
+  --border-top-specular: rgba(255, 255, 255, 0.32);
+  --text-primary: #eef7ff;
+  --text-secondary: #a6c4da;
+  --text-muted: #6c8ba3;
+  --beacon: #4fc3f7;
+  --status-calm: #6fdb5a;
+  --status-approaching: #ffc04a;
+  --status-action-window: #ff8a5b;
+  --status-urgent: #ff5c7a;
+  --sky-top: #051730;
+  --sky-mid: #0b2c50;
+  --sky-bottom: #0b3d4c;
+  --ground: #1e8a86;
+  --ink-on-beacon: #032337;
+  --ink-on-calm: #062a0a;
+  --beacon-ink: #76d0f9;
+  --calm-ink: #78dd64;
+  --approaching-ink: #ffc04a;
+  --window-ink: #ffb496;
+  --urgent-ink: #ffb1bf;
+  --identity-ink: #a0c9fc;
+  --warranty-ink: #59dbab;
+  --subscription-ink: #f8b94f;
+  --contract-ink: #fdafbb;
+  --vehicle-ink: #70cffa;
+  --home-ink: #ccbcfc;
+  --health-ink: #4fdbc9;
+  --foil-alpha: 0.12;
+  --gloss: 0.1;
+  --gel-gloss: 0.12;
+  --bubble: rgba(255, 255, 255, 0.07);
+  --meadow: rgba(47, 214, 181, 0.16);
+  --shadow-card: 0 22px 50px -26px rgba(0, 8, 20, 0.8);
 }
 
 :root {
@@ -80,8 +101,6 @@
   --cat-vehicle: #38bdf8;
   --cat-home: #a78bfa;
   --cat-health: #2dd4bf;
-  --ink-on-gold: #1a1206;
-  --ink-on-emerald: #04140e;
 }
 
 @theme inline {
@@ -94,17 +113,17 @@
   --color-ink: var(--text-primary);
   --color-ink-2: var(--text-secondary);
   --color-ornament: var(--text-muted);
-  --color-gold: var(--beacon-gold);
+  --color-beacon: var(--beacon);
   --color-calm: var(--status-calm);
   --color-approaching: var(--status-approaching);
   --color-window: var(--status-action-window);
   --color-urgent: var(--status-urgent);
-  --color-gold-ink: var(--gold-ink);
+  --color-beacon-ink: var(--beacon-ink);
   --color-calm-ink: var(--calm-ink);
   --color-window-ink: var(--window-ink);
   --color-urgent-ink: var(--urgent-ink);
-  --color-on-gold: var(--ink-on-gold);
-  --color-on-emerald: var(--ink-on-emerald);
+  --color-on-beacon: var(--ink-on-beacon);
+  --color-on-calm: var(--ink-on-calm);
   --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
   --radius-card: 24px;
@@ -116,12 +135,28 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 88px;
-    background: var(--bg-primary);
+    background: var(--sky-mid);
     -webkit-text-size-adjust: 100%;
+  }
+  /* The Aero sky: gradient, sun haze, meadow light and a few soft bubbles,
+     fixed behind the page (painted once, never on scroll). */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 18% 34%, var(--bubble) 0 5vmax, transparent 5.1vmax),
+      radial-gradient(circle at 74% 62%, var(--bubble) 0 3vmax, transparent 3.1vmax),
+      radial-gradient(circle at 88% 12%, var(--bubble) 0 11vmax, transparent 11.1vmax),
+      radial-gradient(ellipse 90% 50% at 50% 105%, var(--meadow), transparent 70%),
+      radial-gradient(circle at 84% -6%, rgb(255 255 255 / calc(var(--gloss) * 0.9)), transparent 48%),
+      linear-gradient(180deg, var(--sky-top), var(--sky-mid) 55%, var(--sky-bottom));
   }
   body {
     margin: 0;
-    background: var(--bg-primary);
+    background: transparent;
     color: var(--text-primary);
     font-family: var(--font-sans);
     font-weight: 450;
@@ -131,10 +166,10 @@
     transition: background-color 260ms ease, color 260ms ease;
   }
   ::selection {
-    background: color-mix(in srgb, var(--beacon-gold) 34%, transparent);
+    background: color-mix(in srgb, var(--beacon) 34%, transparent);
   }
   :focus-visible {
-    outline: 2px solid var(--gold-ink);
+    outline: 2px solid var(--beacon-ink);
     outline-offset: 3px;
   }
   button,
@@ -179,10 +214,32 @@
     word-spacing: normal;
     letter-spacing: 0;
   }
+  /* Aero glass: frosted, white sheen on the upper half, bright top rim. */
   .card {
-    background: var(--bg-elevated-1);
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / calc(var(--gloss) * 0.6)), transparent 50%),
+      var(--bg-glass);
     border: 1px solid var(--border-hairline);
+    border-top-color: var(--border-top-specular);
     border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(18px) saturate(1.2);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  }
+  /* Aero gel: the glossy fill of solid buttons. Text colour stays AA on the
+     highlight too (gloss within --gel-gloss, see tokens.dart AeroGel). */
+  .gel {
+    background:
+      linear-gradient(
+        180deg,
+        rgb(255 255 255 / var(--gel-gloss)) 0,
+        rgb(255 255 255 / calc(var(--gel-gloss) * 0.55)) 48%,
+        transparent 50%,
+        rgb(0 0 0 / 0.06) 100%
+      ),
+      var(--gel-color, var(--beacon));
+    border: 1px solid rgb(255 255 255 / 0.55);
+    box-shadow: 0 6px 16px -6px color-mix(in srgb, var(--gel-color, var(--beacon)) 60%, transparent);
   }
   /* Anodized surface: a thin diagonal sheen under the content. */
   .foil {
@@ -199,9 +256,9 @@
     background: linear-gradient(
       114deg,
       transparent calc(var(--tilt, 50%) - 16%),
-      rgb(255 246 224 / calc(var(--foil-alpha) * 0.5)) calc(var(--tilt, 50%) - 5%),
-      rgb(255 246 224 / var(--foil-alpha)) var(--tilt, 50%),
-      rgb(255 246 224 / calc(var(--foil-alpha) * 0.5)) calc(var(--tilt, 50%) + 5%),
+      rgb(255 255 255 / calc(var(--foil-alpha) * 0.5)) calc(var(--tilt, 50%) - 5%),
+      rgb(255 255 255 / var(--foil-alpha)) var(--tilt, 50%),
+      rgb(255 255 255 / calc(var(--foil-alpha) * 0.5)) calc(var(--tilt, 50%) + 5%),
       transparent calc(var(--tilt, 50%) + 16%)
     );
   }
@@ -256,12 +313,12 @@
     height: 6px;
     border-radius: 999px;
     border: 1px solid var(--border-hairline);
-    background: linear-gradient(to right, var(--beacon-gold) var(--fill, 0%), var(--bg-elevated-2) var(--fill, 0%)) border-box;
+    background: linear-gradient(to right, var(--beacon) var(--fill, 0%), var(--bg-elevated-2) var(--fill, 0%)) border-box;
   }
   .range::-moz-range-track {
     height: 6px;
     border-radius: 999px;
-    background: linear-gradient(to right, var(--beacon-gold) var(--fill, 0%), var(--bg-elevated-2) var(--fill, 0%)) border-box;
+    background: linear-gradient(to right, var(--beacon) var(--fill, 0%), var(--bg-elevated-2) var(--fill, 0%)) border-box;
   }
   .range::-webkit-slider-thumb {
     appearance: none;
@@ -271,7 +328,7 @@
     border-radius: 999px;
     background: var(--text-primary);
     border: 7px solid var(--bg-elevated-1);
-    box-shadow: 0 0 0 1.5px var(--beacon-gold), 0 6px 16px -4px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 0 0 1.5px var(--beacon), 0 6px 16px -4px rgba(0, 0, 0, 0.5);
   }
   .range::-moz-range-thumb {
     width: 12px;
@@ -279,7 +336,7 @@
     border-radius: 999px;
     background: var(--text-primary);
     border: 6px solid var(--bg-elevated-1);
-    box-shadow: 0 0 0 1.5px var(--beacon-gold);
+    box-shadow: 0 0 0 1.5px var(--beacon);
   }
 }
 

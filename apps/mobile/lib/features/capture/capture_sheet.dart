@@ -65,7 +65,7 @@ class _CaptureSheetState extends State<CaptureSheet> {
           padding: const EdgeInsets.fromLTRB(FaroSpace.x5, FaroSpace.x4, FaroSpace.x3, FaroSpace.x2),
           child: Row(
             children: [
-              Icon(LucideIcons.sparkles, size: 18, color: palette.beaconGold),
+              Icon(LucideIcons.sparkles, size: 18, color: palette.beacon),
               const SizedBox(width: FaroSpace.x2),
               Text('Magic Capture', style: Theme.of(context).textTheme.titleLarge),
               const Spacer(),
@@ -292,7 +292,7 @@ class WriteTabState extends ConsumerState<WriteTab> {
                   ),
                   child: Row(
                     children: [
-                      Icon(LucideIcons.cornerDownRight, size: 14, color: palette.beaconGold),
+                      Icon(LucideIcons.cornerDownRight, size: 14, color: palette.beacon),
                       const SizedBox(width: FaroSpace.x2),
                       Expanded(child: Text(example, style: Theme.of(context).textTheme.bodyMedium)),
                     ],

@@ -158,7 +158,7 @@ class HeavyMonthsPainter extends CustomPainter {
         topRight: const Radius.circular(6),
       );
       final isSelected = i == selected;
-      final base = heavy.length > i && heavy[i] ? palette.statusActionWindow : palette.beaconGold;
+      final base = heavy.length > i && heavy[i] ? palette.statusActionWindow : palette.beacon;
       final alpha = isSelected ? 1.0 : 0.38;
       canvas.drawRRect(rect, Paint()..color = base.withValues(alpha: alpha));
 

@@ -34,14 +34,14 @@ export function Nav() {
     window.history.pushState(null, '', href);
     document.querySelector(href)?.scrollIntoView();
   };
-  const label = theme === 'dark' ? 'Passa a Warm Alabaster (chiaro)' : 'Passa a Obsidian Studio (scuro)';
+  const label = theme === 'dark' ? 'Passa a Cielo (chiaro)' : 'Passa a Notte (scuro)';
 
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-colors ${solid || open ? 'border-hairline bg-glass backdrop-blur-xl' : 'border-transparent'}`}
     >
       <nav aria-label="Principale" className="shell flex h-16 items-center gap-6">
-        <a href="#top" className="flex min-h-11 items-center text-[14px] font-extrabold tracking-[0.36em] text-gold-ink">
+        <a href="#top" className="flex min-h-11 items-center text-[14px] font-extrabold tracking-[0.36em] text-beacon-ink">
           FARO
         </a>
         <ul className="ml-auto hidden items-center gap-1 md:flex">

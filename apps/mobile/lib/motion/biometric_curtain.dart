@@ -194,7 +194,7 @@ class _LockBadge extends StatelessWidget {
                 children: [
                   CustomPaint(
                     size: const Size(64, 76),
-                    painter: PadlockPainter(open: unlock.value, color: palette.beaconGold, body: palette.textPrimary),
+                    painter: PadlockPainter(open: unlock.value, color: palette.beacon, body: palette.textPrimary),
                   ),
                   const SizedBox(height: FaroSpace.x4),
                   Text('Tocca per sbloccare', style: TextStyle(color: palette.textSecondary, fontWeight: FontWeight.w600)),

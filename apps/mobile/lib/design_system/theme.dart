@@ -7,8 +7,8 @@ import 'typography.dart';
 
 /// Theme selection persisted in Rust preferences.
 enum FaroThemeChoice {
-  dark('dark', 'Obsidian Studio'),
-  light('light', 'Warm Alabaster'),
+  light('light', 'Cielo'),
+  dark('dark', 'Notte'),
   system('system', 'Sistema');
 
   const FaroThemeChoice(this.code, this.label);
@@ -16,7 +16,7 @@ enum FaroThemeChoice {
   final String label;
 
   static FaroThemeChoice fromCode(String code) =>
-      values.firstWhere((c) => c.code == code, orElse: () => FaroThemeChoice.dark);
+      values.firstWhere((c) => c.code == code, orElse: () => FaroThemeChoice.light);
 
   ThemeMode get mode => switch (this) {
         FaroThemeChoice.dark => ThemeMode.dark,
@@ -26,17 +26,17 @@ enum FaroThemeChoice {
 }
 
 abstract final class FaroTheme {
-  static ThemeData dark() => _build(FaroPalette.obsidianStudio);
-  static ThemeData light() => _build(FaroPalette.warmAlabaster);
+  static ThemeData dark() => _build(FaroPalette.aeroNight);
+  static ThemeData light() => _build(FaroPalette.aeroDay);
 
   static ThemeData _build(FaroPalette p) {
     final brightness = p.isDark ? Brightness.dark : Brightness.light;
     final scheme = ColorScheme(
       brightness: brightness,
-      primary: p.beaconGold,
-      onPrimary: kInkOnGold,
+      primary: p.beacon,
+      onPrimary: p.onBeacon,
       secondary: p.statusCalm,
-      onSecondary: kInkOnEmerald,
+      onSecondary: p.onCalm,
       error: p.statusUrgent,
       onError: p.isDark ? const Color(0xFF1A0509) : Colors.white,
       surface: p.bgPrimary,
@@ -55,15 +55,16 @@ abstract final class FaroTheme {
       useMaterial3: true,
       brightness: brightness,
       colorScheme: scheme,
-      scaffoldBackgroundColor: p.bgPrimary,
-      canvasColor: p.bgPrimary,
+      // The sky (AeroSky) is painted once behind every route.
+      scaffoldBackgroundColor: Colors.transparent,
+      canvasColor: p.bgElevated1,
       fontFamily: FaroType.sans,
       textTheme: text,
       extensions: [p],
       splashFactory: NoSplash.splashFactory,
       highlightColor: Colors.transparent,
       textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(foregroundColor: p.ink(p.beaconGold), minimumSize: const Size(kFaroMinTouchTarget, kFaroMinTouchTarget)),
+        style: TextButton.styleFrom(foregroundColor: p.ink(p.beacon), minimumSize: const Size(kFaroMinTouchTarget, kFaroMinTouchTarget)),
       ),
       dividerTheme: DividerThemeData(color: p.borderHairline, thickness: 1, space: 1),
       appBarTheme: AppBarTheme(
@@ -78,7 +79,7 @@ abstract final class FaroTheme {
         behavior: SnackBarBehavior.floating,
         backgroundColor: p.bgElevated2,
         contentTextStyle: text.bodyMedium?.copyWith(color: p.textPrimary),
-        actionTextColor: p.ink(p.beaconGold),
+        actionTextColor: p.ink(p.beacon),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(FaroRadius.control)),
       ),
       bottomSheetTheme: BottomSheetThemeData(
@@ -104,7 +105,7 @@ abstract final class FaroTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(FaroRadius.control),
-          borderSide: BorderSide(color: p.beaconGold.withValues(alpha: 0.7), width: 1.2),
+          borderSide: BorderSide(color: p.beacon.withValues(alpha: 0.7), width: 1.2),
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: FaroSpace.x4, vertical: FaroSpace.x3),
       ),
@@ -112,13 +113,13 @@ abstract final class FaroTheme {
         showCheckmark: false,
         shape: const StadiumBorder(),
         backgroundColor: p.bgElevated1,
-        selectedColor: p.tintedSurface(p.beaconGold),
+        selectedColor: p.tintedSurface(p.beacon),
         side: WidgetStateBorderSide.resolveWith(
-          (states) => BorderSide(color: states.contains(WidgetState.selected) ? p.beaconGold.withValues(alpha: 0.55) : p.borderHairline),
+          (states) => BorderSide(color: states.contains(WidgetState.selected) ? p.beacon.withValues(alpha: 0.55) : p.borderHairline),
         ),
         labelStyle: text.labelLarge?.copyWith(
           fontSize: 13,
-          color: WidgetStateColor.resolveWith((states) => states.contains(WidgetState.selected) ? p.ink(p.beaconGold) : p.textSecondary),
+          color: WidgetStateColor.resolveWith((states) => states.contains(WidgetState.selected) ? p.ink(p.beacon) : p.textSecondary),
         ),
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(
@@ -126,8 +127,8 @@ abstract final class FaroTheme {
           minimumSize: const WidgetStatePropertyAll(Size(0, kFaroMinTouchTarget)),
           padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: FaroSpace.x2)),
           side: WidgetStatePropertyAll(BorderSide(color: p.borderHairline)),
-          backgroundColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? p.tintedSurface(p.beaconGold) : Colors.transparent),
-          foregroundColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? p.ink(p.beaconGold) : p.textSecondary),
+          backgroundColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? p.tintedSurface(p.beacon) : Colors.transparent),
+          foregroundColor: WidgetStateProperty.resolveWith((states) => states.contains(WidgetState.selected) ? p.ink(p.beacon) : p.textSecondary),
         ),
       ),
       switchTheme: SwitchThemeData(
@@ -135,7 +136,7 @@ abstract final class FaroTheme {
           (states) => states.contains(WidgetState.selected) ? p.bgPrimary : p.textSecondary,
         ),
         trackColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.selected) ? p.beaconGold : p.bgElevated2,
+          (states) => states.contains(WidgetState.selected) ? p.beacon : p.bgElevated2,
         ),
         trackOutlineColor: WidgetStateProperty.all(p.borderHairline),
       ),

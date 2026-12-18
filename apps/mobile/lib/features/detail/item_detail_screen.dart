@@ -204,7 +204,7 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> with Single
           slivers: [
             SliverAppBar(
               pinned: true,
-              backgroundColor: palette.bgPrimary,
+              backgroundColor: palette.skyTop.withValues(alpha: 0.92),
               leading: IconButton(tooltip: 'Indietro', icon: const Icon(LucideIcons.chevronLeft), onPressed: () => context.pop()),
               title: Text(card.categoryLabel, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: palette.textSecondary)),
               actions: [
@@ -577,11 +577,11 @@ class _TimelineRow extends StatelessWidget {
         decoration: BoxDecoration(
           color: entry.isCurrent ? palette.bgElevated2 : palette.bgElevated1,
           borderRadius: BorderRadius.circular(FaroRadius.control),
-          border: Border.all(color: entry.isCurrent ? palette.beaconGold.withValues(alpha: 0.4) : palette.borderHairline),
+          border: Border.all(color: entry.isCurrent ? palette.beacon.withValues(alpha: 0.4) : palette.borderHairline),
         ),
         child: Row(
           children: [
-            Container(width: 8, height: 8, decoration: BoxDecoration(color: entry.isCurrent ? palette.beaconGold : palette.textMuted, shape: BoxShape.circle)),
+            Container(width: 8, height: 8, decoration: BoxDecoration(color: entry.isCurrent ? palette.beacon : palette.textMuted, shape: BoxShape.circle)),
             const SizedBox(width: FaroSpace.x3),
             Expanded(
               child: Column(

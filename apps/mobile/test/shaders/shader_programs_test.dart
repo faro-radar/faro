@@ -28,8 +28,9 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   const gold = ui.Color(0xFFE8B85F);
+  const aqua = ui.Color(0xFF4FC3F7);
+  const meadow = ui.Color(0xFF8BD46E);
   const emerald = ui.Color(0xFF2DD4A3);
-  const obsidian = ui.Color(0xFF0A0C0F);
 
   test('all four AOT shaders load as FragmentPrograms', () async {
     await FaroShaders.preloadAll();
@@ -38,7 +39,7 @@ void main() {
     }
   });
 
-  test('horizon_radar: beacon glows above the dark horizon', () async {
+  test('horizon_radar: beacon glows over a transparent sky', () async {
     final program = await FaroShaders.load(FaroShaderAssets.horizonRadar);
     final shader = program.fragmentShader();
     const size = ui.Size(160, 96);
@@ -48,39 +49,36 @@ void main() {
       timeSeconds: 1.3,
       collapse: 0,
       tone: const ui.Color(0xFFFF6B4A),
-      beacon: gold,
-      background: obsidian,
+      beacon: aqua,
+      background: meadow,
       fullMotion: true,
     );
     final rgba = await render(shader, 160, 96);
-    // Beacon sits at the arc peak (x = 50%, y ≈ 59%); corners stay near the background.
-    final beacon = luminanceAt(rgba, 160, 80, 56);
-    final corner = luminanceAt(rgba, 160, 2, 2);
-    expect(beacon, greaterThan(corner + 60), reason: 'beacon $beacon vs corner $corner');
-    expect(alphaAt(rgba, 160, 2, 2), 255, reason: 'header shader is opaque');
+    // Beacon at the arc peak (x = 50%, y ≈ 59%); the corner lets the sky through.
+    expect(alphaAt(rgba, 160, 80, 56), greaterThan(200), reason: 'pearly beacon core');
+    expect(alphaAt(rgba, 160, 2, 2), lessThan(12), reason: 'sky shows through the header');
   });
 
-  test('horizon_radar: the haze rises in the sky and the ground meets the page', () async {
+  test('horizon_radar: haze above the arc, a hill below it that dissolves into the page', () async {
     final shader = (await FaroShaders.load(FaroShaderAssets.horizonRadar)).fragmentShader();
-    for (final background in [obsidian, const ui.Color(0xFFF5F4EF)]) {
-      HorizonRadarUniforms.apply(
-        shader,
-        size: const ui.Size(160, 96),
-        timeSeconds: 0,
-        collapse: 0,
-        tone: const ui.Color(0xFF2DD4A3),
-        beacon: gold,
-        background: background,
-        fullMotion: false,
-      );
-      final rgba = await render(shader, 160, 96);
-      final page = (background.r * 2126 + background.g * 7152 + background.b * 722) * 255 ~/ 10000;
-      // Away from the beacon, 9 px above and below the arc (y ≈ 64 at x = 35).
-      final sky = (luminanceAt(rgba, 160, 35, 55) - page).abs();
-      final seam = (luminanceAt(rgba, 160, 35, 95) - page).abs();
-      expect(seam, lessThanOrEqualTo(2), reason: 'no seam under the header on $background');
-      expect(sky, greaterThan(seam), reason: 'tinted haze above the horizon on $background');
-    }
+    HorizonRadarUniforms.apply(
+      shader,
+      size: const ui.Size(160, 96),
+      timeSeconds: 0,
+      collapse: 0,
+      tone: emerald,
+      beacon: aqua,
+      background: meadow,
+      fullMotion: false,
+    );
+    final rgba = await render(shader, 160, 96);
+    // Away from the beacon: above the arc, below it, and the bottom edge.
+    final sky = alphaAt(rgba, 160, 35, 55);
+    final hill = alphaAt(rgba, 160, 35, 75);
+    final edge = alphaAt(rgba, 160, 35, 95);
+    expect(hill, greaterThan(60), reason: 'visible hill');
+    expect(sky, greaterThan(edge), reason: 'tinted haze above the horizon');
+    expect(edge, lessThanOrEqualTo(6), reason: 'no seam under the header');
   });
 
   test('horizon_radar: uniform layout matches the GLSL declarations', () async {

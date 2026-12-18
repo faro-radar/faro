@@ -68,7 +68,7 @@ class _RippleLayerState extends State<_RippleLayer> with SingleTickerProviderSta
             shader: _shader,
             progress: _progress,
             origin: widget.origin,
-            gold: palette.beaconGold,
+            gold: palette.beacon,
             emerald: palette.statusCalm,
           ),
         ),

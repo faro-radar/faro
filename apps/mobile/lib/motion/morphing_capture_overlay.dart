@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../design_system/aero.dart';
 import '../design_system/tokens.dart';
 import 'motion_scope.dart';
 import 'motion_tokens.dart';
@@ -138,7 +139,7 @@ class _MorphingCaptureOverlayState extends State<MorphingCaptureOverlay> with Si
                         child: DecoratedBox(
                           decoration: BoxDecoration(
                             // Glass while it travels, a solid reading surface at rest.
-                            color: Color.lerp(palette.bgGlass, palette.bgPrimary.withValues(alpha: 0.97), t.clamp(0.0, 1.0)),
+                            color: Color.lerp(palette.bgGlass, palette.bgElevated1.withValues(alpha: 0.95), t.clamp(0.0, 1.0)),
                             border: Border.all(color: palette.borderHairline),
                             borderRadius: BorderRadius.circular(radius),
                           ),
@@ -189,13 +190,11 @@ class CaptureFab extends StatelessWidget {
           height: size,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [palette.beaconGold, Color.lerp(palette.beaconGold, palette.statusActionWindow, 0.35)!],
-            ),
+            // Aero orb: glossy gel with a bright rim.
+            gradient: AeroGel.fill(palette, palette.beacon),
+            border: Border.all(color: Colors.white.withValues(alpha: palette.isDark ? 0.4 : 0.75), width: 1.5),
             boxShadow: [
-              BoxShadow(color: palette.beaconGold.withValues(alpha: 0.35), blurRadius: 22, offset: const Offset(0, 8)),
+              BoxShadow(color: palette.beacon.withValues(alpha: 0.35), blurRadius: 22, offset: const Offset(0, 8)),
             ],
           ),
           child: ListenableBuilder(
@@ -205,7 +204,7 @@ class CaptureFab extends StatelessWidget {
               duration: MotionScope.reduceMotion(context) ? Duration.zero : FaroMotion.normal,
               curve: Curves.easeOutBack,
               builder: (context, angle, child) => Transform.rotate(angle: angle, child: child),
-              child: const Icon(LucideIcons.plus, size: 26, color: kInkOnGold),
+              child: Icon(LucideIcons.plus, size: 26, color: palette.onBeacon),
             ),
           ),
         ),

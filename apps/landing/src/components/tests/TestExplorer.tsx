@@ -66,7 +66,7 @@ export function TestExplorer({ report }: { report: VerifiedReport }) {
                 type="button"
                 aria-pressed={suite === option.id}
                 onClick={() => choose(option.id)}
-                className={`min-h-11 rounded-full px-4 text-[13px] font-bold ring-1 ring-inset ${suite === option.id ? 'bg-gold/14 text-gold-ink ring-gold/55' : 'text-ink-2 ring-hairline hover:text-ink'}`}
+                className={`min-h-11 rounded-full px-4 text-[13px] font-bold ring-1 ring-inset ${suite === option.id ? 'bg-beacon/14 text-beacon-ink ring-beacon/55' : 'text-ink-2 ring-hairline hover:text-ink'}`}
               >
                 {option.label}
               </button>
@@ -105,7 +105,7 @@ export function TestExplorer({ report }: { report: VerifiedReport }) {
                 setQuery(event.target.value);
                 setLimit(PAGE);
               }}
-              className="h-11 w-full rounded-full border border-hairline bg-raised-2 pr-4 pl-10 text-[13.5px] outline-none placeholder:text-ink-2 focus:border-gold/70"
+              className="h-11 w-full rounded-full border border-hairline bg-raised-2 pr-4 pl-10 text-[13.5px] outline-none placeholder:text-ink-2 focus:border-beacon/70"
             />
           </div>
         </div>
@@ -155,7 +155,7 @@ export function TestExplorer({ report }: { report: VerifiedReport }) {
         <button
           type="button"
           onClick={() => setLimit((current) => current + PAGE * 2)}
-          className="min-h-13 w-full border-t border-hairline text-[13.5px] font-bold text-gold-ink hover:bg-raised-2"
+          className="min-h-13 w-full border-t border-hairline text-[13.5px] font-bold text-beacon-ink hover:bg-raised-2"
         >
           Mostra altri {integer(Math.min(PAGE * 2, matches.length - visible.length))}
         </button>

@@ -117,7 +117,7 @@ export function SwipeCard({ children, commitLabel, onCommit, onSnooze, onOpen }:
       <motion.div
         aria-hidden="true"
         style={{ opacity: rightOpacity }}
-        className={`absolute inset-0 flex items-center gap-2 pl-4 text-[13px] font-bold ${armed ? 'bg-calm text-on-emerald' : 'bg-calm/30 text-ink'}`}
+        className={`absolute inset-0 flex items-center gap-2 pl-4 text-[13px] font-bold ${armed ? 'bg-calm text-on-calm' : 'bg-calm/30 text-ink'}`}
       >
         <svg
           viewBox="0 0 22 22"
@@ -140,7 +140,7 @@ export function SwipeCard({ children, commitLabel, onCommit, onSnooze, onOpen }:
           return (
             <span
               key={step.days}
-              className={`num rounded-full px-2 py-1 text-[11px] font-bold transition-transform ${notch >= index ? 'scale-112 bg-approaching text-on-gold' : 'bg-raised text-ink'}`}
+              className={`num rounded-full px-2 py-1 text-[11px] font-bold transition-transform ${notch >= index ? 'scale-112 bg-beacon text-on-beacon' : 'bg-raised text-ink'}`}
             >
               +{step.days}g
             </span>
@@ -193,7 +193,7 @@ export function PhoneToast({ message, onUndo, onExpire }: { message: string; onU
     >
       <Check size={14} className="shrink-0 text-calm-ink" aria-hidden="true" />
       <span className="flex-1 py-2">{message}</span>
-      <button type="button" onClick={onUndo} className="min-h-9 rounded-[10px] px-2.5 font-bold text-gold-ink hover:bg-raised">
+      <button type="button" onClick={onUndo} className="min-h-9 rounded-[10px] px-2.5 font-bold text-beacon-ink hover:bg-raised">
         Annulla
       </button>
     </motion.div>

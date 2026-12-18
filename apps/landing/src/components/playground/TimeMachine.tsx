@@ -104,7 +104,7 @@ export function TimeMachine({ engine, item, horizon, today }: Props) {
       <div className="mt-3 flex min-h-11 items-center justify-between gap-3">
         <p className="text-[12.5px] text-ink-2">Trascina il cursore: il motore ricalcola ogni giorno.</p>
         {offset !== origin && (
-          <button type="button" onClick={() => setOffset(origin)} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-[13px] font-bold text-gold-ink hover:bg-raised-2">
+          <button type="button" onClick={() => setOffset(origin)} className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-[13px] font-bold text-beacon-ink hover:bg-raised-2">
             <RotateCcw size={14} aria-hidden="true" /> Torna a oggi
           </button>
         )}

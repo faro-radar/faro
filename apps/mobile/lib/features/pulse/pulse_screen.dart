@@ -69,7 +69,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen> {
         const SizedBox(height: FaroSpace.x5),
         Row(
           children: [
-            Expanded(child: _Kpi(label: 'Costo mensile', cents: pulse.monthlyCostCents, color: palette.beaconGold)),
+            Expanded(child: _Kpi(label: 'Costo mensile', cents: pulse.monthlyCostCents, color: palette.beacon)),
             const SizedBox(width: FaroSpace.x3),
             Expanded(child: _Kpi(label: 'Totale 12 mesi', cents: pulse.twelveMonthTotalCents, color: palette.textPrimary)),
           ],

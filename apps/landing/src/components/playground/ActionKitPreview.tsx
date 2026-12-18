@@ -42,7 +42,7 @@ export function ActionKitPreview({ engine, item, kinds, today }: { engine: FaroE
               type="button"
               aria-pressed={option === kind}
               onClick={() => setChosen(option)}
-              className={`min-h-11 rounded-full px-4 text-[13px] font-bold ring-1 ring-inset ${option === kind ? 'bg-gold/14 text-gold-ink ring-gold/55' : 'text-ink-2 ring-hairline hover:text-ink'}`}
+              className={`min-h-11 rounded-full px-4 text-[13px] font-bold ring-1 ring-inset ${option === kind ? 'bg-beacon/14 text-beacon-ink ring-beacon/55' : 'text-ink-2 ring-hairline hover:text-ink'}`}
             >
               {KIND_LABEL[option]}
             </button>

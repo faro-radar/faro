@@ -38,7 +38,7 @@ const path = (name: SpringName) => {
 };
 
 /**
- * The five springs of the app: the chosen curve in gold, the others as
+ * The five springs of the app: the chosen curve in aqua, the others as
  * context. The puck runs the same constants through the same physics.
  */
 export function PhysicsLab() {
@@ -82,8 +82,8 @@ export function PhysicsLab() {
             }}
             className={`relative bg-raised p-4 text-left transition-colors md:p-5 ${name === selected ? '' : 'hover:bg-raised-2'}`}
           >
-            {name === selected && <motion.span layoutId="spring-tab" transition={springTransition('snappy')} className="absolute inset-x-0 top-0 h-[3px] bg-gold" />}
-            <span className={`num block text-[15px] font-bold ${name === selected ? 'text-gold-ink' : ''}`}>{name}</span>
+            {name === selected && <motion.span layoutId="spring-tab" transition={springTransition('snappy')} className="absolute inset-x-0 top-0 h-[3px] bg-beacon" />}
+            <span className={`num block text-[15px] font-bold ${name === selected ? 'text-beacon-ink' : ''}`}>{name}</span>
             <span className="mt-1.5 block text-[12.5px] leading-snug text-ink-2">{USES[name]}</span>
           </button>
         ))}
@@ -125,7 +125,7 @@ export function PhysicsLab() {
               key={selected}
               d={curves[selected]}
               fill="none"
-              stroke="var(--beacon-gold)"
+              stroke="var(--beacon)"
               strokeWidth={2.5}
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -136,7 +136,7 @@ export function PhysicsLab() {
             {probe !== null && (
               <g aria-hidden="true">
                 <line x1={x(probe)} x2={x(probe)} y1={0} y2={HEIGHT} stroke="var(--text-primary)" opacity={0.3} />
-                <circle cx={x(probe)} cy={y(springPosition(spring, probe))} r={6} fill="var(--beacon-gold)" stroke="var(--bg-elevated-1)" strokeWidth={2} />
+                <circle cx={x(probe)} cy={y(springPosition(spring, probe))} r={6} fill="var(--beacon)" stroke="var(--bg-elevated-1)" strokeWidth={2} />
               </g>
             )}
           </svg>
@@ -158,7 +158,7 @@ export function PhysicsLab() {
               <motion.div
                 aria-hidden="true"
                 data-testid="spring-puck"
-                className="absolute top-1 size-14 rounded-full bg-linear-to-br from-gold to-[color-mix(in_srgb,var(--beacon-gold)_60%,var(--status-action-window))] shadow-[0_10px_24px_-8px_color-mix(in_srgb,var(--beacon-gold)_70%,transparent)]"
+                className="absolute top-1 size-14 rounded-full bg-linear-to-br from-beacon to-[color-mix(in_srgb,var(--beacon)_60%,var(--status-action-window))] shadow-[0_10px_24px_-8px_color-mix(in_srgb,var(--beacon)_70%,transparent)]"
                 style={{ left, marginLeft: 4 }}
               />
             </div>

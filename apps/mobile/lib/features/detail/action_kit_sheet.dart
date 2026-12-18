@@ -65,7 +65,7 @@ class _ActionKitSheetState extends ConsumerState<ActionKitSheet> {
                   children: [
                     Row(
                       children: [
-                        Icon(LucideIcons.fileText, color: palette.beaconGold),
+                        Icon(LucideIcons.fileText, color: palette.beacon),
                         const SizedBox(width: FaroSpace.x3),
                         Text('Testo pronto', style: Theme.of(context).textTheme.headlineMedium),
                       ],

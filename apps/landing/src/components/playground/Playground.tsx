@@ -84,9 +84,9 @@ function LivePlayground({ engine, today }: { engine: FaroEngine; today: string }
               aria-pressed={preset.text === text}
               onClick={() => setText(preset.text)}
               title={preset.text}
-              className={`flex min-h-12 items-center gap-2.5 rounded-[14px] px-3.5 text-left text-[13px] font-semibold ring-1 ring-inset transition-colors ${preset.text === text ? 'bg-gold/12 text-ink ring-gold/50' : 'text-ink-2 ring-hairline hover:text-ink'}`}
+              className={`flex min-h-12 items-center gap-2.5 rounded-[14px] px-3.5 text-left text-[13px] font-semibold ring-1 ring-inset transition-colors ${preset.text === text ? 'bg-beacon/12 text-ink ring-beacon/50' : 'text-ink-2 ring-hairline hover:text-ink'}`}
             >
-              <CornerDownRight size={14} className="shrink-0 text-gold-ink" aria-hidden="true" />
+              <CornerDownRight size={14} className="shrink-0 text-beacon-ink" aria-hidden="true" />
               {preset.short}
             </button>
           ))}

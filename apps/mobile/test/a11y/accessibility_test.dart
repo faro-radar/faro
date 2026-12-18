@@ -1,3 +1,4 @@
+import 'package:faro/design_system/aero.dart';
 import 'package:faro/design_system/tokens.dart';
 import 'package:faro/features/capture/capture_sheet.dart';
 import 'package:faro/motion/rolling_number.dart';
@@ -10,6 +11,8 @@ import '../support/pump_app.dart';
 void main() {
   late EngineFixtures fx;
   setUpAll(() async => fx = await EngineFixtures.load());
+  setUp(() => AeroSkyPainter.debugWorstCaseFlat = true);
+  tearDown(() => AeroSkyPainter.debugWorstCaseFlat = false);
 
   /// Apple HIG 44 pt targets, labelled controls and WCAG AA text contrast.
   Future<void> expectAccessible(WidgetTester tester) async {
@@ -18,7 +21,7 @@ void main() {
     await expectLater(tester, meetsGuideline(textContrastGuideline));
   }
 
-  for (final (theme, name) in [('dark', 'Obsidian Studio'), ('light', 'Warm Alabaster')]) {
+  for (final (theme, name) in [('dark', 'Notte'), ('light', 'Cielo')]) {
     group(name, () {
       for (final location in ['/radar', '/vault', '/pulse', '/settings', '/item', '/onboarding']) {
         testWidgets('$location: 44 pt targets, labels and WCAG AA contrast', (tester) async {
@@ -67,9 +70,9 @@ void main() {
   }
 
   test('every accent has a text-safe ink on every surface of both themes', () {
-    for (final palette in [FaroPalette.obsidianStudio, FaroPalette.warmAlabaster]) {
+    for (final palette in [FaroPalette.aeroNight, FaroPalette.aeroDay]) {
       final accents = {
-        'beaconGold': palette.beaconGold,
+        'beacon': palette.beacon,
         'statusCalm': palette.statusCalm,
         'statusApproaching': palette.statusApproaching,
         'statusActionWindow': palette.statusActionWindow,
@@ -83,7 +86,7 @@ void main() {
         'health': FaroCategoryColors.health,
       };
       for (final MapEntry(key: name, value: accent) in accents.entries) {
-        for (final surface in [palette.bgPrimary, palette.bgElevated1, palette.bgElevated2, palette.tintedSurface(accent)]) {
+        for (final surface in [palette.bgPrimary, palette.bgElevated1, palette.bgElevated2, palette.tintedSurface(accent), palette.hazedSky]) {
           expect(contrastRatio(palette.ink(accent), surface), greaterThanOrEqualTo(4.5), reason: '$name on $surface (dark: ${palette.isDark})');
         }
       }
@@ -91,8 +94,16 @@ void main() {
         expect(contrastRatio(palette.textPrimary, surface), greaterThanOrEqualTo(7), reason: 'primary text is AAA');
         expect(contrastRatio(palette.textSecondary, surface), greaterThanOrEqualTo(4.5));
       }
-      expect(contrastRatio(kInkOnGold, palette.beaconGold), greaterThanOrEqualTo(4.5));
-      expect(contrastRatio(kInkOnEmerald, palette.statusCalm), greaterThanOrEqualTo(4.5));
+      // Headers and captions also sit straight on the sky: every stop, and the
+      // stop the widget tests paint flat, must hold AA.
+      final glass = Color.alphaBlend(palette.bgGlass, AeroSkyPainter.worstStop(palette));
+      for (final sky in [palette.skyTop, palette.skyMid, palette.skyBottom, glass]) {
+        expect(contrastRatio(palette.textSecondary, sky), greaterThanOrEqualTo(4.5), reason: 'secondary text on sky $sky');
+        expect(contrastRatio(palette.textPrimary, sky), greaterThanOrEqualTo(7), reason: 'primary text on sky $sky');
+        expect(contrastRatio(palette.textSecondary, sky), greaterThanOrEqualTo(contrastRatio(palette.textSecondary, AeroSkyPainter.worstStop(palette)) - 0.001));
+      }
+      expect(contrastRatio(palette.onBeacon, palette.beacon), greaterThanOrEqualTo(4.5));
+      expect(contrastRatio(palette.onCalm, palette.statusCalm), greaterThanOrEqualTo(4.5));
     }
   });
 

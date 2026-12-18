@@ -138,7 +138,7 @@ export function LossCalculator() {
             type="button"
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
-            className="flex min-h-11 w-full items-center justify-between text-left text-[14px] font-bold text-gold-ink"
+            className="flex min-h-11 w-full items-center justify-between text-left text-[14px] font-bold text-beacon-ink"
           >
             Cambia le ipotesi
             <motion.span animate={{ rotate: open ? 180 : 0 }} transition={springTransition('snappy')}>
@@ -183,7 +183,7 @@ export function LossCalculator() {
               </p>
               <div aria-hidden="true" className="mt-2 h-2">
                 <motion.div
-                  className="h-full rounded-r-[4px] bg-gold"
+                  className="h-full rounded-r-[4px] bg-beacon"
                   initial={false}
                   animate={{ width: `${(row.cents / widest) * 100}%` }}
                   transition={springTransition('fluid')}

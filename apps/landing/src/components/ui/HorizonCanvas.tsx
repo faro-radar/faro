@@ -88,7 +88,7 @@ export function HorizonCanvas({ tone, collapse, trackPointer = false, maxPixelRa
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
-    const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power' });
+    const gl = canvas.getContext('webgl2', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'low-power' });
     if (!gl) {
       setSupported(false);
       return;
@@ -116,8 +116,9 @@ export function HorizonCanvas({ tone, collapse, trackPointer = false, maxPixelRa
       motion: uniform('uMotion'),
     };
     gl.uniform4f(u.tone, ...tokenRgb(toneToken[tone]), 1);
-    gl.uniform4f(u.beacon, ...tokenRgb('--beacon-gold'), 1);
-    gl.uniform4f(u.background, ...tokenRgb('--bg-primary'), 1);
+    gl.uniform4f(u.beacon, ...tokenRgb('--beacon'), 1);
+    // Ground tint of the hill, as in the app (horizon_radar.dart).
+    gl.uniform4f(u.background, ...tokenRgb('--ground'), 1);
     gl.uniform1f(u.motion, reduceMotion ? 0 : 1);
 
     let width = 0;
@@ -237,7 +238,7 @@ export function HorizonCanvas({ tone, collapse, trackPointer = false, maxPixelRa
       aria-hidden="true"
       className={className}
       style={{
-        background: `radial-gradient(120% 70% at 50% 118%, var(--bg-primary) 62%, color-mix(in srgb, var(${toneToken[tone]}) 40%, var(--bg-primary)) 62.6%, var(--bg-primary) 92%)`,
+        background: `radial-gradient(120% 70% at 50% 118%, color-mix(in srgb, var(--ground) 58%, transparent) 62%, color-mix(in srgb, var(${toneToken[tone]}) 55%, white) 62.6%, transparent 64%)`,
       }}
     />
   );

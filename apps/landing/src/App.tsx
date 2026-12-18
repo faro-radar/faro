@@ -18,7 +18,7 @@ export function App() {
           <ReportProvider>
             <a
               href="#contenuto"
-              className="fixed top-3 left-3 z-[60] -translate-y-20 rounded-full bg-gold px-4 py-2.5 text-sm font-bold text-on-gold focus:translate-y-0"
+              className="fixed top-3 left-3 z-[60] -translate-y-20 rounded-full bg-beacon px-4 py-2.5 text-sm font-bold text-on-beacon focus:translate-y-0"
             >
               Vai al contenuto
             </a>

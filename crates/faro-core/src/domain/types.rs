@@ -682,7 +682,7 @@ pub struct Preferences {
 impl Default for Preferences {
     fn default() -> Self {
         Self {
-            theme: "dark".to_owned(),
+            theme: "light".to_owned(),
             currency: "EUR".to_owned(),
             biometric_enabled: false,
             quiet_hours: QuietHours::default(),

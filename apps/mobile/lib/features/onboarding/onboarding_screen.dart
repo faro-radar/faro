@@ -56,7 +56,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               padding: const EdgeInsets.symmetric(horizontal: FaroSpace.x4, vertical: FaroSpace.x2),
               child: Row(
                 children: [
-                  Text('FARO', style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 6, color: palette.ink(palette.beaconGold))),
+                  Text('FARO', style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 6, color: palette.ink(palette.beacon))),
                   const Spacer(),
                   TextButton(onPressed: () => _finish(keepDemo: true), child: const Text('Salta')),
                 ],
@@ -113,7 +113,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           width: i == _page ? 22 : 7,
                           height: 7,
                           decoration: BoxDecoration(
-                            color: i == _page ? palette.beaconGold : palette.borderHairline,
+                            color: i == _page ? palette.beacon : palette.borderHairline,
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
@@ -249,7 +249,7 @@ class _PermissionsPanelState extends ConsumerState<_PermissionsPanel> {
     final palette = FaroPalette.of(context);
     Widget row(IconData icon, String title, String subtitle, bool? granted, Future<void> Function() onTap) => ListTile(
           contentPadding: EdgeInsets.zero,
-          leading: Icon(icon, color: palette.beaconGold),
+          leading: Icon(icon, color: palette.beacon),
           title: Text(title),
           subtitle: Text(subtitle),
           trailing: granted == null

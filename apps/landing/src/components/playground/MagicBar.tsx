@@ -6,7 +6,7 @@ import type { ParsedCapture, SpanKind, TokenSpan } from '../../lib/types';
 
 /** Same colour per fragment kind as `spanColor` in the app: [mark, text]. */
 const SPAN: Record<SpanKind, readonly [string, string]> = {
-  amount: ['var(--beacon-gold)', 'var(--gold-ink)'],
+  amount: ['var(--beacon)', 'var(--beacon-ink)'],
   promo_amount: ['var(--status-action-window)', 'var(--window-ink)'],
   due_date: ['var(--status-approaching)', 'var(--approaching-ink)'],
   purchase_date: ['var(--cat-warranty)', 'var(--warranty-ink)'],
@@ -52,7 +52,7 @@ const FIELD = 'col-start-1 row-start-1 w-full px-5 py-5 text-[clamp(1.15rem,2.6v
 export function MagicBar({ value, parsed, onChange }: { value: string; parsed: ParsedCapture | null; onChange: (value: string) => void }) {
   const id = useId();
   return (
-    <div className="rounded-[22px] border border-hairline bg-raised-2 transition-shadow focus-within:border-gold/60 focus-within:shadow-[0_0_0_4px_color-mix(in_srgb,var(--beacon-gold)_14%,transparent)]">
+    <div className="rounded-[22px] border border-hairline bg-raised-2 transition-shadow focus-within:border-beacon/60 focus-within:shadow-[0_0_0_4px_color-mix(in_srgb,var(--beacon)_14%,transparent)]">
       <label htmlFor={id} className="sr-only">
         Scrivi una scadenza come la diresti a voce
       </label>
@@ -73,7 +73,7 @@ export function MagicBar({ value, parsed, onChange }: { value: string; parsed: P
           spellCheck={false}
           placeholder="Es. Palestra 39€ al mese dal 1 marzo, disdetta 30 giorni prima"
           onChange={(event) => onChange(event.target.value)}
-          className={`${FIELD} resize-none overflow-hidden bg-transparent text-transparent caret-gold outline-none placeholder:text-ink-2`}
+          className={`${FIELD} resize-none overflow-hidden bg-transparent text-transparent caret-beacon outline-none placeholder:text-ink-2`}
         />
       </div>
     </div>

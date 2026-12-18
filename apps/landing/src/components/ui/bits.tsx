@@ -9,7 +9,7 @@ export function SectionHeading({ index, label, title, children }: { index: strin
   return (
     <header className="mb-12 md:mb-16">
       <div className="mb-8 flex items-center gap-4">
-        <span className="num text-xs font-semibold text-gold-ink">{index}</span>
+        <span className="num text-xs font-semibold text-beacon-ink">{index}</span>
         <span className="eyebrow">{label}</span>
         <span aria-hidden="true" className="h-px flex-1 bg-hairline" />
       </div>

@@ -218,7 +218,7 @@ class _ScanTabState extends ConsumerState<ScanTab> {
         const SizedBox(height: FaroSpace.x3),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          secondary: Icon(LucideIcons.scanLine, color: palette.beaconGold),
+          secondary: Icon(LucideIcons.scanLine, color: palette.beacon),
           title: const Text('Contrasto Scontrino Termico (Rust)'),
           subtitle: Text(
             _enhanced == null
@@ -329,7 +329,7 @@ class _ScannerReticleOverlayState extends State<ScannerReticleOverlay> with Sing
     return IgnorePointer(
       child: RepaintBoundary(
         child: CustomPaint(
-          painter: _ReticlePainter(shader: shader, time: _time, gold: palette.beaconGold, full: full),
+          painter: _ReticlePainter(shader: shader, time: _time, gold: palette.beacon, full: full),
         ),
       ),
     );
@@ -391,18 +391,18 @@ class _BeforeAfter extends StatelessWidget {
                 left: constraints.maxWidth * split - 1,
                 top: 0,
                 bottom: 0,
-                child: Container(width: 2, color: palette.beaconGold),
+                child: Container(width: 2, color: palette.beacon),
               ),
             if (after != null)
               Positioned(
                 left: FaroSpace.x3,
                 top: FaroSpace.x3,
-                child: _Tag(label: 'Dopo · Rust', color: FaroPalette.obsidianStudio.beaconGold),
+                child: _Tag(label: 'Dopo · Rust', color: FaroPalette.aeroNight.beacon),
               ),
             Positioned(
               right: FaroSpace.x3,
               top: FaroSpace.x3,
-              child: _Tag(label: 'Prima', color: FaroPalette.obsidianStudio.textPrimary),
+              child: _Tag(label: 'Prima', color: FaroPalette.aeroNight.textPrimary),
             ),
           ],
         ),

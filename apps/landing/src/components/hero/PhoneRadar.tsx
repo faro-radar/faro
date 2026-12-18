@@ -86,7 +86,7 @@ function ListItem({ id, highlighted, children, ref }: { id: number; highlighted:
       layout
       exit={{ opacity: 0, x: 120, transition: { duration: 0.22 } }}
       transition={springTransition('fluid')}
-      className={`rounded-[18px] transition-shadow ${highlighted ? 'shadow-[0_0_0_2px_var(--beacon-gold)]' : ''}`}
+      className={`rounded-[18px] transition-shadow ${highlighted ? 'shadow-[0_0_0_2px_var(--beacon)]' : ''}`}
     >
       {children}
     </motion.li>
@@ -121,7 +121,7 @@ export function PhoneRadar({ vault, entries, highlighted, onCommit, onSnooze, on
             return (
               <g key={node.itemId}>
                 <circle cx={x} cy={y} r={radius * 2.6} fill={color} opacity={0.16} />
-                <circle cx={x} cy={y} r={radius} fill={color} stroke="var(--bg-primary)" strokeWidth={1.2} />
+                <circle cx={x} cy={y} r={radius} fill={color} stroke="rgb(255 255 255 / 0.85)" strokeWidth={1.2} />
               </g>
             );
           })}

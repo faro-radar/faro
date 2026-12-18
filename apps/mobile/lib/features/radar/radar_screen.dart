@@ -215,7 +215,7 @@ class _RadarHeader extends ConsumerWidget {
             right: FaroSpace.x4,
             child: Row(
               children: [
-                Text('FARO', style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 5, fontSize: 13, color: palette.ink(palette.beaconGold))),
+                Text('FARO', style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 5, fontSize: 13, color: palette.ink(palette.beacon))),
                 const SizedBox(width: FaroSpace.x3),
                 Expanded(
                   child: Text(
@@ -328,7 +328,7 @@ class _RangeSelector extends ConsumerWidget {
                             alignment: Alignment.center,
                             padding: const EdgeInsets.symmetric(horizontal: 10),
                             decoration: BoxDecoration(
-                              color: days == selected ? palette.beaconGold : Colors.transparent,
+                              color: days == selected ? palette.beacon : Colors.transparent,
                               borderRadius: BorderRadius.circular(FaroRadius.pill),
                             ),
                             child: Text(
@@ -336,7 +336,7 @@ class _RangeSelector extends ConsumerWidget {
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
-                                color: days == selected ? kInkOnGold : palette.textSecondary,
+                                color: days == selected ? palette.onBeacon : palette.textSecondary,
                               ),
                             ),
                           ),
@@ -407,7 +407,7 @@ class _SpacePillsState extends ConsumerState<_SpacePills> {
                   decoration: BoxDecoration(
                     color: palette.bgElevated2,
                     borderRadius: BorderRadius.circular(FaroRadius.pill),
-                    border: Border.all(color: palette.beaconGold.withValues(alpha: 0.55)),
+                    border: Border.all(color: palette.beacon.withValues(alpha: 0.55)),
                   ),
                 ),
               ),
@@ -484,7 +484,7 @@ class _PulseStrip extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(FaroSpace.x4, FaroSpace.x2, FaroSpace.x4, 0),
       child: Row(
         children: [
-          chip('Al mese', snapshot.monthlyEquivalentCents, palette.beaconGold, LucideIcons.activity),
+          chip('Al mese', snapshot.monthlyEquivalentCents, palette.beacon, LucideIcons.activity),
           const SizedBox(width: FaroSpace.x3),
           chip('Risparmiati ${snapshot.today.substring(0, 4)}', snapshot.savedThisYearCents, palette.statusCalm, LucideIcons.piggyBank),
         ],

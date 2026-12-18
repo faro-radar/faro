@@ -115,9 +115,9 @@ function Node({ id, active, onSelect }: { id: BlockId; active: boolean; onSelect
       aria-pressed={active}
       onClick={() => onSelect(id)}
       data-testid={`arch-${id}`}
-      className={`relative z-10 flex min-h-[92px] w-full items-center gap-3 rounded-[20px] border bg-raised px-3.5 py-3 text-left sm:px-4 transition-[border-color,box-shadow] ${active ? 'border-gold/70 shadow-[0_0_0_4px_color-mix(in_srgb,var(--beacon-gold)_13%,transparent)]' : 'border-hairline hover:border-ink-2/40'}`}
+      className={`relative z-10 flex min-h-[92px] w-full items-center gap-3 rounded-[20px] border bg-raised px-3.5 py-3 text-left sm:px-4 transition-[border-color,box-shadow] ${active ? 'border-beacon/70 shadow-[0_0_0_4px_color-mix(in_srgb,var(--beacon)_13%,transparent)]' : 'border-hairline hover:border-ink-2/40'}`}
     >
-      <span className={`grid size-10 shrink-0 place-items-center rounded-inner ${active ? 'bg-gold text-on-gold' : 'bg-raised-2 text-ink-2'}`}>
+      <span className={`grid size-10 shrink-0 place-items-center rounded-inner ${active ? 'bg-beacon text-on-beacon' : 'bg-raised-2 text-ink-2'}`}>
         <Icon size={19} aria-hidden="true" />
       </span>
       <span className="min-w-0">
@@ -135,7 +135,7 @@ function Wire({ className, vertical = true }: { className: string; vertical?: bo
     <span aria-hidden="true" className={`absolute overflow-hidden bg-hairline ${className}`}>
       {!reduceMotion && (
         <motion.span
-          className={`absolute bg-linear-to-b from-transparent via-gold to-transparent ${vertical ? 'inset-x-0 h-8' : 'inset-y-0 w-8 bg-linear-to-r'}`}
+          className={`absolute bg-linear-to-b from-transparent via-beacon to-transparent ${vertical ? 'inset-x-0 h-8' : 'inset-y-0 w-8 bg-linear-to-r'}`}
           animate={vertical ? { top: ['-2rem', '100%'] } : { left: ['-2rem', '100%'] }}
           transition={{ duration: 2.2, repeat: Infinity, ease: 'linear' }}
         />
@@ -167,7 +167,7 @@ function Panel({ block }: { block: Block }) {
       data-testid="arch-panel"
     >
       <div>
-        <a href={`${REPO_URL}/tree/main/${block.path}`} className="num text-[12.5px] font-semibold text-gold-ink hover:underline">
+        <a href={`${REPO_URL}/tree/main/${block.path}`} className="num text-[12.5px] font-semibold text-beacon-ink hover:underline">
           {block.path}
         </a>
         <h3 className="mt-2 text-[24px] font-extrabold tracking-tight">{block.name}</h3>
@@ -193,7 +193,7 @@ function Panel({ block }: { block: Block }) {
         <ul className="grid gap-2.5 text-[14px] leading-relaxed">
           {block.facts.map((fact) => (
             <li key={fact} className="flex gap-3">
-              <span aria-hidden="true" className="mt-2.5 h-px w-3 shrink-0 bg-gold" />
+              <span aria-hidden="true" className="mt-2.5 h-px w-3 shrink-0 bg-beacon" />
               {fact}
             </li>
           ))}

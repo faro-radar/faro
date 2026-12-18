@@ -15,7 +15,12 @@ const TOKENS: Record<string, string> = {
   textPrimary: '--text-primary',
   textSecondary: '--text-secondary',
   textMuted: '--text-muted',
-  beaconGold: '--beacon-gold',
+  beacon: '--beacon',
+  onBeacon: '--ink-on-beacon',
+  onCalm: '--ink-on-calm',
+  skyTop: '--sky-top',
+  skyMid: '--sky-mid',
+  skyBottom: '--sky-bottom',
   statusCalm: '--status-calm',
   statusApproaching: '--status-approaching',
   statusActionWindow: '--status-action-window',
@@ -25,7 +30,7 @@ const TOKENS: Record<string, string> = {
 test('i colori della pagina sono quelli di tokens.dart, in entrambi i temi', async ({ page, open }) => {
   const dart = readFileSync(new URL('../../../mobile/lib/design_system/tokens.dart', import.meta.url), 'utf8');
   await open();
-  for (const [theme, constant] of [['dark', 'obsidianStudio'], ['light', 'warmAlabaster']] as const) {
+  for (const [theme, constant] of [['dark', 'aeroNight'], ['light', 'aeroDay']] as const) {
     const block = new RegExp(`static const ${constant} = FaroPalette\\(([\\s\\S]*?)\\n  \\);`).exec(dart)?.[1] ?? '';
     const expected = Object.fromEntries(
       Object.keys(TOKENS).map((name) => {
@@ -62,12 +67,14 @@ test('i colori della pagina sono quelli di tokens.dart, in entrambi i temi', asy
 test('il tema si cambia e resta dopo il ricaricamento', async ({ page, open }) => {
   await open();
   const html = page.locator('html');
-  await expect(html).toHaveAttribute('data-theme', 'dark');
+  // Cielo by default, Notte on request: the sky behind the page follows.
+  await expect(html).toHaveAttribute('data-theme', 'light');
+  await expect(html).toHaveCSS('background-color', 'rgb(221, 241, 252)');
   await page.getByTestId('theme-toggle').click();
-  await expect(html).toHaveAttribute('data-theme', 'light');
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(245, 244, 239)');
+  await expect(html).toHaveAttribute('data-theme', 'dark');
+  await expect(html).toHaveCSS('background-color', 'rgb(11, 44, 80)');
   await page.reload();
-  await expect(html).toHaveAttribute('data-theme', 'light');
+  await expect(html).toHaveAttribute('data-theme', 'dark');
 });
 
 for (const theme of THEMES) {

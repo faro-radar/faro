@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../motion/motion_scope.dart';
 import '../motion/tactile_pressable.dart';
 import '../rust_bridge/api/types.dart';
+import 'aero.dart';
 import 'theme.dart';
 import 'tokens.dart';
 import 'typography.dart';
@@ -67,7 +68,8 @@ abstract final class FaroIcons {
       };
 }
 
-/// Frosted glass surface with an isolated BackdropFilter.
+/// Aero glass: frosted, with a white sheen on the upper half and a bright
+/// rim, over an isolated BackdropFilter.
 class GlassPanel extends StatelessWidget {
   const GlassPanel({
     super.key,
@@ -87,26 +89,32 @@ class GlassPanel extends StatelessWidget {
     final palette = FaroPalette.of(context);
     final radius = BorderRadius.circular(borderRadius);
     return RepaintBoundary(
-      child: ClipRRect(
-        borderRadius: radius,
-        child: BackdropFilter(
-          filter: ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: palette.bgGlass,
-              borderRadius: radius,
-              border: Border.all(color: palette.borderHairline),
-            ),
-            child: Stack(
-              children: [
-                Positioned(
-                  top: 0,
-                  left: borderRadius / 2,
-                  right: borderRadius / 2,
-                  child: Container(height: 1, color: palette.borderTopSpecular.withValues(alpha: palette.isDark ? 0.5 : 0.9)),
-                ),
-                Padding(padding: padding, child: child),
-              ],
+      child: DecoratedBox(
+        decoration: BoxDecoration(borderRadius: radius, boxShadow: AeroGel.shadow(palette, lift: 0.8)),
+        child: ClipRRect(
+          borderRadius: radius,
+          child: BackdropFilter(
+            filter: ui.ImageFilter.blur(sigmaX: blur, sigmaY: blur),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: palette.bgGlass,
+                borderRadius: radius,
+                border: Border.all(color: palette.borderHairline),
+              ),
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: IgnorePointer(child: DecoratedBox(decoration: BoxDecoration(gradient: AeroGel.sheen(palette)))),
+                  ),
+                  Positioned(
+                    top: 0,
+                    left: borderRadius / 2,
+                    right: borderRadius / 2,
+                    child: Container(height: 1, color: palette.borderTopSpecular),
+                  ),
+                  Padding(padding: padding, child: child),
+                ],
+              ),
             ),
           ),
         ),
@@ -124,7 +132,7 @@ class BottomFade extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final background = FaroPalette.of(context).bgPrimary;
+    final background = FaroPalette.of(context).skyBottom;
     return IgnorePointer(
       child: ExcludeSemantics(
         child: SizedBox(
@@ -256,12 +264,13 @@ class FaroButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = FaroPalette.of(context);
     final (bg, fg, border) = switch (kind) {
-      FaroButtonKind.primary => (palette.beaconGold, kInkOnGold, null),
-      FaroButtonKind.success => (palette.statusCalm, kInkOnEmerald, null),
+      FaroButtonKind.primary => (palette.beacon, palette.onBeacon, null),
+      FaroButtonKind.success => (palette.statusCalm, palette.onCalm, null),
       FaroButtonKind.danger => (palette.statusUrgent.withValues(alpha: 0.12), palette.ink(palette.statusUrgent), palette.statusUrgent.withValues(alpha: 0.4)),
       FaroButtonKind.secondary => (palette.bgElevated2, palette.textPrimary, palette.borderHairline),
       FaroButtonKind.quiet => (Colors.transparent, palette.textSecondary, null),
     };
+    final gel = kind == FaroButtonKind.primary || kind == FaroButtonKind.success;
     final content = Row(
       mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
@@ -286,9 +295,12 @@ class FaroButton extends StatelessWidget {
           height: 52,
           padding: EdgeInsets.symmetric(horizontal: dense ? FaroSpace.x3 : FaroSpace.x5),
           decoration: BoxDecoration(
-            color: bg,
-            borderRadius: BorderRadius.circular(FaroRadius.control + 2),
-            border: border == null ? null : Border.all(color: border),
+            // Solid kinds are Aero "gel": glossy upper half, bright rim, soft lift.
+            color: gel ? null : bg,
+            gradient: gel ? AeroGel.fill(palette, bg) : null,
+            borderRadius: BorderRadius.circular(FaroRadius.pill),
+            border: Border.all(color: border ?? (gel ? Colors.white.withValues(alpha: palette.isDark ? 0.35 : 0.6) : Colors.transparent)),
+            boxShadow: gel ? [BoxShadow(color: bg.withValues(alpha: 0.32), blurRadius: 14, offset: const Offset(0, 5))] : null,
           ),
           child: content,
         ),
@@ -382,7 +394,7 @@ class EmptyState extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: FaroSpace.x10, horizontal: FaroSpace.x6),
       child: Column(
         children: [
-          Icon(icon, size: 36, color: palette.beaconGold),
+          Icon(icon, size: 36, color: palette.beacon),
           const SizedBox(height: FaroSpace.x4),
           Text(title, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: FaroSpace.x2),

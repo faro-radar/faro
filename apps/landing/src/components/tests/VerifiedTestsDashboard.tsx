@@ -20,7 +20,7 @@ function Banner({ report }: { report: VerifiedReport }) {
   const ok = report.status === 'passed' && !running;
   const title = running ? 'VERIFICA IN CORSO' : ok ? 'ALL CHECKS PASSED' : 'CHECKS FAILED';
   const Icon = running ? LoaderCircle : ok ? BadgeCheck : OctagonAlert;
-  const tone = running ? 'text-gold-ink' : ok ? 'text-calm-ink' : 'text-urgent-ink';
+  const tone = running ? 'text-beacon-ink' : ok ? 'text-calm-ink' : 'text-urgent-ink';
   const broken = totals.failed + totals.checks - totals.checksPassed;
   const facts: { term: string; value: ReactNode }[] = [
     {
@@ -106,7 +106,7 @@ function SuiteCard({ suite, open, onToggle }: { suite: ReportSuite; open: boolea
     <section className="card overflow-hidden" data-testid={`suite-${suite.id}`} data-status={suite.status}>
       <h3>
         <button type="button" aria-expanded={open} onClick={onToggle} className="flex min-h-[84px] w-full items-center gap-4 p-5 text-left md:px-7">
-          <Icon size={22} aria-hidden="true" className={`shrink-0 ${failed ? 'text-urgent-ink' : pending ? 'text-gold-ink' : 'text-calm-ink'}`} />
+          <Icon size={22} aria-hidden="true" className={`shrink-0 ${failed ? 'text-urgent-ink' : pending ? 'text-beacon-ink' : 'text-calm-ink'}`} />
           <span className="min-w-0 flex-1">
             <span className="block text-[16px] leading-snug font-extrabold tracking-tight">{suite.title}</span>
             <span className="mt-0.5 block text-[12.5px] font-medium text-ink-2">
@@ -158,7 +158,7 @@ function SuiteCard({ suite, open, onToggle }: { suite: ReportSuite; open: boolea
               ))}
             </dl>
           )}
-          <a href={workflowUrl(suite.workflow)} className="inline-flex min-h-11 items-center gap-1 justify-self-start text-[13.5px] font-bold text-gold-ink hover:underline">
+          <a href={workflowUrl(suite.workflow)} className="inline-flex min-h-11 items-center gap-1 justify-self-start text-[13.5px] font-bold text-beacon-ink hover:underline">
             Vedi {suite.workflow} su GitHub Actions <ArrowUpRight size={14} aria-hidden="true" />
           </a>
         </div>
@@ -175,7 +175,7 @@ export function VerifiedTestsDashboard() {
       <div className="shell">
         <SectionHeading index="04" label="Test tutti affermati" title="Non fidarti. Controlla.">
           Questi numeri non li ha scritti nessuno: escono da{' '}
-          <a href={`${REPO_URL}/blob/main/scripts/run-all-verifications.mjs`} className="num text-[0.9em] font-semibold text-ink underline decoration-gold/60 underline-offset-4">
+          <a href={`${REPO_URL}/blob/main/scripts/run-all-verifications.mjs`} className="num text-[0.9em] font-semibold text-ink underline decoration-beacon/60 underline-offset-4">
             run-all-verifications.mjs
           </a>
           , che esegue ogni suite e salva il risultato. Se un test fallisce, qui lo vedi fallito.
@@ -203,7 +203,7 @@ export function VerifiedTestsDashboard() {
             </div>
             <p className="mt-6 text-[13.5px] text-ink-2">
               Ogni esecuzione pubblica è su{' '}
-              <a href={ACTIONS_URL} className="inline-flex items-center gap-0.5 font-bold text-gold-ink hover:underline">
+              <a href={ACTIONS_URL} className="inline-flex items-center gap-0.5 font-bold text-beacon-ink hover:underline">
                 GitHub Actions <ArrowUpRight size={13} aria-hidden="true" />
               </a>
               .

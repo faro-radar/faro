@@ -35,7 +35,7 @@ export function Footer() {
           </ol>
         </div>
         <div className="mt-24 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-hairline pt-7">
-          <span className="text-[14px] font-extrabold tracking-[0.36em] text-gold-ink">FARO</span>
+          <span className="text-[14px] font-extrabold tracking-[0.36em] text-beacon-ink">FARO</span>
           <ul className="flex flex-wrap gap-x-6">
             {LINKS.map((link) => (
               <li key={link.href}>

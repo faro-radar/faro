@@ -5,47 +5,33 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  test('Obsidian Studio tokens match the specification', () {
-    const p = FaroPalette.obsidianStudio;
-    expect(p.bgPrimary, const Color(0xFF0A0C0F));
-    expect(p.bgElevated1, const Color(0xFF12161C));
-    expect(p.bgElevated2, const Color(0xFF1A2029));
-    expect(p.bgGlass, const Color.fromRGBO(18, 22, 28, 0.78));
-    expect(p.textPrimary, const Color(0xFFF3F5F8));
-    expect(p.textSecondary, const Color(0xFF94A0B2));
-    expect(p.textMuted, const Color(0xFF5E6978));
-    expect(p.beaconGold, const Color(0xFFE8B85F));
-    expect(p.statusCalm, const Color(0xFF2DD4A3));
-    expect(p.statusApproaching, const Color(0xFFF4B03E));
-    expect(p.statusActionWindow, const Color(0xFFFF6B4A));
-    expect(p.statusUrgent, const Color(0xFFF43F5E));
-    expect(p.foilMaxAlpha, 0.09);
-  });
-
-  test('Warm Alabaster tokens match the specification', () {
-    const p = FaroPalette.warmAlabaster;
-    expect(p.bgPrimary, const Color(0xFFF5F4EF));
-    expect(p.bgElevated1, const Color(0xFFFFFFFF));
-    expect(p.bgElevated2, const Color(0xFFECEAE2));
-    expect(p.textPrimary, const Color(0xFF11161F));
-    expect(p.textSecondary, const Color(0xFF525E70));
-    expect(p.beaconGold, const Color(0xFFC68B1C));
-    expect(p.statusUrgent, const Color(0xFFD61F42));
-    expect(p.foilMaxAlpha, 0.18);
+  test('Aero day and night keep their identity tokens', () {
+    const day = FaroPalette.aeroDay;
+    expect(day.isDark, isFalse);
+    expect(day.beacon, const Color(0xFF08669F));
+    expect(day.skyTop, const Color(0xFFA9DBF7));
+    expect(day.statusCalm, const Color(0xFF1A6E28));
+    const night = FaroPalette.aeroNight;
+    expect(night.isDark, isTrue);
+    expect(night.beacon, const Color(0xFF4FC3F7));
+    expect(night.skyTop, const Color(0xFF051730));
+    // The sky always gets lighter towards the horizon by day, and stays deep by night.
+    expect(day.skyMid.computeLuminance(), greaterThan(day.skyTop.computeLuminance()));
+    expect(night.skyMid.computeLuminance(), lessThan(0.05));
   });
 
   test('themes expose the palette as a ThemeExtension that lerps', () {
     final dark = FaroTheme.dark();
     final light = FaroTheme.light();
-    expect(dark.extension<FaroPalette>(), FaroPalette.obsidianStudio);
-    expect(light.extension<FaroPalette>(), FaroPalette.warmAlabaster);
+    expect(dark.extension<FaroPalette>(), FaroPalette.aeroNight);
+    expect(light.extension<FaroPalette>(), FaroPalette.aeroDay);
     expect(dark.brightness, Brightness.dark);
-    final mid = FaroPalette.obsidianStudio.lerp(FaroPalette.warmAlabaster, 0.5);
-    expect(mid.bgPrimary, Color.lerp(const Color(0xFF0A0C0F), const Color(0xFFF5F4EF), 0.5));
+    final mid = FaroPalette.aeroNight.lerp(FaroPalette.aeroDay, 0.5);
+    expect(mid.skyTop, Color.lerp(FaroPalette.aeroNight.skyTop, FaroPalette.aeroDay.skyTop, 0.5));
   });
 
   test('status colors map every horizon status', () {
-    const p = FaroPalette.obsidianStudio;
+    const p = FaroPalette.aeroNight;
     expect(p.statusColor(HorizonStatusDto.urgent), p.statusUrgent);
     expect(p.statusColor(HorizonStatusDto.actionWindow), p.statusActionWindow);
     expect(p.statusColor(HorizonStatusDto.approaching), p.statusApproaching);
@@ -58,7 +44,7 @@ void main() {
     expect(colorFromHex('#34D399'), FaroCategoryColors.warranty);
     expect(colorFromHex('nope'), FaroCategoryColors.custom);
     expect(FaroThemeChoice.fromCode('light'), FaroThemeChoice.light);
-    expect(FaroThemeChoice.fromCode('???'), FaroThemeChoice.dark);
+    expect(FaroThemeChoice.fromCode('???'), FaroThemeChoice.light);
   });
 
   test('concentric radii keep inner = outer - padding', () {
