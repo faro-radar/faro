@@ -50,8 +50,12 @@ export const test = base.extend<{ problems: string[]; open: (path?: string) => P
   open: async ({ page }, use) => {
     await use(async (path = HOME) => {
       await page.goto(path);
-      if (path === HOME) await expect(page.getByTestId('hero-phone')).toBeVisible();
-      else await expect(page.getByTestId('report-banner')).toBeAttached();
+      // Alone a page is ready in under a second; with two browsers rendering
+      // WebGL in software on the same CPU (CI has no GPU) it can take longer.
+      // This checks that the page works, not how fast: speed has its benchmarks.
+      const boot = { timeout: 20_000 };
+      if (path === HOME) await expect(page.getByTestId('hero-phone')).toBeVisible(boot);
+      else await expect(page.getByTestId('report-banner')).toBeAttached(boot);
     });
   },
 });

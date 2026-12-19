@@ -214,7 +214,7 @@
     word-spacing: normal;
     letter-spacing: 0;
   }
-  /* Aero glass: frosted, white sheen on the upper half, bright top rim. */
+  /* Aero glass: translucent, white sheen on the upper half, bright top rim. */
   .card {
     background:
       linear-gradient(180deg, rgb(255 255 255 / calc(var(--gloss) * 0.6)), transparent 50%),
@@ -223,6 +223,10 @@
     border-top-color: var(--border-top-specular);
     border-radius: var(--radius-card);
     box-shadow: var(--shadow-card);
+  }
+  /* Cards sit on a smooth sky, where a blur would not show: only what
+     floats over moving content blurs it (one layer, not dozens). */
+  .card-float {
     backdrop-filter: blur(18px) saturate(1.2);
   }
   /* Aero gel: the glossy fill of solid buttons. Text colour stays AA on the

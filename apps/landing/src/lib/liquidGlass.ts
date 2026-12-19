@@ -247,6 +247,12 @@ function schedule() {
 /** Captures the page (without the glass itself) and refreshes every glass. */
 export function recaptureLiquidGlass(): Promise<void> {
   if (capturing) return capturing;
+  if (!liquidGlassSupported()) {
+    // Software WebGL or none: give up for good and keep the CSS glass.
+    for (const element of waiting.keys()) delete element.dataset['liquidGlass'];
+    waiting.clear();
+    return Promise.resolve();
+  }
   // Only a band of three screens around the visible one: painting the whole
   // page would block the main thread for too long.
   const page = document.documentElement;
@@ -354,7 +360,9 @@ function listen() {
 
 /** Turns `element` into Liquid Glass. Returns the cleanup. */
 export function attachLiquidGlass(element: HTMLElement, options: LiquidGlassOptions): () => void {
-  if (!liquidGlassSupported()) return () => {};
+  // No WebGL here: probing the GPU can take seconds on a machine without one,
+  // so it waits for the first capture, after the page has rested.
+  if (support === false || (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-transparency: reduce)').matches)) return () => {};
   // Kept out of any capture from now on; CSS glass until the WebGL one is ready.
   element.dataset['liquidGlass'] = 'pending';
   waiting.set(element, options);

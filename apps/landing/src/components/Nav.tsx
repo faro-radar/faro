@@ -55,7 +55,7 @@ export function Nav({ page }: { page: Page }) {
       <nav
         ref={glass}
         aria-label="Principale"
-        className={`card pointer-events-auto mx-auto flex h-14 max-w-[1180px] items-center gap-6 rounded-full! pr-2 pl-6 transition-shadow ${solid || open ? '' : 'shadow-none!'}`}
+        className={`card card-float pointer-events-auto mx-auto flex h-14 max-w-[1180px] items-center gap-6 rounded-full! pr-2 pl-6 transition-shadow ${solid || open ? '' : 'shadow-none!'}`}
       >
         <a href={page === 'home' ? '#top' : HOME_URL} className="flex min-h-11 items-center text-[14px] font-extrabold tracking-[0.36em] text-beacon-ink">
           FARO
@@ -106,7 +106,7 @@ export function Nav({ page }: { page: Page }) {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="card pointer-events-auto mx-auto mt-2 max-w-[1180px] overflow-hidden px-6 md:hidden"
+            className="card card-float pointer-events-auto mx-auto mt-2 max-w-[1180px] overflow-hidden px-6 md:hidden"
           >
             {[...links, { href: REPO_URL, label: 'Codice su GitHub' }].map((link) => (
               <li key={link.href} className="border-t border-hairline">

@@ -119,7 +119,13 @@ export function HorizonCanvas({ tone, collapse, trackPointer = false, maxPixelRa
     gl.uniform4f(u.beacon, ...tokenRgb('--beacon'), 1);
     // Ground tint of the hill, as in the app (horizon_radar.dart).
     gl.uniform4f(u.background, ...tokenRgb('--ground'), 1);
-    gl.uniform1f(u.motion, reduceMotion ? 0 : 1);
+    // Software WebGL (no GPU): a full-screen shader at 60 fps would take the
+    // whole CPU and slow the rest of the page, so the horizon is drawn once,
+    // still, and only redrawn when its size changes.
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    const software = /swiftshader|llvmpipe|software|basic render/i.test(info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '');
+    const still = reduceMotion || software;
+    gl.uniform1f(u.motion, still ? 0 : 1);
 
     let width = 0;
     let height = 0;
@@ -183,7 +189,7 @@ export function HorizonCanvas({ tone, collapse, trackPointer = false, maxPixelRa
 
     const start = () => {
       cancelAnimationFrame(frame);
-      if (reduceMotion) {
+      if (still) {
         draw();
         return;
       }
@@ -213,7 +219,7 @@ export function HorizonCanvas({ tone, collapse, trackPointer = false, maxPixelRa
     const leave = () => {
       pointer = null;
     };
-    if (trackPointer && !reduceMotion && host) {
+    if (trackPointer && !still && host) {
       host.addEventListener('pointermove', move, { passive: true });
       host.addEventListener('pointerleave', leave);
     }
