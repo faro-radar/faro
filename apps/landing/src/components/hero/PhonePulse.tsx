@@ -12,7 +12,7 @@ export function PhonePulse({ vault }: { vault: DemoVault }) {
   const month = months[selected];
   return (
     <div data-phone-scroll className="no-scrollbar h-full overflow-y-auto overscroll-contain px-3 pt-12 pb-24">
-      <p className="display px-1 text-[24px]">Pulse</p>
+      <p className="display px-1 text-[24px]">Spese</p>
       <div className="mt-3 grid grid-cols-2 gap-2">
         <div className="rounded-[16px] border border-hairline bg-raised px-3 py-2.5">
           <p className="text-[10px] font-semibold text-ink-2">Costo mensile</p>

@@ -11,9 +11,9 @@ void main() {
 
   testWidgets('Vault shows offline packs and wallet stacks per category', (tester) async {
     await pumpFaroApp(tester, fx, location: '/vault');
-    expect(find.text('Travel Pack'), findsOneWidget);
+    expect(find.text('Viaggio'), findsOneWidget);
     expect(find.text('2 schede · offline'), findsOneWidget);
-    expect(find.text('Emergency Pack'), findsOneWidget);
+    expect(find.text('Emergenze'), findsOneWidget);
     expect(find.byType(WalletCardStack), findsWidgets);
     expect(find.text('Documenti'), findsOneWidget);
   });
@@ -32,7 +32,7 @@ void main() {
     await pumpFrames(tester, const Duration(milliseconds: 800));
     expect(find.text('RCA Auto'), findsWidgets);
     expect(find.text('RCA-2026-55821'), findsOneWidget, reason: 'copyable policy number');
-    await tester.scrollUntilVisible(find.text('TIMELINE STORICA'), 200, scrollable: find.byType(Scrollable).first);
+    await tester.scrollUntilVisible(find.text('STORICO'), 200, scrollable: find.byType(Scrollable).first);
     await pumpFrames(tester, const Duration(milliseconds: 600));
     expect(find.textContaining('-€ 64,00'), findsOneWidget, reason: 'premium renegotiated from € 612 to € 548');
     expect(find.textContaining('attuale'), findsOneWidget);
@@ -41,7 +41,7 @@ void main() {
   testWidgets('Genera Testo Pronto shows the Rust-generated letter', (tester) async {
     final harness = await pumpFaroApp(tester, fx, location: '/item/${fx.cardByTitle('RCA Auto').id}');
     await pumpFrames(tester, const Duration(milliseconds: 800));
-    await tester.tap(find.text('Genera Testo Pronto'));
+    await tester.tap(find.text('Scrivi la lettera'));
     await pumpFrames(tester, const Duration(milliseconds: 900));
     expect(harness.gateway.calls.any((c) => c.startsWith('actionKit:')), isTrue);
     expect(find.textContaining('170-bis'), findsWidgets);
@@ -54,7 +54,7 @@ void main() {
     final adobe = fx.cardByTitle('Prova Adobe Creative Cloud');
     final harness = await pumpFaroApp(tester, fx, location: '/item/${adobe.id}');
     await pumpFrames(tester, const Duration(milliseconds: 800));
-    await tester.tap(find.text('Disdici & Registra'));
+    await tester.tap(find.text('Ho disdetto'));
     await pumpFrames(tester, const Duration(milliseconds: 700));
     expect(find.textContaining('Prova disdetta prima dell\'addebito'), findsOneWidget);
     await tester.tap(find.text('Completa'));

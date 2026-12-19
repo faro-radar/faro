@@ -100,12 +100,12 @@ export function PhoneVault({ vault, entries }: { vault: DemoVault; entries: Rada
   }
   const packed = (flag: string) => vault.items.filter((item) => (item['packFlags'] as string[]).includes(flag)).length;
   const packs = [
-    { name: 'Travel Pack', icon: Plane, color: 'var(--cat-identity)', count: packed('travel') },
-    { name: 'Emergency Pack', icon: LifeBuoy, color: 'var(--status-urgent)', count: packed('emergency') },
+    { name: 'Viaggio', icon: Plane, color: 'var(--cat-identity)', count: packed('travel') },
+    { name: 'Emergenze', icon: LifeBuoy, color: 'var(--status-urgent)', count: packed('emergency') },
   ];
   return (
     <div data-phone-scroll className="no-scrollbar h-full overflow-y-auto overscroll-contain pt-12 pb-24">
-      <p className="display px-4 text-[24px]">Vault</p>
+      <p className="display px-4 text-[24px]">Archivio</p>
       <div className="mt-3 grid grid-cols-2 gap-2 px-3">
         {packs.map(({ name, icon: Icon, color, count }) => (
           <div

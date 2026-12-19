@@ -154,3 +154,15 @@ test('la pagina dichiara una Content Security Policy senza terze parti', async (
   expect(policy).toContain("connect-src 'self'");
   expect(policy).not.toMatch(/https?:/);
 });
+
+test('senza GPU la barra resta vetro CSS, leggibile e senza foto della pagina', async ({ page, open }) => {
+  await open();
+  await page.mouse.wheel(0, 1400);
+  await page.waitForTimeout(2500);
+  const nav = page.getByRole('navigation', { name: 'Principale' });
+  // The test browser renders WebGL in software (SwiftShader): Liquid Glass is
+  // skipped and no capture canvas appears.
+  await expect(nav).not.toHaveAttribute('data-liquid-glass', 'on');
+  await expect(page.locator('.liquid-glass-canvas')).toHaveCount(0);
+  await expect(nav).toHaveCSS('backdrop-filter', /blur/);
+});

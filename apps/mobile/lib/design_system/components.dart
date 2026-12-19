@@ -1,10 +1,13 @@
+import 'dart:async';
 import 'dart:ui' as ui;
 
+import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../motion/motion_scope.dart';
+import '../motion/motion_tokens.dart';
 import '../motion/tactile_pressable.dart';
 import '../rust_bridge/api/types.dart';
 import 'aero.dart';
@@ -212,6 +215,87 @@ class StatusPill extends StatelessWidget {
   }
 }
 
+/// iOS-style inset group: one glass card holding rows separated by hairlines
+/// that start after the leading icon, as in Settings or Reminders.
+class InsetGroup extends StatelessWidget {
+  const InsetGroup({super.key, required this.children, this.dividerIndent = 60});
+
+  final List<Widget> children;
+  final double dividerIndent;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = FaroPalette.of(context);
+    return GlassPanel(
+      borderRadius: 22,
+      child: AnimatedSize(
+        duration: MotionScope.reduceMotion(context) ? Duration.zero : FaroMotion.normal,
+        curve: Curves.easeOutCubic,
+        alignment: Alignment.topCenter,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (var i = 0; i < children.length; i++) ...[
+              if (i > 0) Padding(padding: EdgeInsets.only(left: dividerIndent), child: Container(height: 0.8, color: palette.borderHairline)),
+              children[i],
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Entrance on a spring: fades in and rises 12 px, [index] × 40 ms after the
+/// first frame. Instant with reduced motion.
+class SpringEntrance extends StatefulWidget {
+  const SpringEntrance({super.key, required this.index, required this.child});
+
+  final int index;
+  final Widget child;
+
+  @override
+  State<SpringEntrance> createState() => _SpringEntranceState();
+}
+
+class _SpringEntranceState extends State<SpringEntrance> with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController.unbounded(vsync: this);
+  Timer? _delay;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_delay != null || _controller.value != 0) return;
+    if (MotionScope.reduceMotion(context)) {
+      _controller.value = 1;
+      return;
+    }
+    _delay = Timer(Duration(milliseconds: 40 * widget.index.clamp(0, 8)), () {
+      if (mounted) _controller.animateWith(SpringSimulation(FaroMotion.fluid, 0, 1, 0));
+    });
+  }
+
+  @override
+  void dispose() {
+    _delay?.cancel();
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+        animation: _controller,
+        builder: (context, child) {
+          final t = _controller.value;
+          return Opacity(
+            opacity: t.clamp(0.0, 1.0),
+            child: Transform.translate(offset: Offset(0, 12 * (1 - t)), child: child),
+          );
+        },
+        child: widget.child,
+      );
+}
+
 class SectionHeader extends StatelessWidget {
   const SectionHeader({super.key, required this.label, this.trailing});
 
@@ -277,11 +361,15 @@ class FaroButton extends StatelessWidget {
       children: [
         if (icon != null) ...[Icon(icon, size: dense ? 16 : 18, color: fg), const SizedBox(width: FaroSpace.x2)],
         Flexible(
-          child: Text(
-            label,
-            maxLines: dense ? 2 : 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: fg, fontWeight: FontWeight.w700, fontSize: dense ? 13 : 15, height: dense ? 1.15 : null, letterSpacing: -0.1),
+          // One line that shrinks a little on narrow phones, never an ellipsis.
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              maxLines: dense ? 2 : 1,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: fg, fontWeight: FontWeight.w700, fontSize: dense ? 13 : 15, height: dense ? 1.15 : null, letterSpacing: -0.1),
+            ),
           ),
         ),
       ],

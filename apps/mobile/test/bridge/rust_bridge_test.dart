@@ -62,9 +62,19 @@ void main() {
       await unwatch(subscriptionId: 41);
       await subscription.cancel();
     });
-    await pumpEventQueue();
+    // Rust pushes from its own thread: wait for the event, not for a fixed
+    // number of microtask turns.
+    Future<void> until(bool Function() ok) async {
+      final deadline = DateTime.now().add(const Duration(seconds: 5));
+      while (!ok() && DateTime.now().isBefore(deadline)) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+    }
+
+    await until(() => updates.isNotEmpty);
     expect(updates, isNotEmpty);
     final before = updates.last.actNow.length + updates.last.upcoming.length;
+    final seen = updates.length;
 
     final input = captureToInput(
       text: 'Prova gratuita Canva 14 giorni poi 11,99€',
@@ -73,7 +83,7 @@ void main() {
     );
     expect(input, isNotNull);
     await createItem(input: input!);
-    await pumpEventQueue();
+    await until(() => updates.length > seen);
     final after = updates.last.actNow.length + updates.last.upcoming.length;
     expect(after, before + 1);
   });

@@ -412,7 +412,7 @@ impl ItemDraft {
         }
         if self.is_promo_cliff && self.post_promo_amount_cents.is_none() {
             return Err(FaroError::Validation(
-                "un Promo Cliff richiede l'importo dopo la promozione".into(),
+                "un aumento di prezzo richiede l'importo dopo la promozione".into(),
             ));
         }
         if let Some(purchase) = self.purchase_date

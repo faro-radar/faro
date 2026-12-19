@@ -37,7 +37,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen> {
         bottom: false,
         child: pulse.when(
           loading: () => const Center(child: CircularProgressIndicator(strokeWidth: 2)),
-          error: (e, _) => EmptyState(icon: LucideIcons.triangleAlert, title: 'Pulse non disponibile', message: describeError(e)),
+          error: (e, _) => EmptyState(icon: LucideIcons.triangleAlert, title: 'Spese non disponibili', message: describeError(e)),
           data: _content,
         ),
       ),
@@ -63,9 +63,9 @@ class _PulseScreenState extends ConsumerState<PulseScreen> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(FaroSpace.x4, FaroSpace.x4, FaroSpace.x4, 140),
       children: [
-        Semantics(header: true, child: Text('Pulse', style: Theme.of(context).textTheme.displayMedium)),
+        Semantics(header: true, child: Text('Spese', style: Theme.of(context).textTheme.displayMedium)),
         const SizedBox(height: FaroSpace.x1),
-        Text('Prossimi 12 mesi, calcolati in Rust sulle date reali di pagamento.', style: Theme.of(context).textTheme.bodyMedium),
+        Text('I prossimi 12 mesi, in base alle date reali di pagamento.', style: Theme.of(context).textTheme.bodyMedium),
         const SizedBox(height: FaroSpace.x5),
         Row(
           children: [
@@ -205,7 +205,7 @@ class _PulseScreenState extends ConsumerState<PulseScreen> {
         ),
         if (pulse.promoWatchlist.isNotEmpty) ...[
           SectionHeader(
-            label: 'Watchlist Promo Cliff',
+            label: 'Prezzi in aumento',
             trailing: Text(
               pulse.promoExposureCents > 0 ? '${FaroFormat.moneyShort(pulse.promoExposureCents)} a rischio' : '',
               style: FaroType.number(size: 12, color: palette.ink(palette.statusActionWindow)),
@@ -266,7 +266,7 @@ class _Kpi extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label.toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis, style: FaroType.overline(palette.textSecondary)),
+          FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(label.toUpperCase(), maxLines: 1, style: FaroType.overline(palette.textSecondary))),
           const SizedBox(height: FaroSpace.x2),
           FittedBox(
             fit: BoxFit.scaleDown,

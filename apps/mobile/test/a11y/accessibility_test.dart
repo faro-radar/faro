@@ -46,7 +46,7 @@ void main() {
       testWidgets('Magic Capture: 44 pt targets, labels and WCAG AA contrast on every tab', (tester) async {
         final handle = tester.ensureSemantics();
         await pumpFaroApp(tester, fx, preferences: copyPreferences(fx.preferences, onboardingCompleted: true, theme: theme));
-        await tester.tap(find.bySemanticsLabel('Apri Magic Capture'));
+        await tester.tap(find.bySemanticsLabel('Aggiungi una scadenza'));
         await pumpFrames(tester, const Duration(milliseconds: 900));
         await expectAccessible(tester);
         await tester.enterText(find.byType(TextField).first, 'Fibra Fastweb 24,90€ sale a 39,90€ il 15 novembre preavviso 30gg');
@@ -59,7 +59,7 @@ void main() {
         final results = find.descendant(of: find.byType(WriteTab), matching: find.byType(Text)).hitTestable();
         expect(results.evaluate().length, greaterThan(10));
         await expectLater(tester, meetsGuideline(CustomMinimumContrastGuideline(finder: results)));
-        for (final tab in ['Scansiona', 'Template']) {
+        for (final tab in ['Scansiona', 'Modelli']) {
           await tester.tap(find.text(tab));
           await pumpFrames(tester, const Duration(milliseconds: 900));
           await expectAccessible(tester);

@@ -9,9 +9,9 @@ import '../../design_system/components.dart';
 import '../../design_system/theme.dart';
 import '../../design_system/tokens.dart';
 import '../../motion/dual_zone_bar.dart';
-import '../../motion/horizon_radar.dart';
 import '../../motion/motion_scope.dart';
 import '../../rust_bridge/api/types.dart';
+import '../radar/radar_screen.dart';
 
 /// Three essential, skippable slides: live radar, Dual-Zone Action Window on a
 /// Promo Cliff, and the local-first promise with permissions + demo choice.
@@ -24,14 +24,12 @@ class OnboardingScreen extends ConsumerStatefulWidget {
 
 class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final PageController _pages = PageController();
-  final ValueNotifier<double> _flatHorizon = ValueNotifier(0);
   int _page = 0;
   bool _finishing = false;
 
   @override
   void dispose() {
     _pages.dispose();
-    _flatHorizon.dispose();
     super.dispose();
   }
 
@@ -72,19 +70,14 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 children: [
                   _Slide(
                     title: 'Illumina ciò che conta,\nprima che scada.',
-                    body: 'Il Radar mette ogni scadenza sull\'orizzonte. Trascina il dito sui punti: sono i tuoi 12 esempi reali, calcolati dal motore Rust.',
-                    visual: SizedBox(
-                      height: 260,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(FaroRadius.card),
-                        child: HorizonRadarCanvas(
-                          collapse: _flatHorizon,
-                          nodes: horizon == null ? const [] : RadarNode.unpack(horizon.radarNodes, horizon.radarItemIds.inner),
-                          tone: horizon?.tone ?? HorizonStatusDto.calm,
-                          semanticsLabel: 'Anteprima del radar',
-                        ),
-                      ),
-                    ),
+                    body: 'Il Radar ti mostra per prima la scadenza più urgente: quanti giorni restano e cosa fare. Sono 12 esempi reali, calcolati sul tuo telefono.',
+                    // The real Radar card, as a preview: touches start nothing here.
+                    visual: horizon == null
+                        ? const SizedBox(height: 260)
+                        : Semantics(
+                            label: 'Anteprima del radar',
+                            child: IgnorePointer(child: ExcludeSemantics(child: NextUpCard(snapshot: horizon))),
+                          ),
                   ),
                   _Slide(
                     title: 'Finestre d\'Azione,\nnon promemoria.',

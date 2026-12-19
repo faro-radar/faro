@@ -65,7 +65,7 @@ class _HolderSheetState extends State<HolderSheet> {
             Text('Profilo documenti', style: Theme.of(context).textTheme.headlineMedium),
             const SizedBox(height: FaroSpace.x2),
             Text(
-              'Serve solo a precompilare i testi dell\'Action Kit. Resta nel database locale.',
+              'Serve solo a precompilare le lettere pronte. Resta sul telefono.',
               style: Theme.of(context).textTheme.bodySmall,
             ),
             for (final MapEntry(:key, :value) in _fields.entries)

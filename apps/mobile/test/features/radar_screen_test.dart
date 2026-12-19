@@ -1,4 +1,5 @@
 import 'package:faro/features/radar/radar_card.dart';
+import 'package:faro/features/radar/radar_screen.dart';
 import 'package:faro/motion/horizon_radar.dart';
 import 'package:faro/motion/swipeable_radar_card.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,26 +12,37 @@ void main() {
   late EngineFixtures fx;
   setUpAll(() async => fx = await EngineFixtures.load());
 
-  testWidgets('renders the Living Horizon computed by Rust', (tester) async {
+  testWidgets('leads with the most pressing deadline computed by Rust', (tester) async {
     await pumpFaroApp(tester, fx);
+    expect(find.text('Radar'), findsWidgets);
     expect(find.text('1 Azione Urgente'), findsWidgets);
-    expect(find.textContaining('5 finestre aperte'), findsOneWidget);
-    expect(find.text('FINESTRA APERTA — AGISCI ORA'), findsOneWidget);
-    expect(find.byType(HorizonRadarCanvas), findsOneWidget);
-    // The urgent trial is the first card of the Act-Now section.
-    final firstCard = tester.widget<RadarCard>(find.byType(RadarCard).first);
-    expect(firstCard.card.title, 'Prova Adobe Creative Cloud');
-    expect(find.text('La prova termina domani'), findsOneWidget);
+    // The next-deadline card shows the urgent trial, its days and what to do.
+    final next = find.byType(NextUpCard);
+    expect(find.descendant(of: next, matching: find.text('Prova Adobe Creative Cloud')), findsOneWidget);
+    expect(find.descendant(of: next, matching: find.text('La prova termina domani')), findsOneWidget);
+    expect(find.descendant(of: next, matching: find.text('Vedi cosa fare')), findsOneWidget);
+    expect(find.descendant(of: next, matching: find.byType(HorizonRadarCanvas)), findsOneWidget);
+    // Plain counts: 1 urgent + 5 open windows to do.
+    expect(find.text('da fare'), findsOneWidget);
+    expect(find.text('DA FARE ORA'), findsOneWidget);
+    final firstRow = tester.widget<RadarRow>(find.byType(RadarRow).first);
+    expect(firstRow.card.title, 'Prova Adobe Creative Cloud');
   });
 
-  testWidgets('scrolling collapses the header without rebuilding the list', (tester) async {
+  testWidgets('the card opens the detail of that deadline', (tester) async {
     await pumpFaroApp(tester, fx);
-    final canvas = find.byType(HorizonRadarCanvas);
-    final expanded = tester.getSize(canvas).height;
+    await tester.tap(find.text('Vedi cosa fare'));
+    await pumpFrames(tester, const Duration(milliseconds: 800));
+    expect(find.text('Scrivi la lettera'), findsOneWidget);
+  });
+
+  testWidgets('scrolling turns the large title into a glass bar', (tester) async {
+    await pumpFaroApp(tester, fx);
+    Finder bar() => find.byWidgetPredicate((w) => w is Opacity && w.child is ClipRect);
+    expect(bar(), findsNothing, reason: 'no bar over the large title');
     await tester.drag(find.byType(CustomScrollView), const Offset(0, -220));
     await pumpFrames(tester, const Duration(milliseconds: 200));
-    final collapsed = tester.getSize(canvas).height;
-    expect(expanded - collapsed, closeTo(300 - 132, 2), reason: 'uCollapse drives the header from 300 to 132 px');
+    expect(tester.widget<Opacity>(bar()).opacity, 1);
   });
 
   testWidgets('horizon range selector re-subscribes to the Rust stream', (tester) async {
@@ -74,7 +86,7 @@ void main() {
     final before = find.byType(SwipeableRadarCard).evaluate().length;
     await tester.tap(find.text('Auto & Moto'));
     await pumpFrames(tester, const Duration(milliseconds: 300));
-    final titles = tester.widgetList<RadarCard>(find.byType(RadarCard)).map((c) => c.card.spaceName).toSet();
+    final titles = tester.widgetList<RadarRow>(find.byType(RadarRow)).map((c) => c.card.spaceName).toSet();
     expect(titles, {'Auto & Moto'});
     expect(find.byType(SwipeableRadarCard).evaluate().length, lessThan(before));
   });
@@ -84,7 +96,7 @@ void main() {
     await revealCentered(tester, find.text('Fibra Fastweb'));
     await tester.tap(find.text('Fibra Fastweb'));
     await pumpFrames(tester, const Duration(milliseconds: 800));
-    expect(find.text('Promo Cliff: da € 24,90 a € 39,90 il ${fx.cardByTitle('Fibra Fastweb').dueLabel} · € 180,00 l\'anno se non agisci'), findsOneWidget);
-    expect(find.text('Genera Testo Pronto'), findsOneWidget);
+    expect(find.text('Aumento di prezzo: da € 24,90 a € 39,90 il ${fx.cardByTitle('Fibra Fastweb').dueLabel} · € 180,00 l\'anno se non agisci'), findsOneWidget);
+    expect(find.text('Scrivi la lettera'), findsOneWidget);
   });
 }

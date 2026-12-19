@@ -11,16 +11,16 @@ FARO è un radar privato per scadenze, garanzie, contratti, abbonamenti e manute
 
 Provalo nel browser, con il motore vero: **[faro-radar.github.io/faro](https://faro-radar.github.io/faro/)**
 
-![Radar, Vault, Pulse e Magic Capture](docs/images/app.webp)
+![Radar, Archivio, dettaglio di una scheda e Spese](docs/images/app.webp)
 
 <sub>Schermate prodotte da `flutter test tool/screenshots_test.dart` con il motore Rust, gli shader e i dati demo reali. Non sono foto di un telefono.</sub>
 
 ## Cosa fa
 
 - **Finestre d'azione.** Ogni scheda ha una data critica e un preavviso. FARO calcola quando la finestra si apre, quanto ne resta e quanto costa ignorarla, comprese le tariffe promozionali che raddoppiano in silenzio.
-- **Magic Capture.** Scrivi «Fibra Fastweb 24,90€ sale a 39,90€ il 15 novembre preavviso 30gg» e il parser compila la scheda mentre scrivi. Oppure fotografi lo scontrino, o parti da uno dei 28 modelli.
-- **Action Kit.** Prove d'acquisto da ingrandire, anche in PDF, codici pronti da copiare e lettere già scritte: disdetta, garanzia legale di 24 mesi, recesso entro 14 giorni, preventivo di rinnovo.
-- **Storico e Pulse.** Rinnovare archivia il ciclo e mostra quanto è cambiato il prezzo. Pulse anticipa i mesi pesanti e tiene il conto di quanto hai risparmiato.
+- **Aggiungi in un attimo.** Scrivi «Fibra Fastweb 24,90€ sale a 39,90€ il 15 novembre preavviso 30gg» e il parser compila la scheda mentre scrivi. Oppure fotografi lo scontrino, o parti da uno dei 28 modelli.
+- **Azioni rapide.** Prove d'acquisto da ingrandire, anche in PDF, codici pronti da copiare e lettere già scritte: disdetta, garanzia legale di 24 mesi, recesso entro 14 giorni, preventivo di rinnovo.
+- **Storico e Spese.** Rinnovare archivia il ciclo e mostra quanto è cambiato il prezzo. Spese anticipa i mesi pesanti e tiene il conto di quanto hai risparmiato.
 - **Tutto sul telefono.** SQLite locale, blocco biometrico, backup cifrati con Argon2id e AES-256-GCM. Nessun account, nessuna telemetria.
 
 ## Com'è fatto
@@ -67,7 +67,7 @@ node scripts/run-all-verifications.mjs
 
 Lo script esegue formattazione, clippy, test e property test in Rust, benchmark, `flutter analyze`, test Flutter, compilazione degli shader, build della landing e test Playwright su desktop e mobile. Poi scrive [`verified-test-report.json`](apps/landing/public/verified-test-report.json), l'unica fonte della [dashboard pubblica](https://faro-radar.github.io/faro/#test). Nomi, esiti e durate arrivano dagli strumenti: se un test fallisce, il report lo dice e il sito non viene pubblicato.
 
-**Cosa non è verificato.** I 120 fotogrammi al secondo sono un obiettivo di progetto: nessun test li misura su un telefono. Vale lo stesso per vibrazione, biometria e fotocamera, che i test simulano. Anche la compilazione completa per Android e iOS resta fuori dal report: si avvia a mano dal workflow [`mobile-flutter`](https://github.com/faro-radar/faro/actions/workflows/mobile-flutter.yml).
+**Cosa non è verificato.** I 120 fotogrammi al secondo sono un obiettivo di progetto: nessun test li misura su un telefono. Vale lo stesso per vibrazione, biometria e fotocamera, che i test simulano. Il Liquid Glass della landing rifrange la pagina solo con una GPU vera: senza, resta il vetro CSS, ed è questo che verificano i test. Nell'app il vetro è sfocatura, saturazione e bordo speculare; la rifrazione vera richiede un filtro shader di Impeller che si può provare solo su un dispositivo. Anche la compilazione completa per Android e iOS resta fuori dal report: si avvia a mano dal workflow [`mobile-flutter`](https://github.com/faro-radar/faro/actions/workflows/mobile-flutter.yml).
 
 ## Documenti
 

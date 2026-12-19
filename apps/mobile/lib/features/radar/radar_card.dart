@@ -131,7 +131,7 @@ class RadarCard extends StatelessWidget {
                       if (promoJump != null && promoJump > 0)
                         _Badge(
                           icon: LucideIcons.trendingUp,
-                          label: 'Promo Cliff ${FaroFormat.signedMoney(promoJump)}',
+                          label: 'Aumento ${FaroFormat.signedMoney(promoJump)}',
                           color: palette.statusActionWindow,
                         )
                       else if (card.returnDaysLeft != null)
@@ -200,6 +200,105 @@ class _Badge extends StatelessWidget {
           const SizedBox(width: 4),
           Text(label, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: FaroPalette.of(context).ink(color))),
         ],
+      ),
+    );
+  }
+}
+
+/// iOS-style row of the Radar, inside an [InsetGroup]: category tile, title,
+/// one line in the status colour, and the days left. Act-now rows also show
+/// a slim Dual-Zone bar.
+class RadarRow extends StatelessWidget {
+  const RadarRow({super.key, required this.card, required this.onTap, this.showBar = false});
+
+  final ItemCard card;
+  final VoidCallback onTap;
+  final bool showBar;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = FaroPalette.of(context);
+    final text = Theme.of(context).textTheme;
+    final status = palette.statusColor(card.status);
+    final accent = colorFromHex(card.categoryAccentHex);
+    final days = card.daysUntilFocus;
+    return TactilePressable(
+      onTap: onTap,
+      semanticLabel: '${card.title}. ${card.statusLabel}. ${card.headline}',
+      child: Hero(
+        tag: 'item-card-${card.id}',
+        flightShuttleBuilder: (context, animation, direction, from, to) => Material(type: MaterialType.transparency, child: to.widget),
+        child: Material(
+          type: MaterialType.transparency,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(FaroSpace.x4, FaroSpace.x3, FaroSpace.x3, FaroSpace.x3),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    // Filled squircle with a white glyph, as iOS settings rows.
+                    Container(
+                      width: 32,
+                      height: 32,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(9),
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Color.lerp(accent, Colors.white, 0.18)!, Color.lerp(accent, Colors.black, 0.12)!],
+                        ),
+                      ),
+                      child: Icon(FaroIcons.category(card.category), size: 17, color: Colors.white),
+                    ),
+                    const SizedBox(width: FaroSpace.x3),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(card.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: text.titleMedium),
+                          const SizedBox(height: 2),
+                          Row(
+                            children: [
+                              if (card.isSnoozed) ...[
+                                Icon(LucideIcons.alarmClock, size: 13, color: palette.textSecondary),
+                                const SizedBox(width: 4),
+                              ],
+                              Expanded(
+                                child: Text(
+                                  FaroFormat.keepAmounts(card.headline),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: text.bodySmall?.copyWith(color: palette.ink(status), fontWeight: FontWeight.w600),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: FaroSpace.x2),
+                    _Countdown(days: days, color: status),
+                    const SizedBox(width: FaroSpace.x1),
+                    Icon(LucideIcons.chevronRight, size: 18, color: palette.textMuted),
+                  ],
+                ),
+                if (showBar) ...[
+                  const SizedBox(height: FaroSpace.x3),
+                  Padding(
+                    padding: const EdgeInsets.only(left: 44, right: 22),
+                    child: DualZoneProgressBar(
+                      progress: card.progressRatio,
+                      actionZoneStart: card.actionZoneStartRatio,
+                      statusColor: status,
+                      height: 6,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

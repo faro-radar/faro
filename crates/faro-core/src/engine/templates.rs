@@ -238,7 +238,7 @@ pub static BLUEPRINTS: [Blueprint; 28] = [
         keywords: &["internet", "adsl", "ftth", "wifi"],
         ..bp(
             "fiber_promo",
-            "Fibra con Promo Cliff",
+            "Fibra con aumento di prezzo",
             G::Contracts,
             C::ContractPromo,
             "wifi",

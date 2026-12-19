@@ -123,7 +123,7 @@ class _MorphingCaptureOverlayState extends State<MorphingCaptureOverlay> with Si
                   Positioned.fill(
                     child: Semantics(
                       button: true,
-                      label: 'Chiudi Magic Capture',
+                      label: 'Chiudi Aggiungi',
                       child: GestureDetector(
                         onTap: widget.controller.close,
                         child: ColoredBox(color: Colors.black.withValues(alpha: 0.45 * t.clamp(0.0, 1.0))),
@@ -182,7 +182,7 @@ class CaptureFab extends StatelessWidget {
     final palette = FaroPalette.of(context);
     return Semantics(
       button: true,
-      label: controller.isOpen ? 'Chiudi Magic Capture' : 'Apri Magic Capture',
+      label: controller.isOpen ? 'Chiudi Aggiungi' : 'Aggiungi una scadenza',
       child: GestureDetector(
         onTap: controller.toggle,
         child: Container(

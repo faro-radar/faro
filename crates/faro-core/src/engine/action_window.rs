@@ -300,7 +300,7 @@ fn headline_for(
                         .unwrap_or_default();
                     let jump = format_eur_it(monthly_jump);
                     match days_until_focus {
-                        0 => format!("Promo Cliff oggi: +{jump}/mese"),
+                        0 => format!("Il prezzo sale oggi: +{jump}/mese"),
                         1 => format!("Agisci entro domani: poi +{jump}/mese"),
                         d => format!("Agisci entro {d} giorni: poi +{jump}/mese"),
                     }
@@ -713,7 +713,7 @@ mod tests {
         );
         assert_eq!(
             evaluate(&it, d(2026, 12, 13)).headline,
-            "Promo Cliff oggi: +€ 15,00/mese"
+            "Il prezzo sale oggi: +€ 15,00/mese"
         );
     }
 

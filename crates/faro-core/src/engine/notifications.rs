@@ -124,7 +124,7 @@ pub fn plan(
                 ),
                 NotificationStep::DayBefore => (
                     format!("Domani scade · {}", item.title),
-                    format!("Ultime 24 ore per {what}. Apri l'Action Kit e chiudi la pratica."),
+                    format!("Ultime 24 ore per {what}. Apri FARO: la lettera è già pronta."),
                 ),
             };
             let id = i32::try_from((item.id.rem_euclid(200_000_000)) * 10 + step.index())

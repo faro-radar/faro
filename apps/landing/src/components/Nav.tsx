@@ -1,6 +1,7 @@
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { useRef, useState, type MouseEvent } from 'react';
+import { useLiquidGlass } from '../lib/liquidGlass';
 import { REPO_URL } from '../lib/links';
 import { useTheme } from '../lib/theme';
 
@@ -34,13 +35,17 @@ export function Nav() {
     window.history.pushState(null, '', href);
     document.querySelector(href)?.scrollIntoView();
   };
+  const glass = useLiquidGlass({ radius: 'pill', tint: 0.18 });
   const label = theme === 'dark' ? 'Passa a Cielo (chiaro)' : 'Passa a Notte (scuro)';
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors ${solid || open ? 'border-hairline bg-glass backdrop-blur-xl' : 'border-transparent'}`}
-    >
-      <nav aria-label="Principale" className="shell flex h-16 items-center gap-6">
+    <header className="pointer-events-none fixed inset-x-0 top-3 z-50 px-3">
+      {/* Floating Liquid Glass bar: the page refracts through it as it scrolls. */}
+      <nav
+        ref={glass}
+        aria-label="Principale"
+        className={`card pointer-events-auto mx-auto flex h-14 max-w-[1180px] items-center gap-6 rounded-full! pr-2 pl-6 transition-shadow ${solid || open ? '' : 'shadow-none!'}`}
+      >
         <a href="#top" className="flex min-h-11 items-center text-[14px] font-extrabold tracking-[0.36em] text-beacon-ink">
           FARO
         </a>
@@ -90,7 +95,7 @@ export function Nav() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="shell overflow-hidden md:hidden"
+            className="card pointer-events-auto mx-auto mt-2 max-w-[1180px] overflow-hidden px-6 md:hidden"
           >
             {[...LINKS, { href: REPO_URL, label: 'Codice su GitHub' }].map((link) => (
               <li key={link.href} className="border-t border-hairline">

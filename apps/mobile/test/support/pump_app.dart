@@ -43,9 +43,9 @@ class TestHarness {
 }
 
 /// iPhone 15 Pro logical size (393×852 @3x).
-void usePhoneSurface(WidgetTester tester) {
-  tester.view.physicalSize = const Size(1179, 2556);
+void usePhoneSurface(WidgetTester tester, {Size logical = const Size(393, 852)}) {
   tester.view.devicePixelRatio = 3;
+  tester.view.physicalSize = logical * 3;
   addTearDown(tester.view.reset);
 }
 
@@ -64,8 +64,9 @@ Future<TestHarness> pumpFaroApp(
   EngineFixtures fx, {
   String location = '/radar',
   PreferencesDto? preferences,
+  Size logicalSize = const Size(393, 852),
 }) async {
-  usePhoneSurface(tester);
+  usePhoneSurface(tester, logical: logicalSize);
   final harness = TestHarness(
     FakeFaroGateway(fx, preferences: preferences ?? copyPreferences(fx.preferences, onboardingCompleted: true)),
   );

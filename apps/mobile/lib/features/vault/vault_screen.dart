@@ -73,7 +73,7 @@ class _VaultScreenState extends ConsumerState<VaultScreen> {
               sliver: SliverToBoxAdapter(
                 child: Row(
                   children: [
-                    Expanded(child: Semantics(header: true, child: Text('Vault', style: Theme.of(context).textTheme.displayMedium))),
+                    Expanded(child: Semantics(header: true, child: Text('Archivio', style: Theme.of(context).textTheme.displayMedium))),
                     _ViewToggle(view: _view, onChanged: (v) => setState(() => _view = v)),
                   ],
                 ),
@@ -107,7 +107,7 @@ class _VaultScreenState extends ConsumerState<VaultScreen> {
             else
               ...vault.when(
                 loading: () => [const SliverFillRemaining(child: Center(child: CircularProgressIndicator(strokeWidth: 2)))],
-                error: (e, _) => [SliverToBoxAdapter(child: EmptyState(icon: LucideIcons.triangleAlert, title: 'Vault non disponibile', message: describeError(e)))],
+                error: (e, _) => [SliverToBoxAdapter(child: EmptyState(icon: LucideIcons.triangleAlert, title: 'Archivio non disponibile', message: describeError(e)))],
                 data: (overview) => _content(overview),
               ),
             const SliverToBoxAdapter(child: SizedBox(height: 140)),
@@ -133,7 +133,7 @@ class _VaultScreenState extends ConsumerState<VaultScreen> {
         ),
         if (cards.isEmpty)
           const SliverToBoxAdapter(
-            child: EmptyState(icon: LucideIcons.searchX, title: 'Nessun risultato', message: 'La ricerca avviene in Rust, sul dispositivo: nessuna query lascia il telefono.'),
+            child: EmptyState(icon: LucideIcons.searchX, title: 'Nessun risultato', message: 'La ricerca avviene sul telefono: niente lascia il dispositivo.'),
           )
         else
           SliverPadding(
@@ -153,7 +153,7 @@ class _VaultScreenState extends ConsumerState<VaultScreen> {
     return [
       const SliverPadding(
         padding: EdgeInsets.symmetric(horizontal: FaroSpace.x4),
-        sliver: SliverToBoxAdapter(child: SectionHeader(label: 'Quick Access Packs')),
+        sliver: SliverToBoxAdapter(child: SectionHeader(label: 'Accesso rapido')),
       ),
       SliverPadding(
         padding: const EdgeInsets.symmetric(horizontal: FaroSpace.x4),
@@ -162,7 +162,7 @@ class _VaultScreenState extends ConsumerState<VaultScreen> {
             children: [
               Expanded(
                 child: _PackCard(
-                  title: 'Travel Pack',
+                  title: 'Viaggio',
                   icon: LucideIcons.plane,
                   accent: FaroCategoryColors.identity,
                   cards: overview.travelPack,
@@ -172,7 +172,7 @@ class _VaultScreenState extends ConsumerState<VaultScreen> {
               const SizedBox(width: FaroSpace.x3),
               Expanded(
                 child: _PackCard(
-                  title: 'Emergency Pack',
+                  title: 'Emergenze',
                   icon: LucideIcons.lifeBuoy,
                   accent: palette.statusUrgent,
                   cards: overview.emergencyPack,
@@ -185,7 +185,7 @@ class _VaultScreenState extends ConsumerState<VaultScreen> {
       ),
       SliverPadding(
         padding: const EdgeInsets.symmetric(horizontal: FaroSpace.x4),
-        sliver: SliverToBoxAdapter(child: SectionHeader(label: _view == VaultView.stacks ? 'Wallet Stacks' : 'Tutte le schede')),
+        sliver: SliverToBoxAdapter(child: SectionHeader(label: _view == VaultView.stacks ? 'Per categoria' : 'Tutte le schede')),
       ),
       if (_view == VaultView.stacks)
         SliverPadding(
@@ -265,7 +265,7 @@ class _ViewToggle extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          button(VaultView.stacks, LucideIcons.layers, 'Vista Wallet Stacks'),
+          button(VaultView.stacks, LucideIcons.layers, 'Vista a mazzi'),
           button(VaultView.list, LucideIcons.list, 'Vista lista'),
         ],
       ),
@@ -346,7 +346,7 @@ class _PackSheet extends StatelessWidget {
           if (cards.isEmpty)
             const EmptyState(
               icon: LucideIcons.folderOpen,
-              title: 'Pack vuoto',
+              title: 'Nessuna scheda qui',
               message: 'Attiva il pack dalla scheda di un documento per averlo qui, sempre offline.',
             ),
           for (final card in cards)

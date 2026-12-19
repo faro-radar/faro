@@ -15,7 +15,7 @@ import { Pressable } from '../ui/bits';
 
 const USES: Record<SpringName, string> = {
   snappy: 'Pressione delle card e ritorno dello swipe',
-  fluid: 'Apertura di Magic Capture e dei mazzi',
+  fluid: 'Apertura di Aggiungi e dei mazzi',
   heavy: 'Superfici grandi: pannelli e linee lunghe',
   pop: 'Chip estratti dal testo, barra che si riempie',
   odometer: 'Cifre che ruotano come un contachilometri',

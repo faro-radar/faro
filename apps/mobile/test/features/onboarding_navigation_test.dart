@@ -50,10 +50,10 @@ void main() {
 
   testWidgets('the floating dock switches between the four tabs', (tester) async {
     final harness = await pumpFaroApp(tester, fx);
-    await tester.tap(find.bySemanticsLabel('Vault'));
+    await tester.tap(find.bySemanticsLabel('Archivio'));
     await pumpFrames(tester, const Duration(milliseconds: 500));
     expect(find.byType(VaultScreen), findsOneWidget);
-    await tester.tap(find.bySemanticsLabel('Pulse'));
+    await tester.tap(find.bySemanticsLabel('Spese'));
     await pumpFrames(tester, const Duration(milliseconds: 500));
     expect(find.byType(PulseScreen), findsOneWidget);
     await tester.tap(find.bySemanticsLabel('Impostazioni'));

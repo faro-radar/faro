@@ -53,7 +53,7 @@ class CaptureSheet extends StatefulWidget {
 
 class _CaptureSheetState extends State<CaptureSheet> {
   int _tab = 0;
-  static const _tabs = ['Scrivi', 'Scansiona', 'Template'];
+  static const _tabs = ['Scrivi', 'Scansiona', 'Modelli'];
 
   @override
   Widget build(BuildContext context) {
@@ -67,7 +67,7 @@ class _CaptureSheetState extends State<CaptureSheet> {
             children: [
               Icon(LucideIcons.sparkles, size: 18, color: palette.beacon),
               const SizedBox(width: FaroSpace.x2),
-              Text('Magic Capture', style: Theme.of(context).textTheme.titleLarge),
+              Text('Aggiungi', style: Theme.of(context).textTheme.titleLarge),
               const Spacer(),
               IconButton(
                 tooltip: 'Chiudi',
@@ -259,13 +259,13 @@ class WriteTabState extends ConsumerState<WriteTab> {
         const SizedBox(height: FaroSpace.x2),
         Row(
           children: [
-            Icon(LucideIcons.cpu, size: 13, color: palette.textMuted),
+            Icon(LucideIcons.lock, size: 13, color: palette.textMuted),
             const SizedBox(width: 6),
             Expanded(
               child: Text(
                 parsed == null
-                    ? 'Parser Rust locale · nessun dato lascia il dispositivo'
-                    : 'Parser Rust · ${parsed.parseMicros.toStringAsFixed(1).replaceAll('.', ',')} µs · confidenza ${(parsed.confidence * 100).round()}%',
+                    ? 'Riconosciuto sul telefono: niente lascia il dispositivo'
+                    : 'Riconosciuto sul telefono · sicuro al ${(parsed.confidence * 100).round()}%',
                 style: FaroType.number(size: 11, color: palette.textSecondary, weight: FontWeight.w500),
               ),
             ),

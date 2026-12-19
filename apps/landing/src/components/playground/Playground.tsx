@@ -10,7 +10,7 @@ import { MagicBar, TokenChips } from './MagicBar';
 import { TimeMachine } from './TimeMachine';
 
 const PRESETS = [
-  { short: 'Fibra con Promo Cliff', text: 'Fibra Fastweb 24,90€ sale a 39,90€ il 15 novembre preavviso 30gg' },
+  { short: 'Fibra con aumento di prezzo', text: 'Fibra Fastweb 24,90€ sale a 39,90€ il 15 novembre preavviso 30gg' },
   { short: 'Passaporto', text: 'Passaporto scade 18 agosto 2027' },
   { short: 'Cuffie: reso e garanzia', text: 'Cuffie Sony 299€ comprate oggi garanzia 24 mesi reso 14gg' },
   { short: 'Prova gratuita', text: 'Prova gratuita Adobe 7 giorni poi 24€' },
@@ -22,7 +22,7 @@ const FRAME_US = 8_333;
 type Tab = 'timeline' | 'kit';
 const TABS = [
   { value: 'timeline', label: 'Finestra d’Azione' },
-  { value: 'kit', label: 'Anteprima Action Kit' },
+  { value: 'kit', label: 'Lettera pronta' },
 ] as const;
 
 /** Measured after typing pauses, never estimated. */

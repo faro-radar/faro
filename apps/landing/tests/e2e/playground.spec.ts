@@ -2,7 +2,7 @@ import { expect, test } from './fixtures';
 
 const PRESETS = [
   {
-    button: 'Fibra con Promo Cliff',
+    button: 'Fibra con aumento di prezzo',
     text: 'Fibra Fastweb 24,90€ sale a 39,90€ il 15 novembre preavviso 30gg',
     chips: ['Contratti & Promo', 'Fastweb', '€ 24,90', 'Poi € 39,90', 'Scadenza 15 nov 2027', 'Preavviso 30 gg', 'Ricorrenza mensile'],
     headline: 'Sereno · scade il 15 nov 2027',
@@ -10,7 +10,7 @@ const PRESETS = [
   {
     button: 'Passaporto',
     text: 'Passaporto scade 18 agosto 2027',
-    chips: ['Documenti · Travel Pack', 'Scadenza 18 ago 2027', /Preavviso 180 gg/],
+    chips: ['Documenti · Viaggio', 'Scadenza 18 ago 2027', /Preavviso 180 gg/],
     headline: 'Sereno · scade il 18 ago 2027',
   },
   {
@@ -75,7 +75,7 @@ test.describe('Playground Rust/WASM', () => {
   });
 
   test('trascinare la timeline fa ricalcolare lo stato al motore', async ({ page }) => {
-    await page.getByRole('button', { name: 'Fibra con Promo Cliff' }).click();
+    await page.getByRole('button', { name: 'Fibra con aumento di prezzo' }).click();
     const slider = page.getByTestId('timeline-slider');
     const last = Number(await slider.getAttribute('max'));
     await slider.fill(String(last - 23)); // 20 days before the deadline
@@ -87,18 +87,18 @@ test.describe('Playground Rust/WASM', () => {
     await expect(page.getByTestId('timeline-headline')).toHaveText('Sereno · scade il 15 nov 2027');
   });
 
-  test('l’Action Kit scrive la disdetta con i dati della frase', async ({ page }) => {
-    await page.getByRole('button', { name: 'Fibra con Promo Cliff' }).click();
-    await page.getByRole('button', { name: 'Anteprima Action Kit' }).click();
+  test('la lettera pronta scrive la disdetta con i dati della frase', async ({ page }) => {
+    await page.getByRole('button', { name: 'Fibra con aumento di prezzo' }).click();
+    await page.getByRole('button', { name: 'Lettera pronta' }).click();
     const body = page.getByTestId('action-kit-body');
     await expect(body).toContainText('Spett.le Fastweb');
     await expect(body).toContainText('Fibra Fastweb');
     await expect(body).toContainText(/disdetta/i);
   });
 
-  test('l’Action Kit cita la legge giusta per recesso e garanzia', async ({ page }) => {
+  test('la lettera pronta cita la legge giusta per recesso e garanzia', async ({ page }) => {
     await page.getByRole('button', { name: 'Cuffie: reso e garanzia' }).click();
-    await page.getByRole('button', { name: 'Anteprima Action Kit' }).click();
+    await page.getByRole('button', { name: 'Lettera pronta' }).click();
     await expect(page.getByTestId('action-kit-body')).toContainText('artt. 52 e seguenti');
     await page.getByRole('button', { name: 'Garanzia legale 24 mesi' }).click();
     await expect(page.getByTestId('action-kit-body')).toContainText('206');

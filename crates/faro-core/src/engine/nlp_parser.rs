@@ -2089,8 +2089,8 @@ impl<'a> Parser<'a> {
                 Lang::En => rule.category.label_en().to_owned(),
             };
             let label = match rule.pack {
-                Some(PackFlag::Travel) => format!("{label} · Travel Pack"),
-                Some(PackFlag::Emergency) => format!("{label} · Emergency Pack"),
+                Some(PackFlag::Travel) => format!("{label} · Viaggio"),
+                Some(PackFlag::Emergency) => format!("{label} · Emergenze"),
                 None => label,
             };
             let kind = if rule.pack.is_some() {

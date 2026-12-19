@@ -7,12 +7,9 @@ import type { DemoVault, Horizon, Item } from '../../lib/types';
 import { CategoryBadge } from '../ui/category';
 import { StatusPill } from '../ui/bits';
 import { DualZoneBar, statusInk } from '../ui/DualZoneBar';
-import { HorizonCanvas, nodePosition, toneToken } from '../ui/HorizonCanvas';
+import { HorizonCanvas } from '../ui/HorizonCanvas';
 import { RollingNumber } from '../ui/RollingNumber';
 import { SwipeCard } from './SwipeCard';
-
-const HEADER_WIDTH = 296;
-const HEADER_HEIGHT = 176;
 
 export interface RadarEntry {
   item: Item;
@@ -59,7 +56,7 @@ function CardBody({ entry, space }: { entry: RadarEntry; space: string | undefin
           <span className="num font-medium">{item.amountCents === null ? '' : money(item.amountCents)}</span>
           {jump > 0 && (
             <span className="flex items-center gap-1 font-bold text-window-ink">
-              <TrendingUp size={11} aria-hidden="true" /> Promo Cliff +{money(jump)}
+              <TrendingUp size={11} aria-hidden="true" /> Aumento +{money(jump)}
             </span>
           )}
           {jump <= 0 && returnOpen && (
@@ -100,38 +97,61 @@ export function PhoneRadar({ vault, entries, highlighted, onCommit, onSnooze, on
   const acting = entries.filter((e) => ['urgent', 'action_window', 'expired'].includes(e.horizon.status));
   const upcoming = entries.filter((e) => !acting.includes(e));
   const sections = [
-    { title: 'Finestra aperta — agisci ora', list: acting },
-    { title: 'Sull’orizzonte', list: upcoming },
+    { title: 'Da fare ora', list: acting },
+    { title: 'Più avanti', list: upcoming },
   ];
+  const next = acting[0] ?? upcoming[0];
 
   return (
     <div ref={scroller} data-phone-scroll className="no-scrollbar h-full overflow-y-auto overscroll-contain pb-24">
-      <div className="relative" style={{ height: HEADER_HEIGHT }}>
-        <HorizonCanvas tone={summary.tone} maxPixelRatio={2} collapse={() => (scroller.current?.scrollTop ?? 0) / 320} />
-        <svg
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full"
-          viewBox={`0 0 ${HEADER_WIDTH} ${HEADER_HEIGHT}`}
-          preserveAspectRatio="none"
+      {/* As in the app: large title, the most pressing deadline as a glass
+          card (the horizon glows along its bottom edge) and three counts. */}
+      <div className="px-4 pt-11 pb-2">
+        <p className="display text-[24px]">Radar</p>
+        <p className="text-[11px] font-semibold" style={{ color: statusInk[summary.tone] }}>
+          {summary.headline}
+        </p>
+      </div>
+      {next && (
+        <button
+          type="button"
+          onClick={() => onOpen(next)}
+          data-testid="phone-next-up"
+          className="card relative mx-3 mb-2 block w-[calc(100%-1.5rem)] overflow-hidden rounded-[22px]! px-4 pt-3.5 pb-14 text-left"
         >
-          {vault.radar.map((node) => {
-            const { x, y } = nodePosition(HEADER_WIDTH, HEADER_HEIGHT, 0, node.t, node.lane * 0.4);
-            const color = `var(${toneToken[node.status]})`;
-            const radius = 2.2 + 1.5 * node.weight;
-            return (
-              <g key={node.itemId}>
-                <circle cx={x} cy={y} r={radius * 2.6} fill={color} opacity={0.16} />
-                <circle cx={x} cy={y} r={radius} fill={color} stroke="rgb(255 255 255 / 0.85)" strokeWidth={1.2} />
-              </g>
-            );
-          })}
-        </svg>
-        <div className="absolute inset-x-4 top-11">
-          <p className="display text-[22px]">{summary.headline}</p>
-          <p className="mt-1 text-[11px] font-semibold" style={{ color: statusInk[summary.tone] }}>
-            {summary.actionWindowCount} finestre aperte · {summary.approachingCount} in arrivo · {summary.calmCount} serene
-          </p>
-        </div>
+          <span className="flex items-center justify-between">
+            <StatusPill status={next.horizon.status} className="!px-2 !py-[3px] !text-[9.5px]" />
+            <span className="eyebrow !text-[8.5px]">Prossima scadenza</span>
+          </span>
+          <span className="mt-2 block truncate text-[16px] font-bold">{next.item.title}</span>
+          <span className="mt-1 flex items-baseline gap-1.5">
+            <span style={{ color: statusInk[next.horizon.status] }}>
+              <RollingNumber value={String(Math.abs(next.horizon.daysUntilFocus))} className="text-[34px] font-bold" />
+            </span>
+            <span className="text-[12px] font-semibold text-ink-2">{next.horizon.daysUntilFocus === 1 ? 'giorno' : 'giorni'}</span>
+          </span>
+          <span className="block truncate text-[11px] font-semibold" style={{ color: statusInk[next.horizon.status] }}>
+            {next.horizon.headline}
+          </span>
+          <span className="gel mt-3 inline-flex items-center rounded-full px-3.5 py-1.5 text-[11.5px] font-bold text-on-beacon">Vedi cosa fare</span>
+          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-12">
+            <HorizonCanvas tone={next.horizon.status} maxPixelRatio={2} collapse={() => 0.35} />
+          </span>
+        </button>
+      )}
+      <div className="mx-3 mb-2 grid grid-cols-3 gap-2">
+        {[
+          [summary.urgentCount + summary.actionWindowCount, 'da fare', 'action_window'],
+          [summary.approachingCount, 'in arrivo', 'approaching'],
+          [summary.calmCount, 'tranquille', 'calm'],
+        ].map(([value, label, status]) => (
+          <div key={label} className="card rounded-[14px]! px-2.5 py-2">
+            <p className="num text-[16px] font-bold" style={{ color: statusInk[status as Horizon['status']] }}>
+              {value}
+            </p>
+            <p className="text-[9.5px] font-semibold text-ink-2">{label}</p>
+          </div>
+        ))}
       </div>
       <div className="grid grid-cols-2 gap-2 px-3">
         <div className="rounded-[16px] border border-hairline bg-raised px-3 py-2.5">

@@ -4,7 +4,7 @@ Il motore di [FARO](https://github.com/faro-radar/faro): tutta la logica, nessun
 
 | Modulo | Cosa fa |
 | --- | --- |
-| `engine::action_window` | Finestra d'azione, stato, urgenza, costo annuo del Promo Cliff, barra a due zone |
+| `engine::action_window` | Finestra d'azione, stato, urgenza, costo annuo dell'aumento di prezzo, barra a due zone |
 | `engine::nlp_parser` | Frasi in italiano e inglese → scheda strutturata, con le posizioni UTF-16 di ogni frammento |
 | `engine::cost_projection` | Pagamenti dei prossimi 12 mesi e mesi pesanti |
 | `engine::action_kit` | Disdetta, garanzia legale, recesso, preventivo di rinnovo |

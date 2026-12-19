@@ -71,52 +71,35 @@ test.describe('Hero e telefono', () => {
     await expect(card).toHaveCount(0);
   });
 
-  test('il Vault apre un mazzo a ventaglio', async ({ page }) => {
-    await page.getByRole('tab', { name: 'Vault Stacks' }).click();
+  test('l’Archivio apre un mazzo a ventaglio', async ({ page }) => {
+    await page.getByRole('tab', { name: 'Archivio' }).click();
     const deck = page.getByRole('button', { name: 'Documenti, 2 schede' });
     await expect(deck).toHaveAttribute('aria-expanded', 'false');
     await deck.click();
     await expect(deck).toHaveAttribute('aria-expanded', 'true');
-    const panel = page.getByRole('tabpanel', { name: 'Vault Stacks' });
+    const panel = page.getByRole('tabpanel', { name: 'Archivio' });
     const [first, second] = [panel.getByText('Carta d’Identità di Giulia').or(panel.getByText("Carta d'Identità di Giulia")), panel.getByText('Passaporto')];
     await expect
       .poll(async () => ((await second.boundingBox())?.y ?? 0) - ((await first.boundingBox())?.y ?? 0))
       .toBeGreaterThan(80);
   });
 
-  test('Pulse si esplora mese per mese', async ({ page }) => {
-    await page.getByRole('tab', { name: 'Pulse Mesi Pesanti' }).click();
+  test('Spese si esplora mese per mese', async ({ page }) => {
+    await page.getByRole('tab', { name: 'Spese' }).click();
     const chart = page.getByRole('slider', { name: 'Mese selezionato' });
     await expect(chart).toHaveAttribute('aria-valuetext', /gen 2027: .*mese pesante/);
     await chart.focus();
     await chart.press('ArrowRight');
     await expect(chart).toHaveAttribute('aria-valuetext', /feb 2027/);
-    const panel = page.getByRole('tabpanel', { name: 'Pulse Mesi Pesanti' });
+    const panel = page.getByRole('tabpanel', { name: 'Spese' });
     expect(plain(await panel.textContent())).toContain('Luce & Gas Enel');
   });
 });
 
-test('i nodi dell’orizzonte portano alla scheda nel telefono', async ({ page, open, isMobile }) => {
+test('il Radar del telefono apre con la prossima scadenza, senza nuvole di punti', async ({ page, open }) => {
   await open();
-  const node = page.getByRole('button', { name: /^RCA Auto: .*Mostra sul telefono/ });
-  if (isMobile) {
-    // On small screens the horizon has no labels: the phone below has them all.
-    await expect(node).toHaveCount(0);
-    return;
-  }
-  // Nodes pop in one after the other: wait for this one to settle, so the
-  // click does not have to chase it by scrolling the page.
-  await expect(node).toHaveCSS('opacity', '1');
-  await expect(node).toHaveCSS('transform', 'none');
-  await node.click();
-  const card = cardOf(page, 'RCA Auto');
-  await expect
-    .poll(() =>
-      card.evaluate((element) => {
-        const list = element.closest('[data-phone-scroll]')?.getBoundingClientRect();
-        const box = element.getBoundingClientRect();
-        return list !== undefined && box.top >= list.top && box.bottom <= list.bottom;
-      }),
-    )
-    .toBe(true);
+  const next = page.getByTestId('phone-next-up');
+  await expect(next).toBeVisible();
+  await expect(next).toHaveAccessibleName(/Prossima scadenza.*Prova Adobe Creative Cloud.*Vedi cosa fare/);
+  await expect(page.getByRole('button', { name: /Mostra sul telefono/ })).toHaveCount(0);
 });

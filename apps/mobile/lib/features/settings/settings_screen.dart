@@ -176,7 +176,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ),
                   const ListTile(
                     leading: Icon(LucideIcons.eyeOff),
-                    title: Text('Privacy Curtain'),
+                    title: Text('Nascondi nel multitasking'),
                     subtitle: Text('Sempre attiva: il multitasking mostra solo un velo sfocato'),
                   ),
                 ]),
@@ -307,7 +307,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       message: 'Tutte le schede, lo storico e i risparmi verranno eliminati da questo dispositivo.',
                       action: () async {
                         await ref.read(gatewayProvider).clearAll();
-                        if (context.mounted) showFaroSnack(context, 'Vault svuotato');
+                        if (context.mounted) showFaroSnack(context, 'Archivio svuotato');
                       },
                     ),
                   ),

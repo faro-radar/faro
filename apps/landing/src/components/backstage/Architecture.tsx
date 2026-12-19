@@ -50,7 +50,7 @@ const BLOCKS: readonly Block[] = [
     facts: [
       'Database, backup, scontrini e PDF sono async fn: il thread della UI non aspetta mai.',
       'Due stream reattivi, watch_horizon e watch_pulse, avvisano la UI a ogni modifica.',
-      'I nodi del radar attraversano il confine in un solo Float32List, mai uno per uno e mai a ogni fotogramma.',
+      'Le serie dei grafici di Spese attraversano il confine in un solo Float32List, mai valore per valore e mai a ogni fotogramma.',
     ],
     stack: pick(crates, ['faro-ffi', 'flutter_rust_bridge']),
   },

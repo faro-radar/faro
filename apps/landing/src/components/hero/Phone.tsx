@@ -12,8 +12,8 @@ import { PhoneToast } from './SwipeCard';
 
 const TABS = [
   { id: 'radar', label: 'Radar', icon: Radar },
-  { id: 'vault', label: 'Vault Stacks', icon: WalletCards },
-  { id: 'pulse', label: 'Pulse Mesi Pesanti', icon: ChartColumn },
+  { id: 'vault', label: 'Archivio', icon: WalletCards },
+  { id: 'pulse', label: 'Spese', icon: ChartColumn },
 ] as const;
 type PhoneTab = (typeof TABS)[number]['id'];
 
@@ -130,7 +130,8 @@ export function Phone({ engine, vault, focus }: Props) {
               <span className="absolute top-2 left-1/2 h-[24px] w-[84px] -translate-x-1/2 rounded-full bg-black" />
               <span className="text-[10px] text-ink-2">offline</span>
             </div>
-            <AnimatePresence mode="wait" initial={false}>
+            {/* Cross-fade: the panels overlap, so nothing waits for an exit to finish. */}
+            <AnimatePresence initial={false}>
               <motion.div
                 key={tab}
                 role="tabpanel"
@@ -187,7 +188,7 @@ export function Phone({ engine, vault, focus }: Props) {
               </div>
               <a
                 href="#playground"
-                aria-label="Apri Magic Capture nel playground"
+                aria-label="Aggiungi una scadenza nel playground"
                 className="grid size-12 shrink-0 place-items-center rounded-full gel text-on-beacon shadow-[0_8px_22px_-4px_color-mix(in_srgb,var(--beacon)_60%,transparent)]"
               >
                 <Plus size={22} aria-hidden="true" />

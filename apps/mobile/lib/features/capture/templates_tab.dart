@@ -50,7 +50,7 @@ class _TemplatesTabState extends ConsumerState<TemplatesTab> {
       children: [
         TextField(
           onChanged: (v) => setState(() => _query = v),
-          decoration: InputDecoration(prefixIcon: const Icon(LucideIcons.search, size: 18), hintText: 'Cerca tra ${all.length} template'),
+          decoration: InputDecoration(prefixIcon: const Icon(LucideIcons.search, size: 18), hintText: 'Cerca tra ${all.length} modelli'),
         ),
         const SizedBox(height: FaroSpace.x3),
         SizedBox(
@@ -71,7 +71,7 @@ class _TemplatesTabState extends ConsumerState<TemplatesTab> {
           ),
         ),
         const SizedBox(height: FaroSpace.x3),
-        Text('${visible.length} TEMPLATE', style: FaroType.overline(palette.textSecondary)),
+        Text(visible.length == 1 ? '1 MODELLO' : '${visible.length} MODELLI', style: FaroType.overline(palette.textSecondary)),
         const SizedBox(height: FaroSpace.x2),
         GridView.builder(
           shrinkWrap: true,
@@ -97,7 +97,7 @@ class _TemplatesTabState extends ConsumerState<TemplatesTab> {
             };
             return TactilePressable(
               onTap: () => _open(bp),
-              semanticLabel: 'Template ${bp.name}: ${bp.rule}',
+              semanticLabel: 'Modello ${bp.name}: ${bp.rule}',
               child: Container(
                 padding: const EdgeInsets.all(FaroSpace.x3),
                 decoration: BoxDecoration(

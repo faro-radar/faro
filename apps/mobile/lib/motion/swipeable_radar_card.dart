@@ -120,10 +120,14 @@ class SwipeableRadarCardState extends State<SwipeableRadarCard> with SingleTicke
           animation: _offset,
           builder: (context, child) {
             final dx = _offset.value;
+            // At rest nothing is behind the row (it may sit on glass); while it
+            // moves it fades to a solid surface over the coloured reveal.
+            final lift = (dx.abs() / 20).clamp(0.0, 1.0);
             return Stack(
               children: [
-                Positioned.fill(
-                  child: ClipRRect(
+                if (lift > 0)
+                  Positioned.fill(
+                    child: ClipRRect(
                     borderRadius: BorderRadius.circular(widget.borderRadius),
                     child: dx >= 0
                         ? _RightReveal(
@@ -136,7 +140,18 @@ class SwipeableRadarCardState extends State<SwipeableRadarCard> with SingleTicke
                         : _LeftReveal(offset: -dx, notch: _notch, palette: palette),
                   ),
                 ),
-                Transform.translate(offset: Offset(dx, 0), child: child),
+                Transform.translate(
+                  offset: Offset(dx, 0),
+                  child: lift == 0
+                      ? child
+                      : DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: palette.bgElevated1.withValues(alpha: lift),
+                            borderRadius: BorderRadius.circular(widget.borderRadius),
+                          ),
+                          child: child,
+                        ),
+                ),
               ],
             );
           },

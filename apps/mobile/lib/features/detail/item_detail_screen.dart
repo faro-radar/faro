@@ -8,6 +8,7 @@ import '../../core/format.dart';
 import '../../core/providers.dart';
 import '../../core/vault_files.dart';
 import '../../design_system/components.dart';
+import '../../design_system/liquid_glass.dart';
 import '../../design_system/theme.dart';
 import '../../design_system/tokens.dart';
 import '../../design_system/typography.dart';
@@ -294,7 +295,7 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> with Single
                         children: [
                           Row(
                             children: [
-                              Text('FINESTRA D\'AZIONE', style: FaroType.overline(palette.textSecondary)),
+                              Text('QUANDO AGIRE', style: FaroType.overline(palette.textSecondary)),
                               const Spacer(),
                               Text('dal ${FaroFormat.shortDate(card.actionWindowStart)}', style: FaroType.number(size: 12, color: palette.textSecondary)),
                             ],
@@ -329,7 +330,7 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> with Single
                                   const SizedBox(width: FaroSpace.x3),
                                   Expanded(
                                     child: Text(
-                                      'Promo Cliff: da ${FaroFormat.money(card.amountCents!)} a ${FaroFormat.money(card.postPromoAmountCents!)} il ${FaroFormat.shortDate(card.dueDate)}'
+                                      'Aumento di prezzo: da ${FaroFormat.money(card.amountCents!)} a ${FaroFormat.money(card.postPromoAmountCents!)} il ${FaroFormat.shortDate(card.dueDate)}'
                                       '${card.annualPromoRiskCents != null ? ' · ${FaroFormat.money(card.annualPromoRiskCents!)} l\'anno se non agisci' : ''}',
                                       style: TextStyle(color: palette.ink(palette.statusActionWindow), fontWeight: FontWeight.w600, fontSize: 13),
                                     ),
@@ -358,7 +359,7 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> with Single
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        const SectionHeader(label: 'Action Kit'),
+                        const SectionHeader(label: 'Azioni rapide'),
                         if (fields.isNotEmpty)
                           GridView(
                             shrinkWrap: true,
@@ -392,7 +393,7 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> with Single
                                 onPressed: () => ref.read(linkServiceProvider).openUrl(detail.input.actionUrl!),
                               ),
                             FaroButton(
-                              label: 'Genera Testo Pronto',
+                              label: 'Scrivi la lettera',
                               icon: LucideIcons.fileText,
                               onPressed: () => ActionKitSheet.show(context, itemId: card.id, kinds: detail.actionKits),
                             ),
@@ -407,7 +408,7 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> with Single
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         SectionHeader(
-                          label: 'Allegati & Prove',
+                          label: 'Scontrini e documenti',
                           trailing: TextButton.icon(
                             onPressed: _busy ? null : _addProof,
                             icon: const Icon(LucideIcons.plus, size: 16),
@@ -434,7 +435,7 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> with Single
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        const SectionHeader(label: 'Timeline storica'),
+                        const SectionHeader(label: 'Storico'),
                         if (detail.timeline.isEmpty)
                           Text('I cicli rinnovati compariranno qui con l\'aumento o il risparmio anno su anno.', style: Theme.of(context).textTheme.bodySmall)
                         else
@@ -463,16 +464,17 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> with Single
             left: FaroSpace.x4,
             right: FaroSpace.x4,
             bottom: MediaQuery.paddingOf(context).bottom + FaroSpace.x3,
-            child: GlassPanel(
-              borderRadius: FaroRadius.card,
-              padding: const EdgeInsets.all(FaroSpace.x2),
-              child: Row(
+            height: 68,
+            child: LiquidGlass(
+              borderRadius: 34,
+              child: Padding(
+                padding: const EdgeInsets.all(FaroSpace.x2),
+                child: Row(
                 children: [
                   if (card.recurrence != RecurrenceDto.none) ...[
                     Expanded(
                       child: FaroButton(
-                        label: 'Rinnova & Archivia',
-                        dense: true,
+                        label: 'Rinnova',
                         kind: FaroButtonKind.secondary,
                         icon: LucideIcons.refreshCw,
                         onPressed: _busy ? null : () => _renew(detail),
@@ -483,14 +485,14 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> with Single
                   Expanded(
                     child: FaroButton(
                       key: _resolveKey,
-                      label: card.recurrence == RecurrenceDto.none ? 'Completa & Registra' : 'Disdici & Registra',
-                      dense: card.recurrence != RecurrenceDto.none,
+                      label: card.recurrence == RecurrenceDto.none ? 'Fatto' : 'Ho disdetto',
                       kind: FaroButtonKind.success,
                       icon: LucideIcons.badgeCheck,
                       onPressed: _busy ? null : () => _resolve(detail),
                     ),
                   ),
                 ],
+              ),
               ),
             ),
           ),

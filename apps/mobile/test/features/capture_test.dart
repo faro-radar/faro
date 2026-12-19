@@ -1,5 +1,6 @@
 import 'package:faro/features/capture/capture_sheet.dart';
 import 'package:faro/features/capture/item_form.dart';
+import 'package:faro/features/capture/templates_tab.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,9 +12,9 @@ void main() {
   setUpAll(() async => fx = await EngineFixtures.load());
 
   Future<void> openCapture(WidgetTester tester) async {
-    await tester.tap(find.bySemanticsLabel('Apri Magic Capture'));
+    await tester.tap(find.bySemanticsLabel('Aggiungi una scadenza'));
     await pumpFrames(tester, const Duration(milliseconds: 900));
-    expect(find.text('Magic Capture'), findsOneWidget);
+    expect(find.text('Aggiungi'), findsOneWidget);
   }
 
   testWidgets('the + FAB morphs into the Magic Capture sheet and back', (tester) async {
@@ -22,7 +23,7 @@ void main() {
     expect(harness.haptics.count('HapticFeedbackType.mediumImpact'), 1);
     await tester.tap(find.byTooltip('Chiudi'));
     await pumpFrames(tester, const Duration(milliseconds: 900));
-    expect(find.text('Magic Capture'), findsNothing);
+    expect(find.text('Aggiungi'), findsNothing);
   });
 
   testWidgets('typing lights up chips from the real Rust parser and saves', (tester) async {
@@ -36,7 +37,7 @@ void main() {
     for (final label in ['Fibra Fastweb', '€ 24,90', 'Poi € 39,90', 'Scadenza 15 nov 2027', 'Preavviso 30 gg', 'Fastweb']) {
       expect(find.text(label), findsWidgets, reason: 'chip "$label"');
     }
-    expect(find.textContaining('Parser Rust ·'), findsOneWidget);
+    expect(find.textContaining('Riconosciuto sul telefono · sicuro al'), findsOneWidget);
     final state = tester.state<WriteTabState>(find.byType(WriteTab));
     expect(state.parsed?.dueDate, '2027-11-15');
     expect(harness.haptics.count('HapticFeedbackType.selectionClick'), greaterThanOrEqualTo(1));
@@ -66,13 +67,14 @@ void main() {
   testWidgets('28 blueprints are searchable and open a pre-filled form', (tester) async {
     await pumpFaroApp(tester, fx);
     await openCapture(tester);
-    await tester.tap(find.text('Template'));
+    await tester.tap(find.text('Modelli'));
     await pumpFrames(tester, const Duration(milliseconds: 500));
-    expect(find.text('28 TEMPLATE'), findsOneWidget);
+    expect(find.text('28 MODELLI'), findsOneWidget);
     await tester.enterText(find.byType(TextField).first, 'rca');
     await pumpFrames(tester, const Duration(milliseconds: 300));
-    expect(find.text('1 TEMPLATE'), findsOneWidget);
-    await tester.tap(find.text('RCA Auto'));
+    expect(find.text('1 MODELLO'), findsOneWidget);
+    // The Radar row of the same name stays built under the sheet.
+    await tester.tap(find.descendant(of: find.byType(TemplatesTab), matching: find.text('RCA Auto')));
     await pumpFrames(tester, const Duration(milliseconds: 900));
     expect(find.text('Nuova scadenza'), findsOneWidget);
     expect(

@@ -98,7 +98,18 @@ class _FaroAppState extends ConsumerState<FaroApp> with WidgetsBindingObserver {
           lockOnStart: widget.lockOnStart,
           authenticate: () => ref.read(biometricServiceProvider).authenticate('Sblocca FARO'),
           // One Aero sky behind every route; pages are transparent glass.
-          child: Stack(children: [const Positioned.fill(child: AeroSky()), child ?? const SizedBox.shrink()]),
+          child: Stack(
+            children: [
+              const Positioned.fill(child: AeroSky()),
+              // On tablets the app keeps a readable column, centred under a
+              // full-width sky, as iPad apps do for lists.
+              LayoutBuilder(
+                builder: (context, constraints) => constraints.maxWidth <= 840
+                    ? child ?? const SizedBox.shrink()
+                    : Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 720), child: child)),
+              ),
+            ],
+          ),
         ),
       ),
     );

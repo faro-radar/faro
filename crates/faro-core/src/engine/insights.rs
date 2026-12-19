@@ -131,7 +131,7 @@ pub fn suggested_saving(item: &Item, today: NaiveDate) -> Option<SavingSuggestio
             annual_promo_jump_risk(item).map(|risk| SavingSuggestion {
                 reason: SavingsReason::PromoRenegotiated,
                 amount_cents: risk,
-                explanation: "Promo Cliff evitato: 12 mesi di rincaro risparmiati.".into(),
+                explanation: "Aumento evitato: 12 mesi di rincaro risparmiati.".into(),
             })
         }
         _ => annualized_cost(item)

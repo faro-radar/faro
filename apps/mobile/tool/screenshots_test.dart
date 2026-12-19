@@ -79,19 +79,19 @@ void main() {
 
       await pumpFaroApp(tester, fx, location: '/item/${fx.cardByTitle('RCA Auto').id}', preferences: prefs);
       await pumpFrames(tester, const Duration(milliseconds: 1600));
-      await tester.tap(find.text('Genera Testo Pronto'));
+      await tester.tap(find.text('Scrivi la lettera'));
       await pumpFrames(tester, const Duration(milliseconds: 900));
       await shoot(tester, '$theme-action-kit');
       await tester.pumpWidget(const SizedBox());
 
       await pumpFaroApp(tester, fx, preferences: prefs);
-      await tester.tap(find.bySemanticsLabel('Apri Magic Capture'));
+      await tester.tap(find.bySemanticsLabel('Aggiungi una scadenza'));
       await pumpFrames(tester, const Duration(milliseconds: 900));
       await shoot(tester, '$theme-capture-empty');
       await tester.enterText(find.byType(TextField).first, 'Fibra Fastweb 24,90€ sale a 39,90€ il 15 novembre preavviso 30gg');
       await pumpFrames(tester, const Duration(milliseconds: 900));
       await shoot(tester, '$theme-capture-write');
-      for (final tab in ['Scansiona', 'Template']) {
+      for (final tab in ['Scansiona', 'Modelli']) {
         await tester.tap(find.text(tab));
         await pumpFrames(tester, const Duration(milliseconds: 900));
         await shoot(tester, '$theme-capture-${tab.toLowerCase()}');

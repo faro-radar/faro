@@ -22,11 +22,10 @@ import '../../rust_bridge/api/types.dart';
 import '../shared/item_actions.dart';
 import 'radar_card.dart';
 
-const double kRadarHeaderExpanded = 300;
-const double kRadarHeaderCollapsed = 132;
-const double kRadarCollapseDistance = 140;
+/// Scroll distance over which the large title gives way to the compact bar.
+const double kRadarCollapseDistance = 64;
 
-/// Tab 1 — Radar: the Living Horizon.
+/// Tab 1 — Radar: the next deadline first, then everything else by period.
 class RadarScreen extends ConsumerStatefulWidget {
   const RadarScreen({super.key});
 
@@ -44,7 +43,7 @@ class _RadarScreenState extends ConsumerState<RadarScreen> {
   void initState() {
     super.initState();
     _scroll.addListener(() {
-      _collapse.value = (_scroll.offset / kRadarCollapseDistance).clamp(0.0, 1.0);
+      _collapse.value = ((_scroll.offset - 24) / kRadarCollapseDistance).clamp(0.0, 1.0);
     });
   }
 
@@ -73,26 +72,17 @@ class _RadarScreenState extends ConsumerState<RadarScreen> {
               controller: _scroll,
               physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
               slivers: [
-                SliverToBoxAdapter(child: SizedBox(height: kRadarHeaderExpanded + topInset)),
+                SliverToBoxAdapter(child: SizedBox(height: topInset + FaroSpace.x2)),
+                SliverToBoxAdapter(child: _LargeTitle(snapshot: snapshot)),
+                SliverToBoxAdapter(child: SpringEntrance(index: 0, child: NextUpCard(snapshot: snapshot))),
+                SliverToBoxAdapter(child: SpringEntrance(index: 1, child: _Counters(snapshot: snapshot))),
                 SliverToBoxAdapter(child: _SpacePills(spaces: snapshot.spaces)),
                 SliverToBoxAdapter(child: _PulseStrip(snapshot: snapshot)),
                 ..._sections(context, snapshot),
                 const SliverToBoxAdapter(child: SizedBox(height: 140)),
               ],
             ),
-            Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              child: ValueListenableBuilder<double>(
-                valueListenable: _collapse,
-                builder: (context, c, child) => SizedBox(
-                  height: ui.lerpDouble(kRadarHeaderExpanded, kRadarHeaderCollapsed, c)! + topInset,
-                  child: child,
-                ),
-                child: _RadarHeader(snapshot: snapshot, collapse: _collapse),
-              ),
-            ),
+            Positioned(top: 0, left: 0, right: 0, child: _CompactBar(snapshot: snapshot, collapse: _collapse)),
           ],
         ),
       ),
@@ -117,8 +107,8 @@ class _RadarScreenState extends ConsumerState<RadarScreen> {
     };
     return [
       if (actNow.isNotEmpty) ...[
-        _sliverHeader('Finestra Aperta — Agisci Ora', trailing: '${actNow.length}'),
-        _cardList(actNow, swipeable: true),
+        _sliverHeader('Da fare ora', trailing: '${actNow.length}'),
+        _group(actNow, showBar: true),
       ],
       if (actNow.isEmpty && upcoming.isEmpty)
         const SliverToBoxAdapter(
@@ -131,7 +121,7 @@ class _RadarScreenState extends ConsumerState<RadarScreen> {
       for (final bucket in order)
         if (groups[bucket]?.isNotEmpty ?? false) ...[
           _sliverHeader(labels[bucket]!, trailing: '${groups[bucket]!.length}'),
-          _cardList(groups[bucket]!, swipeable: true),
+          _group(groups[bucket]!),
         ],
     ];
   }
@@ -148,129 +138,246 @@ class _RadarScreenState extends ConsumerState<RadarScreen> {
         ),
       );
 
-  Widget _cardList(List<ItemCard> cards, {required bool swipeable}) => SliverPadding(
+  /// One iOS-style inset group per section; rows rise in on a spring, one
+  /// after the other, and still swipe to renew or snooze.
+  Widget _group(List<ItemCard> cards, {bool showBar = false}) => SliverPadding(
         padding: const EdgeInsets.symmetric(horizontal: FaroSpace.x4),
-        sliver: SliverList.separated(
-          itemCount: cards.length,
-          separatorBuilder: (_, _) => const SizedBox(height: FaroSpace.x3),
-          itemBuilder: (context, index) {
-            final card = cards[index];
-            final tile = RadarCard(card: card, onTap: () => context.push('/item/${card.id}'));
-            if (!swipeable) return tile;
-            return SwipeableRadarCard(
-              key: ValueKey('swipe-${card.id}'),
-              rightLabel: card.recurrence == RecurrenceDto.none ? 'Completa' : 'Rinnova',
-              onCommitRight: () => commitItem(context, ref, card),
-              onSnooze: (days) => snoozeItem(context, ref, card, days),
-              child: tile,
-            );
-          },
+        sliver: SliverToBoxAdapter(
+          child: InsetGroup(
+            children: [
+              for (final (index, card) in cards.indexed)
+                SpringEntrance(
+                  key: ValueKey('row-${card.id}'),
+                  index: index,
+                  child: SwipeableRadarCard(
+                    key: ValueKey('swipe-${card.id}'),
+                    borderRadius: 0,
+                    rightLabel: card.recurrence == RecurrenceDto.none ? 'Completa' : 'Rinnova',
+                    onCommitRight: () => commitItem(context, ref, card),
+                    onSnooze: (days) => snoozeItem(context, ref, card, days),
+                    child: RadarRow(card: card, showBar: showBar, onTap: () => context.push('/item/${card.id}')),
+                  ),
+                ),
+            ],
+          ),
         ),
       );
 }
 
-class _RadarHeader extends ConsumerWidget {
-  const _RadarHeader({required this.snapshot, required this.collapse});
+/// iOS large title: the date above, "Radar", the summary below and the
+/// range on the right.
+class _LargeTitle extends StatelessWidget {
+  const _LargeTitle({required this.snapshot});
+
+  final HorizonSnapshot snapshot;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = FaroPalette.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(FaroSpace.x5, 0, FaroSpace.x4, FaroSpace.x3),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(FaroFormat.longDate(snapshot.today).toUpperCase(), maxLines: 1, overflow: TextOverflow.ellipsis, style: FaroType.overline(palette.textSecondary)),
+                const SizedBox(height: 2),
+                Semantics(header: true, child: Text('Radar', style: Theme.of(context).textTheme.displayMedium)),
+                Text(snapshot.headline, maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: palette.ink(palette.statusColor(snapshot.tone)), fontWeight: FontWeight.w600)),
+              ],
+            ),
+          ),
+          const SizedBox(width: FaroSpace.x2),
+          const _RangeSelector(),
+        ],
+      ),
+    );
+  }
+}
+
+/// The most pressing deadline, as a large glass card (an iOS widget): what it
+/// is, how many days are left, what to do, and one button to do it. The
+/// Living Horizon shader glows as a strip along its bottom edge.
+class NextUpCard extends StatelessWidget {
+  const NextUpCard({super.key, required this.snapshot});
+
+  final HorizonSnapshot snapshot;
+
+  static final ValueNotifier<double> _horizonShape = ValueNotifier(0.35);
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = FaroPalette.of(context);
+    final text = Theme.of(context).textTheme;
+    final card = snapshot.actNow.firstOrNull ?? snapshot.upcoming.firstOrNull;
+    final status = card == null ? HorizonStatusDto.calm : card.status;
+    final tone = palette.statusColor(status);
+    void open() {
+      if (card != null) context.push('/item/${card.id}');
+    }
+
+    final content = card == null
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(LucideIcons.sunrise, size: 28, color: palette.ink(palette.statusCalm)),
+              const SizedBox(height: FaroSpace.x3),
+              Text('Tutto tranquillo', style: text.headlineSmall),
+              const SizedBox(height: FaroSpace.x1),
+              Text('Nessuna scadenza in questo intervallo. Tocca + per aggiungerne una.', style: text.bodyMedium),
+            ],
+          )
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  StatusPill(status: card.status, label: card.statusLabel),
+                  const Spacer(),
+                  Text('PROSSIMA SCADENZA', style: FaroType.overline(palette.textSecondary)),
+                ],
+              ),
+              const SizedBox(height: FaroSpace.x3),
+              Text(card.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: text.headlineSmall),
+              if ((card.provider ?? '').isNotEmpty) Text(card.provider!, maxLines: 1, overflow: TextOverflow.ellipsis, style: text.bodySmall),
+              const SizedBox(height: FaroSpace.x2),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  RollingNumber(
+                    text: card.daysUntilFocus.abs().toString(),
+                    style: FaroType.number(size: 52, weight: FontWeight.w700, color: palette.ink(tone), letterSpacing: -2),
+                  ),
+                  const SizedBox(width: FaroSpace.x2),
+                  Text(
+                    card.daysUntilFocus < 0 ? 'giorni fa' : (card.daysUntilFocus == 1 ? 'giorno' : 'giorni'),
+                    style: text.titleMedium?.copyWith(color: palette.textSecondary),
+                  ),
+                ],
+              ),
+              Text(FaroFormat.keepAmounts(card.headline), maxLines: 2, overflow: TextOverflow.ellipsis, style: text.bodyMedium?.copyWith(color: palette.ink(tone), fontWeight: FontWeight.w600)),
+              const SizedBox(height: FaroSpace.x4),
+              FaroButton(label: 'Vedi cosa fare', icon: LucideIcons.arrowRight, onPressed: open),
+            ],
+          );
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: FaroSpace.x4),
+      child: Semantics(
+        container: true,
+        label: card == null ? null : 'Prossima scadenza',
+        child: TactilePressable(
+          onTap: card == null ? null : open,
+          semanticLabel: card == null ? 'Tutto tranquillo' : '${card.title}. ${card.statusLabel}. ${card.headline}',
+          child: GlassPanel(
+            borderRadius: 28,
+            child: Stack(
+              children: [
+                // The horizon as a glowing strip under the content, never under text.
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  height: 72,
+                  child: ExcludeSemantics(
+                    child: HorizonRadarCanvas(collapse: _horizonShape, nodes: const [], tone: status),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(FaroSpace.x5, FaroSpace.x5, FaroSpace.x5, 72),
+                  child: content,
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Three plain counts under the card.
+class _Counters extends StatelessWidget {
+  const _Counters({required this.snapshot});
+
+  final HorizonSnapshot snapshot;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = FaroPalette.of(context);
+    Widget counter(int value, String label, Color color) => Expanded(
+          child: GlassPanel(
+            borderRadius: 18,
+            padding: const EdgeInsets.symmetric(horizontal: FaroSpace.x3, vertical: FaroSpace.x3),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                RollingNumber(text: '$value', style: FaroType.number(size: 22, weight: FontWeight.w700, color: palette.ink(color))),
+                FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(label, maxLines: 1, style: Theme.of(context).textTheme.labelMedium)),
+              ],
+            ),
+          ),
+        );
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(FaroSpace.x4, FaroSpace.x3, FaroSpace.x4, FaroSpace.x2),
+      child: Row(
+        children: [
+          counter(snapshot.urgentCount + snapshot.actionWindowCount, 'da fare', palette.statusActionWindow),
+          const SizedBox(width: FaroSpace.x2),
+          counter(snapshot.approachingCount, 'in arrivo', palette.statusApproaching),
+          const SizedBox(width: FaroSpace.x2),
+          counter(snapshot.calmCount, 'tranquille', palette.statusCalm),
+        ],
+      ),
+    );
+  }
+}
+
+/// iOS inline title: a glass bar that fades in once the large title has
+/// scrolled away.
+class _CompactBar extends StatelessWidget {
+  const _CompactBar({required this.snapshot, required this.collapse});
 
   final HorizonSnapshot snapshot;
   final ValueListenable<double> collapse;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final palette = FaroPalette.of(context);
-    final nodes = RadarNode.unpack(snapshot.radarNodes, snapshot.radarItemIds.inner);
     final topInset = MediaQuery.paddingOf(context).top;
-    final tone = palette.statusColor(snapshot.tone);
-    String counted(int n, String one, String many) => '$n ${n == 1 ? one : many}';
-    final subtitle = [
-      if (snapshot.urgentCount > 0) counted(snapshot.urgentCount, 'urgente', 'urgenti'),
-      if (snapshot.actionWindowCount > 0) counted(snapshot.actionWindowCount, 'finestra aperta', 'finestre aperte'),
-      if (snapshot.approachingCount > 0) '${snapshot.approachingCount} in arrivo',
-      if (snapshot.calmCount > 0) counted(snapshot.calmCount, 'serena', 'serene'),
-    ].join(' · ');
-    return RepaintBoundary(
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          HorizonRadarCanvas(
-            collapse: collapse,
-            nodes: nodes,
-            tone: snapshot.tone,
-            semanticsLabel: 'Radar orizzonte: ${snapshot.headline}',
-            onNodeTap: (id) => context.push('/item/$id'),
-          ),
-          // Bottom hairline when collapsed (glass edge).
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: ValueListenableBuilder<double>(
-              valueListenable: collapse,
-              builder: (context, c, _) => Container(height: 1, color: palette.borderHairline.withValues(alpha: palette.borderHairline.a * c)),
+    return ValueListenableBuilder<double>(
+      valueListenable: collapse,
+      builder: (context, c, child) => c <= 0.01
+          ? const SizedBox.shrink()
+          : IgnorePointer(ignoring: c < 0.5, child: Opacity(opacity: c, child: child)),
+      child: ClipRect(
+        child: BackdropFilter(
+          filter: ui.ImageFilter.blur(sigmaX: 20, sigmaY: 20),
+          child: Container(
+            height: topInset + 48,
+            padding: EdgeInsets.only(top: topInset),
+            decoration: BoxDecoration(
+              color: palette.bgGlass,
+              border: Border(bottom: BorderSide(color: palette.borderHairline)),
             ),
-          ),
-          Positioned(
-            top: topInset + FaroSpace.x1,
-            left: FaroSpace.x5,
-            right: FaroSpace.x4,
+            alignment: Alignment.center,
             child: Row(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Text('FARO', style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 5, fontSize: 13, color: palette.ink(palette.beacon))),
-                const SizedBox(width: FaroSpace.x3),
-                Expanded(
-                  child: Text(
-                    FaroFormat.longDate(snapshot.today),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.labelMedium,
-                  ),
-                ),
+                Container(width: 8, height: 8, decoration: BoxDecoration(color: palette.statusColor(snapshot.tone), shape: BoxShape.circle)),
                 const SizedBox(width: FaroSpace.x2),
-                const _RangeSelector(),
+                Text('Radar', style: Theme.of(context).textTheme.titleMedium),
+                Flexible(
+                  child: Text(' · ${snapshot.headline}', maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.bodySmall),
+                ),
               ],
             ),
           ),
-          Positioned(
-            left: FaroSpace.x5,
-            right: FaroSpace.x5,
-            top: topInset + 52,
-            child: ValueListenableBuilder<double>(
-              valueListenable: collapse,
-              builder: (context, c, child) => Opacity(
-                opacity: (1 - c * 1.6).clamp(0.0, 1.0),
-                child: Transform.translate(offset: Offset(0, -c * 24), child: child),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Semantics(
-                    header: true,
-                    child: Text(snapshot.headline, style: Theme.of(context).textTheme.displayMedium?.copyWith(color: palette.textPrimary)),
-                  ),
-                  const SizedBox(height: FaroSpace.x1),
-                  Text(subtitle, style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: palette.ink(tone))),
-                ],
-              ),
-            ),
-          ),
-          Positioned(
-            left: FaroSpace.x5,
-            top: topInset + 52,
-            child: ValueListenableBuilder<double>(
-              valueListenable: collapse,
-              builder: (context, c, _) => Opacity(
-                opacity: ((c - 0.55) / 0.45).clamp(0.0, 1.0),
-                child: Row(
-                  children: [
-                    Container(width: 8, height: 8, decoration: BoxDecoration(color: tone, shape: BoxShape.circle)),
-                    const SizedBox(width: FaroSpace.x2),
-                    Text(snapshot.headline, style: Theme.of(context).textTheme.titleMedium),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -463,7 +570,7 @@ class _PulseStrip extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: FaroType.overline(palette.textSecondary).copyWith(letterSpacing: 0.2)),
+                      FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text(label, maxLines: 1, style: FaroType.overline(palette.textSecondary).copyWith(letterSpacing: 0.2))),
                       const SizedBox(height: 4),
                       FittedBox(
                         fit: BoxFit.scaleDown,

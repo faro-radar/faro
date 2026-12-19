@@ -219,11 +219,11 @@ class _ScanTabState extends ConsumerState<ScanTab> {
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           secondary: Icon(LucideIcons.scanLine, color: palette.beacon),
-          title: const Text('Contrasto Scontrino Termico (Rust)'),
+          title: const Text('Migliora scontrino termico'),
           subtitle: Text(
             _enhanced == null
                 ? 'Appiattisce la luce, ravviva l\'inchiostro sbiadito'
-                : 'Contrasto ${(_enhanced!.contrastBefore * 100).round()} → ${(_enhanced!.contrastAfter * 100).round()} · ${_enhanced!.elapsedMillis.toStringAsFixed(0)} ms in Rust',
+                : 'Contrasto ${(_enhanced!.contrastBefore * 100).round()} → ${(_enhanced!.contrastAfter * 100).round()}',
           ),
           value: _thermal,
           onChanged: (v) => setState(() => _thermal = v),
@@ -397,7 +397,7 @@ class _BeforeAfter extends StatelessWidget {
               Positioned(
                 left: FaroSpace.x3,
                 top: FaroSpace.x3,
-                child: _Tag(label: 'Dopo · Rust', color: FaroPalette.aeroNight.beacon),
+                child: _Tag(label: 'Dopo', color: FaroPalette.aeroNight.beacon),
               ),
             Positioned(
               right: FaroSpace.x3,

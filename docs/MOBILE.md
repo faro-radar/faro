@@ -66,7 +66,7 @@ Il nome della libreria è `libfaro_ffi.dylib` su macOS e `faro_ffi.dll` su Windo
 | `test/a11y` | Contrasto WCAG AA, aree di tocco da 44 pt ed etichette su ogni schermata, nei due temi |
 | `test/bridge` | Chiamate e stream reali attraverso flutter_rust_bridge |
 | `test/core` | Formati italiani di importi e date |
-| `test/features` | Radar, Magic Capture, Vault, dettaglio, Pulse, impostazioni, onboarding |
+| `test/features` | Radar, Aggiungi, Archivio, dettaglio, Spese, impostazioni, onboarding |
 | `test/motion` | Molle, soglie dello swipe, contatore, tenda biometrica |
 | `test/shaders` | I quattro shader, caricati e controllati pixel per pixel |
 | `test/theme` | I due temi e i loro token |
