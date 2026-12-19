@@ -7,7 +7,7 @@ import type { DemoVault, Horizon, Item } from '../../lib/types';
 import { CategoryBadge } from '../ui/category';
 import { StatusPill } from '../ui/bits';
 import { DualZoneBar, statusInk } from '../ui/DualZoneBar';
-import { HorizonCanvas } from '../ui/HorizonCanvas';
+import { toneToken } from '../ui/HorizonCanvas';
 import { RollingNumber } from '../ui/RollingNumber';
 import { SwipeCard } from './SwipeCard';
 
@@ -134,9 +134,15 @@ export function PhoneRadar({ vault, entries, highlighted, onCommit, onSnooze, on
             {next.horizon.headline}
           </span>
           <span className="gel mt-3 inline-flex items-center rounded-full px-3.5 py-1.5 text-[11.5px] font-bold text-on-beacon">Vedi cosa fare</span>
-          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-12">
-            <HorizonCanvas tone={next.horizon.status} maxPixelRatio={2} collapse={() => 0.35} />
-          </span>
+          {/* The app's horizon glow, drawn in CSS: a third WebGL canvas on the
+              page would cost more than this 48 px strip is worth. */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-12"
+            style={{
+              background: `radial-gradient(70% 120% at 50% 120%, color-mix(in srgb, var(--ground) 70%, transparent) 55%, color-mix(in srgb, var(${toneToken[next.horizon.status]}) 60%, white) 57%, transparent 66%)`,
+            }}
+          />
         </button>
       )}
       <div className="mx-3 mb-2 grid grid-cols-3 gap-2">
