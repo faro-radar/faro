@@ -1,4 +1,4 @@
-import { expect, test } from './fixtures';
+import { expect, test, DEVELOPERS } from './fixtures';
 
 const PRESETS = [
   {
@@ -30,7 +30,7 @@ const PRESETS = [
 test.describe('Playground Rust/WASM', () => {
   test.beforeEach(async ({ page, open }) => {
     await open();
-    await page.locator('#playground').scrollIntoViewIfNeeded();
+    await page.locator('#come-funziona').scrollIntoViewIfNeeded();
   });
 
   for (const preset of PRESETS) {
@@ -44,17 +44,6 @@ test.describe('Playground Rust/WASM', () => {
       await expect(page.getByTestId('timeline-headline')).toHaveText(preset.headline);
     });
   }
-
-  test('la latenza è misurata nel browser, in microsecondi', async ({ page }) => {
-    const micros = page.getByTestId('parse-micros');
-    await expect(micros).toHaveText(/^[\d.]+(,\d+)? µs$/);
-    const value = Number((await micros.textContent())?.replace(' µs', '').replaceAll('.', '').replace(',', '.'));
-    expect(value).toBeGreaterThan(0);
-    // The plan asks for a sub-millisecond parser; speed itself is not a test.
-    expect(value).toBeLessThan(1_000);
-    const executions = /su ([\d.]+) esecuzioni/.exec((await page.getByTestId('playground').textContent()) ?? '')?.[1];
-    expect(Number(executions?.replaceAll('.', ''))).toBeGreaterThanOrEqual(192);
-  });
 
   test('una frase scritta a mano viene capita mentre si scrive', async ({ page }) => {
     const input = page.getByTestId('magic-input');
@@ -104,4 +93,26 @@ test.describe('Playground Rust/WASM', () => {
     await expect(page.getByTestId('action-kit-body')).toContainText('206');
     await expect(page.getByTestId('action-kit')).toContainText('Codice del Consumo');
   });
+});
+
+test('per il cliente niente JSON né microsecondi: solo cosa ha capito e cosa fare', async ({ page, open }) => {
+  await open();
+  const playground = page.locator('#come-funziona');
+  await expect(playground.getByText('Cosa ha capito')).toBeVisible();
+  await expect(playground.getByTestId('parse-micros')).toHaveCount(0);
+  await expect(playground.getByLabel('ParsedCapture in JSON')).toHaveCount(0);
+  await expect(playground.getByRole('listitem').filter({ hasText: 'Scrivi come parli' })).toBeVisible();
+});
+
+test('nella pagina per sviluppatori la latenza è misurata nel browser, in microsecondi', async ({ page, open }) => {
+  await open(DEVELOPERS);
+  const micros = page.getByTestId('parse-micros');
+  await expect(micros).toHaveText(/^[\d.]+(,\d+)? µs$/);
+  const value = Number((await micros.textContent())?.replace(' µs', '').replaceAll('.', '').replace(',', '.'));
+  expect(value).toBeGreaterThan(0);
+  // The plan asks for a sub-millisecond parser; speed itself is not a test.
+  expect(value).toBeLessThan(1_000);
+  const executions = /su ([\d.]+) esecuzioni/.exec((await page.getByTestId('playground').textContent()) ?? '')?.[1];
+  expect(Number(executions?.replaceAll('.', ''))).toBeGreaterThanOrEqual(192);
+  await expect(page.getByLabel('ParsedCapture in JSON')).toBeVisible();
 });

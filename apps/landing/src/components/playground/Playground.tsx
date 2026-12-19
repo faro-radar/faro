@@ -1,4 +1,4 @@
-import { CornerDownRight, Cpu } from 'lucide-react';
+import { CalendarClock, CornerDownRight, Cpu, FileText, PenLine } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useEngine, type FaroEngine, type ParseTiming } from '../../lib/engine';
 import { integer, micros } from '../../lib/format';
@@ -66,11 +66,11 @@ function EngineAnswer({ parsed }: { parsed: ParsedCapture }) {
   );
 }
 
-function LivePlayground({ engine, today }: { engine: FaroEngine; today: string }) {
+function LivePlayground({ engine, today, technical }: { engine: FaroEngine; today: string; technical: boolean }) {
   const [text, setText] = useState<string>(PRESETS[0].text);
   const [tab, setTab] = useState<Tab>('timeline');
   const result = useMemo(() => (text.trim() ? engine.capture(text, today) : null), [engine, text, today]);
-  const timing = useParseTiming(engine, text, today);
+  const timing = useParseTiming(engine, technical ? text : '', today);
 
   return (
     <div className="card overflow-hidden" data-testid="playground">
@@ -99,7 +99,8 @@ function LivePlayground({ engine, today }: { engine: FaroEngine; today: string }
             <h3 className="eyebrow mb-4">Cosa ha capito</h3>
             {result ? <TokenChips parsed={result.parsed} /> : <p className="text-[14px] text-ink-2">Scrivi una frase o scegli un esempio.</p>}
           </div>
-          {result && <EngineAnswer parsed={result.parsed} />}
+          {technical && result && <EngineAnswer parsed={result.parsed} />}
+          {technical && (
           <div className="border-t border-hairline pt-6">
             <p className="eyebrow flex items-center gap-2">
               <Cpu size={13} aria-hidden="true" /> Tempo di analisi, misurato ora
@@ -113,6 +114,7 @@ function LivePlayground({ engine, today }: { engine: FaroEngine; today: string }
                 : 'La misura parte quando smetti di scrivere.'}
             </p>
           </div>
+          )}
         </div>
         <div className="border-t border-hairline bg-page/45 p-5 md:p-8 lg:border-t-0 lg:border-l">
           <Segmented id="playground" label="Risultato" options={TABS} value={tab} onChange={setTab} />
@@ -135,18 +137,56 @@ function LivePlayground({ engine, today }: { engine: FaroEngine; today: string }
   );
 }
 
-export function Playground() {
+const STEPS = [
+  { icon: PenLine, title: 'Scrivi come parli', text: '«Fibra 24,90€ sale a 39,90€ il 15 novembre»: FARO capisce date, importi e preavvisi.' },
+  { icon: CalendarClock, title: 'Scopri quando agire', text: 'Non solo la scadenza: la finestra in cui puoi ancora disdire, rendere o rinegoziare.' },
+  { icon: FileText, title: 'La lettera è già pronta', text: 'Disdetta, reso o garanzia con i tuoi dati. La copi e la mandi.' },
+] as const;
+
+/**
+ * `home`: how FARO works, in three steps, with the live demo.
+ * `developers`: the same engine with its raw answer and measured latency.
+ */
+export function Playground({ variant = 'home' }: { variant?: 'home' | 'developers' }) {
   const state = useEngine();
   const today = useToday();
+  const technical = variant === 'developers';
   return (
-    <section id="playground" aria-label="Playground" className="border-y border-hairline bg-raised/35 py-24 md:py-32">
+    <section
+      id={technical ? 'motore' : 'come-funziona'}
+      aria-label={technical ? 'Il motore dal vivo' : 'Come funziona'}
+      className="border-y border-hairline bg-raised/35 py-24 md:py-32"
+    >
       <div className="shell">
-        <SectionHeading index="02" label="Provalo adesso" title="Scrivi come parli. Il resto lo fa Rust.">
-          Qui sotto gira <code className="num text-[0.92em] text-ink">faro-core</code>, lo stesso motore dell’app, compilato in
-          WebAssembly. Nessun server: puoi staccare la rete e continuare a scrivere.
-        </SectionHeading>
+        {technical ? (
+          <SectionHeading index="01" label="Il motore dal vivo" title="Scrivi come parli. Il resto lo fa Rust.">
+            Qui sotto gira <code className="num text-[0.92em] text-ink">faro-core</code>, lo stesso motore dell’app, compilato in
+            WebAssembly. Nessun server: puoi staccare la rete e continuare a scrivere.
+          </SectionHeading>
+        ) : (
+          <>
+            <SectionHeading index="02" label="Come funziona" title="Scrivi una frase. FARO fa il resto.">
+              Prova qui sotto con una delle frasi di esempio, o scrivi la tua. È lo stesso motore dell’app, e gira nel tuo browser.
+            </SectionHeading>
+            <ol className="mb-12 grid gap-4 md:grid-cols-3">
+              {STEPS.map(({ icon: Icon, title, text }, index) => (
+                <li key={title} className="card flex gap-4 p-5">
+                  <span className="gel grid size-11 shrink-0 place-items-center rounded-full text-on-beacon">
+                    <Icon size={19} aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="block text-[15px] font-extrabold">
+                      {index + 1}. {title}
+                    </span>
+                    <span className="mt-1 block text-[14px] leading-relaxed text-ink-2">{text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
         {state.status === 'ready' ? (
-          <LivePlayground engine={state.engine} today={today} />
+          <LivePlayground engine={state.engine} today={today} technical={technical} />
         ) : (
           <div className="card grid min-h-[640px] place-items-center p-8 text-center text-ink-2" role="status">
             {state.status === 'failed' ? `Il motore WebAssembly non si è avviato: ${state.message}` : 'Carico il motore Rust…'}

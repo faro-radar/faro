@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="it" data-theme="light" data-page="developers">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- No third parties, enforced by the browser: everything on this page comes from this origin. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <title>FARO per sviluppatori — come è fatto</title>
+    <meta
+      name="description"
+      content="Come è fatto FARO: motore Rust, app Flutter Impeller, WebAssembly, crittografia, fisica delle animazioni e i test verificati a ogni commit."
+    />
+    <meta name="theme-color" content="#A9DBF7" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="canonical" href="https://faro-radar.github.io/faro/sviluppatori/" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:title" content="FARO — Illumina ciò che conta, prima che scada" />
+    <meta property="og:description" content="Non ti ricorda quando scade. Ti mostra da quando conviene agire. Tutto sul telefono, backup cifrati, nessun abbonamento." />
+    <meta property="og:url" content="https://faro-radar.github.io/faro/sviluppatori/" />
+    <meta property="og:image" content="https://faro-radar.github.io/faro/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 3rem 1.5rem; font-family: sans-serif; color: #0a2840">
+        FARO è un radar privato per scadenze, garanzie, contratti e abbonamenti. Questa pagina esegue il motore Rust in
+        WebAssembly e richiede JavaScript. Il codice è su
+        <a style="color: #08669f" href="https://github.com/faro-radar/faro">github.com/faro-radar/faro</a>.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

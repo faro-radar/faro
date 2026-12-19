@@ -1,5 +1,5 @@
 import type { Locator, Page } from '@playwright/test';
-import { expect, plain, test } from './fixtures';
+import { expect, plain, test, DEVELOPERS } from './fixtures';
 
 /** Drags a card horizontally in small steps, as a finger or a mouse would. */
 async function swipe(page: Page, card: Locator, distance: number) {
@@ -21,19 +21,14 @@ test.describe('Hero e telefono', () => {
 
   test('carica il motore Rust in WebAssembly e lo dichiara', async ({ page }) => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Illumina\s+ciò che conta,\s+prima che scada\./);
-    await expect(page.getByText(/12 esempi valutati ora, 12 dicembre 2026, da faro-core \d+\.\d+\.\d+ nel tuo browser/)).toBeVisible();
+    await expect(page.getByText('12 esempi veri, calcolati ora nel tuo browser (12 dicembre 2026). Trascina una scheda.')).toBeVisible();
     const module = await page.evaluate(() => performance.getEntriesByType('resource').find((entry) => entry.name.endsWith('.wasm'))?.name);
     expect(module).toContain('/faro/assets/');
   });
 
-  test('il badge porta ai test e dice solo quello che dice il report', async ({ page, request }) => {
-    const report = await (await request.get('./verified-test-report.json')).json();
-    const badge = page.getByTestId('verified-badge');
-    await expect(badge).toContainText('100% Rust Core • 120fps Impeller • Zero Cloud');
-    const verified = report.stage === 'final' && report.status === 'passed';
-    await expect(badge).toContainText(verified ? 'All Tests Verified' : /Verifica in corso|Test non superati/);
-    await badge.click();
-    await expect(page.locator('#test')).toBeInViewport();
+  test('la promessa in alto è in parole semplici', async ({ page }) => {
+    await expect(page.getByTestId('promise-badge')).toHaveText('Gratis · Senza account · Funziona anche offline');
+    await expect(page.getByTestId('verified-badge')).toHaveCount(0);
   });
 
   test('il radar mostra le scadenze calcolate dal motore', async ({ page }) => {
@@ -102,4 +97,15 @@ test('il Radar del telefono apre con la prossima scadenza, senza nuvole di punti
   await expect(next).toBeVisible();
   await expect(next).toHaveAccessibleName(/Prossima scadenza.*Prova Adobe Creative Cloud.*Vedi cosa fare/);
   await expect(page.getByRole('button', { name: /Mostra sul telefono/ })).toHaveCount(0);
+});
+
+test('il badge tecnico, nella pagina per sviluppatori, dice solo quello che dice il report', async ({ page, request, open }) => {
+  await open(DEVELOPERS);
+  const report = await (await request.get('./verified-test-report.json')).json();
+  const badge = page.getByTestId('verified-badge');
+  await expect(badge).toContainText('100% Rust Core • 120fps Impeller • Zero Cloud');
+  const verified = report.stage === 'final' && report.status === 'passed';
+  await expect(badge).toContainText(verified ? 'All Tests Verified' : /Verifica in corso|Test non superati/);
+  await badge.click();
+  await expect(page.locator('#test')).toBeInViewport();
 });

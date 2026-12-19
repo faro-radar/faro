@@ -8,7 +8,11 @@ export const TODAY = '2026-12-12';
  * error or request to another origin. `performance.now()` stays real, so the
  * latency assertions measure something.
  */
-export const test = base.extend<{ problems: string[]; open: () => Promise<void> }>({
+/** The page for everyone and the page for developers. */
+export const HOME = './';
+export const DEVELOPERS = './sviluppatori/';
+
+export const test = base.extend<{ problems: string[]; open: (path?: string) => Promise<void> }>({
   problems: [
     async ({ page, baseURL }, use) => {
       const problems: string[] = [];
@@ -44,10 +48,10 @@ export const test = base.extend<{ problems: string[]; open: () => Promise<void> 
     { auto: true },
   ],
   open: async ({ page }, use) => {
-    await use(async () => {
-      await page.goto('./');
-      await expect(page.getByTestId('hero-phone')).toBeVisible();
-      await expect(page.getByTestId('report-banner')).toBeAttached();
+    await use(async (path = HOME) => {
+      await page.goto(path);
+      if (path === HOME) await expect(page.getByTestId('hero-phone')).toBeVisible();
+      else await expect(page.getByTestId('report-banner')).toBeAttached();
     });
   },
 });

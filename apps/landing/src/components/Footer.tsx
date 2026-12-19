@@ -1,13 +1,7 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { useEngine } from '../lib/engine';
-import { MANIFESTO_URL, ORG, ORG_URL, REPO_URL, SECURITY_URL } from '../lib/links';
-
-const PRINCIPLES = [
-  { title: 'I tuoi dati restano tuoi', text: 'Database sul telefono, nessun account, nessuna telemetria. Se spariamo domani, la tua app funziona uguale.' },
-  { title: 'Niente abbonamento per ricordarti degli abbonamenti', text: 'FARO non ti farà mai pagare ogni mese per avvisarti che stai pagando ogni mese.' },
-  { title: 'Uscire deve essere facile come entrare', text: 'Esporti il tuo archivio quando vuoi, in un formato documentato. Con la tua passphrase, non con il nostro permesso.' },
-  { title: 'Ti diciamo quando agire, non quando allarmarti', text: 'Un avviso quando la finestra si apre, uno a metà, uno il giorno prima. Poi silenzio.' },
-];
+import type { Page } from '../App';
+import { DEVELOPERS_URL, HOME_URL, MANIFESTO_URL, ORG, ORG_URL, REPO_URL, SECURITY_URL } from '../lib/links';
 
 const LINKS = [
   { href: ORG_URL, label: `Organizzazione ${ORG}` },
@@ -16,25 +10,25 @@ const LINKS = [
   { href: MANIFESTO_URL, label: 'Manifesto Anti-Subscription' },
 ];
 
-export function Footer() {
+export function Footer({ page }: { page: Page }) {
   const state = useEngine();
   return (
     <footer className="pt-24 pb-12 md:pt-32">
       <div className="shell">
-        <div className="grid gap-12 lg:grid-cols-[5fr_7fr]" id="manifesto">
-          <h2 className="display text-[clamp(2rem,4.6vw,3.2rem)]">
-            Manifesto <span className="whitespace-nowrap">Anti-Subscription</span>
-          </h2>
-          <ol className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
-            {PRINCIPLES.map((principle) => (
-              <li key={principle.title} className="border-t border-hairline pt-5">
-                <h3 className="text-[16px] leading-snug font-extrabold tracking-tight text-balance">{principle.title}</h3>
-                <p className="mt-2 text-[14.5px] leading-relaxed text-ink-2">{principle.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <div className="mt-24 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-hairline pt-7">
+        <a
+          href={page === 'home' ? DEVELOPERS_URL : HOME_URL}
+          className="card flex flex-wrap items-center justify-between gap-4 p-6 md:p-8"
+          data-testid="other-page"
+        >
+          <span>
+            <span className="eyebrow block">{page === 'home' ? 'Per sviluppatori' : 'Per tutti'}</span>
+            <span className="mt-2 block text-[clamp(1.3rem,3vw,1.8rem)] font-extrabold tracking-tight">
+              {page === 'home' ? 'Come è fatto FARO: motore Rust, test verificati, crittografia' : 'Torna a FARO: cosa fa e come provarlo'}
+            </span>
+          </span>
+          <ArrowRight size={22} aria-hidden="true" className="text-beacon-ink" />
+        </a>
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-x-8 gap-y-4 border-t border-hairline pt-7">
           <span className="text-[14px] font-extrabold tracking-[0.36em] text-beacon-ink">FARO</span>
           <ul className="flex flex-wrap gap-x-6">
             {LINKS.map((link) => (

@@ -20,7 +20,7 @@ export function Backstage() {
   return (
     <section id="quinte" aria-label="Dietro le quinte" className="py-24 md:py-32">
       <div className="shell">
-        <SectionHeading index="03" label="Dietro le quinte" title="Un solo motore, due mondi.">
+        <SectionHeading index="02" label="Dietro le quinte" title="Un solo motore, due mondi.">
           La logica vive in un posto solo, scritta in Rust. Il telefono la usa in forma nativa, questa pagina in WebAssembly. Se una
           regola cambia, cambia per entrambi.
         </SectionHeading>

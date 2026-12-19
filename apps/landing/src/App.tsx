@@ -5,12 +5,19 @@ import { Hero } from './components/hero/Hero';
 import { Nav } from './components/Nav';
 import { Playground } from './components/playground/Playground';
 import { Problem } from './components/problem/Problem';
+import { AppTour } from './components/home/AppTour';
+import { Faq } from './components/home/Faq';
+import { Privacy } from './components/home/Privacy';
+import { DevelopersIntro } from './components/tests/DevelopersIntro';
 import { VerifiedTestsDashboard } from './components/tests/VerifiedTestsDashboard';
 import { EngineProvider } from './lib/engine';
 import { ReportProvider } from './lib/report';
 import { ThemeProvider } from './lib/theme';
 
-export function App() {
+export type Page = 'home' | 'developers';
+
+/** `home`: the product, for everyone. `developers`: how it is made, tests included. */
+export function App({ page }: { page: Page }) {
   return (
     <MotionConfig reducedMotion="user">
       <ThemeProvider>
@@ -22,15 +29,27 @@ export function App() {
             >
               Vai al contenuto
             </a>
-            <Nav />
+            <Nav page={page} />
             <main id="contenuto">
-              <Hero />
-              <Problem />
-              <Playground />
-              <Backstage />
-              <VerifiedTestsDashboard />
+              {page === 'home' ? (
+                <>
+                  <Hero />
+                  <Problem />
+                  <Playground />
+                  <AppTour />
+                  <Privacy />
+                  <Faq />
+                </>
+              ) : (
+                <>
+                  <DevelopersIntro />
+                  <Playground variant="developers" />
+                  <Backstage />
+                  <VerifiedTestsDashboard />
+                </>
+              )}
             </main>
-            <Footer />
+            <Footer page={page} />
           </ReportProvider>
         </EngineProvider>
       </ThemeProvider>

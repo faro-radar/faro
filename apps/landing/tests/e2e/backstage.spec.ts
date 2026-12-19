@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
-import { expect, test } from './fixtures';
+import { expect, test, DEVELOPERS } from './fixtures';
 
 const repo = (path: string) => readFileSync(new URL(`../../../../${path}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
 
 test.describe('Dietro le quinte', () => {
-  test.beforeEach(async ({ open }) => open());
+  test.beforeEach(async ({ open }) => open(DEVELOPERS));
 
   test('ogni blocco dell’architettura mostra le versioni dei lockfile', async ({ page }) => {
     const cargo = repo('Cargo.lock');

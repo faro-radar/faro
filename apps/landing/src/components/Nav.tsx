@@ -2,17 +2,28 @@ import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
 import { useRef, useState, type MouseEvent } from 'react';
 import { useLiquidGlass } from '../lib/liquidGlass';
-import { REPO_URL } from '../lib/links';
+import type { Page } from '../App';
+import { HOME_URL, REPO_URL } from '../lib/links';
 import { useTheme } from '../lib/theme';
 
-const LINKS = [
-  { href: '#problema', label: 'Il problema' },
-  { href: '#playground', label: 'Playground' },
-  { href: '#quinte', label: 'Dietro le quinte' },
-  { href: '#test', label: 'Test' },
-];
+const LINKS: Record<Page, { href: string; label: string }[]> = {
+  home: [
+    { href: '#problema', label: 'Il problema' },
+    { href: '#come-funziona', label: 'Come funziona' },
+    { href: '#app', label: 'L’app' },
+    { href: '#privacy', label: 'Privacy' },
+    { href: '#domande', label: 'Domande' },
+  ],
+  developers: [
+    { href: '#motore', label: 'Il motore' },
+    { href: '#quinte', label: 'Dietro le quinte' },
+    { href: '#test', label: 'Test' },
+    { href: HOME_URL, label: 'Torna a FARO' },
+  ],
+};
 
-export function Nav() {
+export function Nav({ page }: { page: Page }) {
+  const links = LINKS[page];
   const { theme, toggle } = useTheme();
   const { scrollY } = useScroll();
   const [solid, setSolid] = useState(false);
@@ -46,11 +57,11 @@ export function Nav() {
         aria-label="Principale"
         className={`card pointer-events-auto mx-auto flex h-14 max-w-[1180px] items-center gap-6 rounded-full! pr-2 pl-6 transition-shadow ${solid || open ? '' : 'shadow-none!'}`}
       >
-        <a href="#top" className="flex min-h-11 items-center text-[14px] font-extrabold tracking-[0.36em] text-beacon-ink">
+        <a href={page === 'home' ? '#top' : HOME_URL} className="flex min-h-11 items-center text-[14px] font-extrabold tracking-[0.36em] text-beacon-ink">
           FARO
         </a>
         <ul className="ml-auto hidden items-center gap-1 md:flex">
-          {LINKS.map((link) => (
+          {links.map((link) => (
             <li key={link.href}>
               <a href={link.href} className="flex min-h-11 items-center rounded-full px-3.5 text-[13.5px] font-semibold text-ink-2 transition-colors hover:text-ink">
                 {link.label}
@@ -97,7 +108,7 @@ export function Nav() {
             transition={{ duration: 0.2 }}
             className="card pointer-events-auto mx-auto mt-2 max-w-[1180px] overflow-hidden px-6 md:hidden"
           >
-            {[...LINKS, { href: REPO_URL, label: 'Codice su GitHub' }].map((link) => (
+            {[...links, { href: REPO_URL, label: 'Codice su GitHub' }].map((link) => (
               <li key={link.href} className="border-t border-hairline">
                 <a href={link.href} onClick={(event) => follow(event, link.href)} className="flex min-h-12 items-center text-[15px] font-semibold">
                   {link.label}

@@ -7,6 +7,6 @@ const root = document.getElementById('root');
 if (!root) throw new Error('#root non trovato');
 createRoot(root).render(
   <StrictMode>
-    <App />
+    <App page={document.documentElement.dataset['page'] === 'developers' ? 'developers' : 'home'} />
   </StrictMode>,
 );

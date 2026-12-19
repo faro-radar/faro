@@ -19,6 +19,8 @@ export default defineConfig({
   },
   server: { fs: { allow: [path('../..')] } },
   build: {
+    // Two pages: the product (/faro/) and how it is made (/faro/sviluppatori/).
+    rollupOptions: { input: { home: 'index.html', developers: 'sviluppatori/index.html' } },
     target: 'es2022',
     sourcemap: false,
     // Keep the .wasm a real file: streamed, cacheable and measurable.

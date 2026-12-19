@@ -1,5 +1,5 @@
 import type { ReportSuite, VerifiedReport } from '../../src/lib/report';
-import { expect, plain, test } from './fixtures';
+import { expect, plain, test, DEVELOPERS } from './fixtures';
 
 /**
  * These tests never expect a given number: they read the JSON the page reads
@@ -12,7 +12,7 @@ async function load(request: { get: (url: string) => Promise<{ json: () => Promi
 const number = (value: number) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 
 test.describe('Dashboard dei test verificati', () => {
-  test.beforeEach(async ({ open }) => open());
+  test.beforeEach(async ({ open }) => open(DEVELOPERS));
 
   test('il banner riporta totali, commit e ambiente del report', async ({ page, request }) => {
     const report = await load(request);
@@ -100,7 +100,7 @@ test('un report con totali che non tornano viene rifiutato', async ({ page, requ
   const report = await load(request);
   report.totals.passed += 1;
   await page.route('**/verified-test-report.json', (route) => route.fulfill({ json: report }));
-  await page.goto('./#test');
+  await page.goto(`${DEVELOPERS}#test`);
   await expect(page.getByText(/Il report non è leggibile/)).toBeVisible();
   await expect(page.getByTestId('report-banner')).toHaveCount(0);
   expect(problems).toEqual([]);
@@ -119,14 +119,14 @@ test('un test fallito appare come fallito', async ({ page, request }) => {
   report.totals.failed += 1;
   Object.assign(report, { status: 'failed', stage: 'final' });
   await page.route('**/verified-test-report.json', (route) => route.fulfill({ json: report }));
-  await page.goto('./');
+  await page.goto(DEVELOPERS);
   await expect(page.getByTestId('report-banner')).toContainText('CHECKS FAILED');
   await expect(page.getByTestId('verified-badge')).toContainText('Test non superati');
   await expect(page.getByTestId('test-row').filter({ hasText: 'prova di trasparenza' })).toHaveAttribute('data-status', 'failed');
 });
 
 test('@final la dashboard pubblicata è verde e completa', async ({ page, request, open }) => {
-  await open();
+  await open(DEVELOPERS);
   const report = await load(request);
   expect(report.stage).toBe('final');
   expect(report.totals.failed).toBe(0);

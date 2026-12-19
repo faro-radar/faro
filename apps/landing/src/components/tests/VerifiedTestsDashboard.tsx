@@ -173,7 +173,7 @@ export function VerifiedTestsDashboard() {
   return (
     <section id="test" aria-label="Test tutti affermati" className="border-y border-hairline bg-raised/35 py-24 md:py-32">
       <div className="shell">
-        <SectionHeading index="04" label="Test tutti affermati" title="Non fidarti. Controlla.">
+        <SectionHeading index="03" label="Test tutti affermati" title="Non fidarti. Controlla.">
           Questi numeri non li ha scritti nessuno: escono da{' '}
           <a href={`${REPO_URL}/blob/main/scripts/run-all-verifications.mjs`} className="num text-[0.9em] font-semibold text-ink underline decoration-beacon/60 underline-offset-4">
             run-all-verifications.mjs

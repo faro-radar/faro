@@ -187,7 +187,7 @@ export function Phone({ engine, vault, focus }: Props) {
                 ))}
               </div>
               <a
-                href="#playground"
+                href="#come-funziona"
                 aria-label="Aggiungi una scadenza nel playground"
                 className="grid size-12 shrink-0 place-items-center rounded-full gel text-on-beacon shadow-[0_8px_22px_-4px_color-mix(in_srgb,var(--beacon)_60%,transparent)]"
               >

@@ -357,6 +357,11 @@
     border-radius: inherit;
     pointer-events: none;
   }
+  /* Images drawn for one theme only (screenshots of the app). */
+  [data-theme='dark'] .theme-light-only,
+  [data-theme='light'] .theme-dark-only {
+    display: none;
+  }
   .liquid-glass-capture body::before {
     display: none;
   }
