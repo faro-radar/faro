@@ -84,6 +84,8 @@ test.describe('Dashboard dei test verificati', () => {
   });
 
   test('mostra ogni test del report, non una selezione', async ({ page, request }) => {
+    // Hundreds of clicks on "Mostra altri": slow on a CI runner without a GPU.
+    test.slow();
     const report = await load(request);
     const explorer = page.getByTestId('test-explorer');
     await explorer.scrollIntoViewIfNeeded();
