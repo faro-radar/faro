@@ -1,0 +1,2438 @@
+{
+  "schemaVersion": 1,
+  "stage": "final",
+  "status": "passed",
+  "generatedAt": "2026-12-19T01:27:29.850Z",
+  "durationMs": 485730,
+  "commit": {
+    "sha": "75a0ce96bfb9ee725b46dd7065aa55952a829109",
+    "shortSha": "75a0ce9",
+    "branch": "feat/faro-v1",
+    "dirty": false
+  },
+  "environment": {
+    "runner": "local",
+    "runUrl": null,
+    "os": "Windows_NT 10.0.26300 (x64)",
+    "cpu": "AMD Ryzen 5 5600X 6-Core Processor",
+    "node": "v23.2.0",
+    "rustc": "1.99.1 (58cf8f9c3 2026-10-13)",
+    "flutter": "3.50.3 (Dart 3.14.3)",
+    "playwright": "1.66.0"
+  },
+  "totals": {
+    "tests": 304,
+    "passed": 304,
+    "failed": 0,
+    "skipped": 0,
+    "checks": 13,
+    "checksPassed": 13
+  },
+  "suites": [
+    {
+      "id": "rust-core",
+      "title": "Rust Core: unit e property test",
+      "workflow": "rust-core.yml",
+      "status": "passed",
+      "durationMs": 11391,
+      "totals": {
+        "tests": 97,
+        "passed": 97,
+        "failed": 0,
+        "skipped": 0
+      },
+      "checks": [
+        {
+          "name": "Formattazione",
+          "command": "cargo fmt --all --check",
+          "status": "passed",
+          "durationMs": 357,
+          "detail": "Nessuna differenza"
+        },
+        {
+          "name": "Lint severo",
+          "command": "cargo clippy --workspace --all-targets -- -D warnings",
+          "status": "passed",
+          "durationMs": 591,
+          "detail": "Zero avvisi"
+        },
+        {
+          "name": "Suite completa",
+          "command": "cargo test --workspace",
+          "status": "passed",
+          "durationMs": 8078,
+          "detail": "97 test, ogni proprietà provata su 256 casi generati"
+        },
+        {
+          "name": "Durate per singolo test",
+          "command": "cargo nextest run --workspace",
+          "status": "passed",
+          "durationMs": 2362,
+          "detail": "97 test, lo stesso numero di cargo test"
+        }
+      ],
+      "tests": [
+        {
+          "name": "domain::dates::tests::italian_formatting",
+          "group": "faro-core",
+          "category": "Dominio e date",
+          "status": "passed",
+          "durationMs": 10
+        },
+        {
+          "name": "crypto::vault_backup::tests::rejects_weak_passphrase_and_hostile_parameters",
+          "group": "faro-core",
+          "category": "Crittografia",
+          "status": "passed",
+          "durationMs": 14
+        },
+        {
+          "name": "crypto::vault_backup::tests::every_export_uses_fresh_salt_and_nonce",
+          "group": "faro-core",
+          "category": "Crittografia",
+          "status": "passed",
+          "durationMs": 28
+        },
+        {
+          "name": "domain::dates::tests::month_math_clamps_to_end_of_month",
+          "group": "faro-core",
+          "category": "Dominio e date",
+          "status": "passed",
+          "durationMs": 33
+        },
+        {
+          "name": "domain::dates::tests::saturates_instead_of_panicking",
+          "group": "faro-core",
+          "category": "Dominio e date",
+          "status": "passed",
+          "durationMs": 39
+        },
+        {
+          "name": "crypto::vault_backup::tests::tampering_any_field_is_detected",
+          "group": "faro-core",
+          "category": "Crittografia",
+          "status": "passed",
+          "durationMs": 46
+        },
+        {
+          "name": "domain::dates::tests::recurrence_steps_from_anchor_without_drift",
+          "group": "faro-core",
+          "category": "Dominio e date",
+          "status": "passed",
+          "durationMs": 51
+        },
+        {
+          "name": "crypto::vault_backup::tests::wrong_passphrase_fails_authentication",
+          "group": "faro-core",
+          "category": "Crittografia",
+          "status": "passed",
+          "durationMs": 58
+        },
+        {
+          "name": "domain::dates::tests::iso_roundtrip_and_errors",
+          "group": "faro-core",
+          "category": "Dominio e date",
+          "status": "passed",
+          "durationMs": 64
+        },
+        {
+          "name": "crypto::vault_backup::tests::backup_export_import_plain_and_encrypted",
+          "group": "faro-core",
+          "category": "Crittografia",
+          "status": "passed",
+          "durationMs": 65
+        },
+        {
+          "name": "crypto::vault_backup::tests::roundtrip_with_recommended_parameters",
+          "group": "faro-core",
+          "category": "Crittografia",
+          "status": "passed",
+          "durationMs": 68
+        },
+        {
+          "name": "crypto::vault_backup::tests::unknown_formats_are_rejected",
+          "group": "faro-core",
+          "category": "Crittografia",
+          "status": "passed",
+          "durationMs": 69
+        },
+        {
+          "name": "domain::money::tests::italian_money_formatting",
+          "group": "faro-core",
+          "category": "Dominio e date",
+          "status": "passed",
+          "durationMs": 62
+        },
+        {
+          "name": "domain::money::tests::scaling_and_percentages",
+          "group": "faro-core",
+          "category": "Dominio e date",
+          "status": "passed",
+          "durationMs": 63
+        },
+        {
+          "name": "domain::types::tests::draft_validation_rejects_inconsistent_data",
+          "group": "faro-core",
+          "category": "Dominio e date",
+          "status": "passed",
+          "durationMs": 52
+        },
+        {
+          "name": "domain::types::tests::enum_codes_roundtrip",
+          "group": "faro-core",
+          "category": "Dominio e date",
+          "status": "passed",
+          "durationMs": 52
+        },
+        {
+          "name": "domain::types::tests::periods_per_year_is_exact",
+          "group": "faro-core",
+          "category": "Dominio e date",
+          "status": "passed",
+          "durationMs": 50
+        },
+        {
+          "name": "domain::types::tests::preferences_merge_and_validate",
+          "group": "faro-core",
+          "category": "Dominio e date",
+          "status": "passed",
+          "durationMs": 48
+        },
+        {
+          "name": "engine::action_kit::tests::cancellation_is_complete_and_deterministic",
+          "group": "faro-core",
+          "category": "Action Kit",
+          "status": "passed",
+          "durationMs": 46
+        },
+        {
+          "name": "engine::action_kit::tests::kind_codes_roundtrip",
+          "group": "faro-core",
+          "category": "Action Kit",
+          "status": "passed",
+          "durationMs": 43
+        },
+        {
+          "name": "engine::action_kit::tests::missing_personal_data_is_marked_not_invented",
+          "group": "faro-core",
+          "category": "Action Kit",
+          "status": "passed",
+          "durationMs": 42
+        },
+        {
+          "name": "engine::action_kit::tests::motor_insurance_quote_mentions_no_tacit_renewal",
+          "group": "faro-core",
+          "category": "Action Kit",
+          "status": "passed",
+          "durationMs": 45
+        },
+        {
+          "name": "engine::action_kit::tests::warranty_and_withdrawal_letters",
+          "group": "faro-core",
+          "category": "Action Kit",
+          "status": "passed",
+          "durationMs": 45
+        },
+        {
+          "name": "engine::action_window::tests::a_trial_starts_when_it_was_activated",
+          "group": "faro-core",
+          "category": "Finestre d’azione",
+          "status": "passed",
+          "durationMs": 47
+        },
+        {
+          "name": "engine::action_window::tests::buckets_group_the_list",
+          "group": "faro-core",
+          "category": "Finestre d’azione",
+          "status": "passed",
+          "durationMs": 48
+        },
+        {
+          "name": "engine::action_window::tests::dual_zone_ratios_for_monthly_cycle",
+          "group": "faro-core",
+          "category": "Finestre d’azione",
+          "status": "passed",
+          "durationMs": 47
+        },
+        {
+          "name": "engine::action_window::tests::leap_years_are_handled",
+          "group": "faro-core",
+          "category": "Finestre d’azione",
+          "status": "passed",
+          "durationMs": 47
+        },
+        {
+          "name": "engine::action_window::tests::open_return_window_becomes_the_focus",
+          "group": "faro-core",
+          "category": "Finestre d’azione",
+          "status": "passed",
+          "durationMs": 47
+        },
+        {
+          "name": "engine::action_window::tests::promo_cliff_risk_and_headline",
+          "group": "faro-core",
+          "category": "Finestre d’azione",
+          "status": "passed",
+          "durationMs": 46
+        },
+        {
+          "name": "engine::action_window::tests::promo_headline_reads_naturally_on_the_last_day",
+          "group": "faro-core",
+          "category": "Finestre d’azione",
+          "status": "passed",
+          "durationMs": 46
+        },
+        {
+          "name": "engine::action_window::tests::radar_layout_is_bounded_and_packed",
+          "group": "faro-core",
+          "category": "Finestre d’azione",
+          "status": "passed",
+          "durationMs": 46
+        },
+        {
+          "name": "engine::action_window::tests::renewal_skips_missed_cycles",
+          "group": "faro-core",
+          "category": "Finestre d’azione",
+          "status": "passed",
+          "durationMs": 45
+        },
+        {
+          "name": "engine::action_window::tests::snooze_defers_but_never_hides_expiry",
+          "group": "faro-core",
+          "category": "Finestre d’azione",
+          "status": "passed",
+          "durationMs": 45
+        },
+        {
+          "name": "engine::action_window::tests::statuses_follow_the_window",
+          "group": "faro-core",
+          "category": "Finestre d’azione",
+          "status": "passed",
+          "durationMs": 45
+        },
+        {
+          "name": "engine::action_window::tests::summary_headlines",
+          "group": "faro-core",
+          "category": "Finestre d’azione",
+          "status": "passed",
+          "durationMs": 46
+        },
+        {
+          "name": "engine::action_window::tests::timeline_starts_today_when_the_deadline_is_cycles_away",
+          "group": "faro-core",
+          "category": "Finestre d’azione",
+          "status": "passed",
+          "durationMs": 46
+        },
+        {
+          "name": "engine::cost_projection::tests::annual_payments_create_heavy_months",
+          "group": "faro-core",
+          "category": "Proiezione 12 mesi",
+          "status": "passed",
+          "durationMs": 47
+        },
+        {
+          "name": "engine::cost_projection::tests::biennial_and_custom_intervals",
+          "group": "faro-core",
+          "category": "Proiezione 12 mesi",
+          "status": "passed",
+          "durationMs": 46
+        },
+        {
+          "name": "engine::cost_projection::tests::monthly_items_pay_every_month",
+          "group": "faro-core",
+          "category": "Proiezione 12 mesi",
+          "status": "passed",
+          "durationMs": 47
+        },
+        {
+          "name": "engine::cost_projection::tests::promo_cliff_switches_price_at_due_date",
+          "group": "faro-core",
+          "category": "Proiezione 12 mesi",
+          "status": "passed",
+          "durationMs": 46
+        },
+        {
+          "name": "engine::cost_projection::tests::purchases_and_resolved_items_are_excluded",
+          "group": "faro-core",
+          "category": "Proiezione 12 mesi",
+          "status": "passed",
+          "durationMs": 46
+        },
+        {
+          "name": "engine::insights::tests::savings_suggestions_by_situation",
+          "group": "faro-core",
+          "category": "Motore",
+          "status": "passed",
+          "durationMs": 46
+        },
+        {
+          "name": "engine::insights::tests::timeline_appends_the_live_cycle",
+          "group": "faro-core",
+          "category": "Motore",
+          "status": "passed",
+          "durationMs": 46
+        },
+        {
+          "name": "engine::insights::tests::timeline_shows_year_over_year_delta",
+          "group": "faro-core",
+          "category": "Motore",
+          "status": "passed",
+          "durationMs": 46
+        },
+        {
+          "name": "engine::nlp_parser::tests::amount_formats",
+          "group": "faro-core",
+          "category": "Parser linguaggio naturale",
+          "status": "passed",
+          "durationMs": 46
+        },
+        {
+          "name": "engine::nlp_parser::tests::empty_and_noise_inputs_are_safe",
+          "group": "faro-core",
+          "category": "Parser linguaggio naturale",
+          "status": "passed",
+          "durationMs": 46
+        },
+        {
+          "name": "engine::nlp_parser::tests::english_sentences",
+          "group": "faro-core",
+          "category": "Parser linguaggio naturale",
+          "status": "passed",
+          "durationMs": 44
+        },
+        {
+          "name": "engine::nlp_parser::tests::fiber_promo_cliff_sentence",
+          "group": "faro-core",
+          "category": "Parser linguaggio naturale",
+          "status": "passed",
+          "durationMs": 45
+        },
+        {
+          "name": "engine::nlp_parser::tests::free_trial_then_paid",
+          "group": "faro-core",
+          "category": "Parser linguaggio naturale",
+          "status": "passed",
+          "durationMs": 45
+        },
+        {
+          "name": "engine::nlp_parser::tests::headphones_purchase_with_warranty_and_return",
+          "group": "faro-core",
+          "category": "Parser linguaggio naturale",
+          "status": "passed",
+          "durationMs": 47
+        },
+        {
+          "name": "engine::nlp_parser::tests::leap_day_occurrences",
+          "group": "faro-core",
+          "category": "Parser linguaggio naturale",
+          "status": "passed",
+          "durationMs": 46
+        },
+        {
+          "name": "engine::nlp_parser::tests::notice_value_first_and_month_year",
+          "group": "faro-core",
+          "category": "Parser linguaggio naturale",
+          "status": "passed",
+          "durationMs": 47
+        },
+        {
+          "name": "engine::nlp_parser::tests::numeric_dates",
+          "group": "faro-core",
+          "category": "Parser linguaggio naturale",
+          "status": "passed",
+          "durationMs": 47
+        },
+        {
+          "name": "engine::nlp_parser::tests::passport_infers_six_month_rule_and_travel_pack",
+          "group": "faro-core",
+          "category": "Parser linguaggio naturale",
+          "status": "passed",
+          "durationMs": 47
+        },
+        {
+          "name": "engine::nlp_parser::tests::purchase_date_resolves_to_the_past",
+          "group": "faro-core",
+          "category": "Parser linguaggio naturale",
+          "status": "passed",
+          "durationMs": 47
+        },
+        {
+          "name": "engine::nlp_parser::tests::relative_and_anchored_dates",
+          "group": "faro-core",
+          "category": "Parser linguaggio naturale",
+          "status": "passed",
+          "durationMs": 47
+        },
+        {
+          "name": "engine::nlp_parser::tests::spans_use_utf16_offsets",
+          "group": "faro-core",
+          "category": "Parser linguaggio naturale",
+          "status": "passed",
+          "durationMs": 48
+        },
+        {
+          "name": "engine::notifications::tests::quiet_hours_shift_and_past_steps_are_skipped",
+          "group": "faro-core",
+          "category": "Motore",
+          "status": "passed",
+          "durationMs": 47
+        },
+        {
+          "name": "engine::notifications::tests::three_steps_for_a_wide_window",
+          "group": "faro-core",
+          "category": "Motore",
+          "status": "passed",
+          "durationMs": 47
+        },
+        {
+          "name": "engine::search::tests::ranks_title_over_tags_and_matches_codes",
+          "group": "faro-core",
+          "category": "Motore",
+          "status": "passed",
+          "durationMs": 47
+        },
+        {
+          "name": "engine::templates::tests::catalogue_is_large_unique_and_valid",
+          "group": "faro-core",
+          "category": "Blueprint",
+          "status": "passed",
+          "durationMs": 47
+        },
+        {
+          "name": "engine::templates::tests::purchase_blueprints_compute_dates",
+          "group": "faro-core",
+          "category": "Blueprint",
+          "status": "passed",
+          "durationMs": 47
+        },
+        {
+          "name": "engine::templates::tests::search_is_accent_insensitive",
+          "group": "faro-core",
+          "category": "Blueprint",
+          "status": "passed",
+          "durationMs": 47
+        },
+        {
+          "name": "imaging::pdf_preview::tests::broken_files_are_errors_not_panics",
+          "group": "faro-core",
+          "category": "Documenti PDF",
+          "status": "passed",
+          "durationMs": 46
+        },
+        {
+          "name": "imaging::receipt_enhancer::tests::box_blur_preserves_constant_images",
+          "group": "faro-core",
+          "category": "Scontrini",
+          "status": "passed",
+          "durationMs": 47
+        },
+        {
+          "name": "imaging::receipt_enhancer::tests::rejects_garbage_and_tiny_images",
+          "group": "faro-core",
+          "category": "Scontrini",
+          "status": "passed",
+          "durationMs": 57
+        },
+        {
+          "name": "storage::repository::tests::attachments_cascade_with_items",
+          "group": "faro-core",
+          "category": "Database SQLite",
+          "status": "passed",
+          "durationMs": 61
+        },
+        {
+          "name": "storage::repository::tests::constraints_and_foreign_keys_are_enforced",
+          "group": "faro-core",
+          "category": "Database SQLite",
+          "status": "passed",
+          "durationMs": 62
+        },
+        {
+          "name": "storage::repository::tests::demo_seed_backup_and_restore",
+          "group": "faro-core",
+          "category": "Database SQLite",
+          "status": "passed",
+          "durationMs": 73
+        },
+        {
+          "name": "storage::repository::tests::failed_import_rolls_back",
+          "group": "faro-core",
+          "category": "Database SQLite",
+          "status": "passed",
+          "durationMs": 71
+        },
+        {
+          "name": "storage::repository::tests::item_crud_roundtrip",
+          "group": "faro-core",
+          "category": "Database SQLite",
+          "status": "passed",
+          "durationMs": 68
+        },
+        {
+          "name": "storage::repository::tests::preferences_are_typed_and_validated",
+          "group": "faro-core",
+          "category": "Database SQLite",
+          "status": "passed",
+          "durationMs": 69
+        },
+        {
+          "name": "storage::repository::tests::promo_renewal_switches_to_post_promo_price",
+          "group": "faro-core",
+          "category": "Database SQLite",
+          "status": "passed",
+          "durationMs": 63
+        },
+        {
+          "name": "storage::repository::tests::renewal_archives_cycle_and_advances_due",
+          "group": "faro-core",
+          "category": "Database SQLite",
+          "status": "passed",
+          "durationMs": 47
+        },
+        {
+          "name": "storage::repository::tests::resolve_records_saving_and_snooze_is_clamped",
+          "group": "faro-core",
+          "category": "Database SQLite",
+          "status": "passed",
+          "durationMs": 44
+        },
+        {
+          "name": "storage::seed::tests::demo_stays_alive_on_any_day",
+          "group": "faro-core",
+          "category": "Database SQLite",
+          "status": "passed",
+          "durationMs": 33
+        },
+        {
+          "name": "storage::seed::tests::twelve_valid_items_with_a_rich_status_mix",
+          "group": "faro-core",
+          "category": "Database SQLite",
+          "status": "passed",
+          "durationMs": 37
+        },
+        {
+          "name": "storage::repository::tests::schema_and_pragmas",
+          "group": "faro-core",
+          "category": "Database SQLite",
+          "status": "passed",
+          "durationMs": 57
+        },
+        {
+          "name": "imaging::pdf_preview::tests::renders_each_page_on_white_paper",
+          "group": "faro-core",
+          "category": "Documenti PDF",
+          "status": "passed",
+          "durationMs": 184
+        },
+        {
+          "name": "imaging::receipt_enhancer::tests::enhancement_boosts_contrast_and_flattens_light",
+          "group": "faro-core",
+          "category": "Scontrini",
+          "status": "passed",
+          "durationMs": 264
+        },
+        {
+          "name": "imaging::receipt_enhancer::tests::large_photos_are_downscaled_and_jpeg_works",
+          "group": "faro-core",
+          "category": "Scontrini",
+          "status": "passed",
+          "durationMs": 357
+        },
+        {
+          "name": "imaging::pdf_preview::tests::scales_to_the_requested_size_within_limits",
+          "group": "faro-core",
+          "category": "Documenti PDF",
+          "status": "passed",
+          "durationMs": 1218
+        },
+        {
+          "name": "horizon_invariants",
+          "group": "faro-core::properties",
+          "category": "Property test",
+          "status": "passed",
+          "durationMs": 55
+        },
+        {
+          "name": "explicit_notice_roundtrips",
+          "group": "faro-core::properties",
+          "category": "Property test",
+          "status": "passed",
+          "durationMs": 64
+        },
+        {
+          "name": "month_arithmetic_is_consistent",
+          "group": "faro-core::properties",
+          "category": "Property test",
+          "status": "passed",
+          "durationMs": 52
+        },
+        {
+          "name": "italian_and_english_amounts_roundtrip",
+          "group": "faro-core::properties",
+          "category": "Property test",
+          "status": "passed",
+          "durationMs": 82
+        },
+        {
+          "name": "numeric_and_named_dates_roundtrip",
+          "group": "faro-core::properties",
+          "category": "Property test",
+          "status": "passed",
+          "durationMs": 82
+        },
+        {
+          "name": "parser_handles_realistic_noise",
+          "group": "faro-core::properties",
+          "category": "Property test",
+          "status": "passed",
+          "durationMs": 65
+        },
+        {
+          "name": "encryption_roundtrips_any_payload",
+          "group": "faro-core::properties",
+          "category": "Property test",
+          "status": "passed",
+          "durationMs": 155
+        },
+        {
+          "name": "parser_never_panics_and_spans_are_well_formed",
+          "group": "faro-core::properties",
+          "category": "Property test",
+          "status": "passed",
+          "durationMs": 89
+        },
+        {
+          "name": "every_item_is_found_by_its_title",
+          "group": "faro-core::properties",
+          "category": "Property test",
+          "status": "passed",
+          "durationMs": 167
+        },
+        {
+          "name": "projection_totals_add_up",
+          "group": "faro-core::properties",
+          "category": "Property test",
+          "status": "passed",
+          "durationMs": 113
+        },
+        {
+          "name": "natural_language_to_encrypted_backup_and_back",
+          "group": "faro-core::end_to_end",
+          "category": "End-to-end nativo",
+          "status": "passed",
+          "durationMs": 120
+        },
+        {
+          "name": "tests::playground_presets_produce_timelines",
+          "group": "faro-wasm",
+          "category": "WebAssembly",
+          "status": "passed",
+          "durationMs": 28
+        },
+        {
+          "name": "tests::demo_vault_is_complete",
+          "group": "faro-wasm",
+          "category": "WebAssembly",
+          "status": "passed",
+          "durationMs": 28
+        },
+        {
+          "name": "pdf_pages_are_rendered_from_disk",
+          "group": "faro-ffi::bridge_api",
+          "category": "Bridge FFI",
+          "status": "passed",
+          "durationMs": 90
+        },
+        {
+          "name": "bridge_api_end_to_end",
+          "group": "faro-ffi::bridge_api",
+          "category": "Bridge FFI",
+          "status": "passed",
+          "durationMs": 180
+        }
+      ]
+    },
+    {
+      "id": "rust-bench",
+      "title": "Rust: micro-benchmark e peso WebAssembly",
+      "workflow": "rust-core.yml",
+      "status": "passed",
+      "durationMs": 47805,
+      "totals": {
+        "tests": 0,
+        "passed": 0,
+        "failed": 0,
+        "skipped": 0
+      },
+      "checks": [
+        {
+          "name": "Benchmark criterion",
+          "command": "cargo bench -p faro-core --bench engine",
+          "status": "passed",
+          "durationMs": 43413,
+          "detail": "14 misure in build release"
+        },
+        {
+          "name": "Compilazione WebAssembly",
+          "command": "wasm-pack build crates/faro-wasm --target web --release",
+          "status": "passed",
+          "durationMs": 3515,
+          "detail": "168,5 KB compressi con gzip"
+        }
+      ],
+      "tests": [],
+      "benchmarks": [
+        {
+          "id": "nlp_parser/fibra_promo_cliff",
+          "label": "Parser: fibra con Promo Cliff",
+          "meanUs": 5.2186,
+          "lowUs": 5.1843,
+          "highUs": 5.2746,
+          "samples": 384580
+        },
+        {
+          "id": "nlp_parser/passaporto",
+          "label": "Parser: passaporto",
+          "meanUs": 3.0385,
+          "lowUs": 3.0238,
+          "highUs": 3.0599,
+          "samples": 660920
+        },
+        {
+          "id": "nlp_parser/cuffie_garanzia_reso",
+          "label": "Parser: garanzia e reso",
+          "meanUs": 4.9764,
+          "lowUs": 4.9652,
+          "highUs": 4.9883,
+          "samples": 402620
+        },
+        {
+          "id": "nlp_parser/prova_gratuita",
+          "label": "Parser: prova gratuita",
+          "meanUs": 4.8413,
+          "lowUs": 4.8301,
+          "highUs": 4.8533,
+          "samples": 415740
+        },
+        {
+          "id": "action_window/evaluate_one",
+          "label": "Finestra d’azione di una scheda",
+          "meanUs": 0.3704,
+          "lowUs": 0.3695,
+          "highUs": 0.3714,
+          "samples": 5387400
+        },
+        {
+          "id": "action_window/evaluate_sort_summarize_1000",
+          "label": "Valuta, ordina e riassumi 1.000 schede",
+          "meanUs": 348.2618,
+          "lowUs": 347.0448,
+          "highUs": 349.8869,
+          "samples": 6560
+        },
+        {
+          "id": "cost_projection/twelve_months_demo_vault",
+          "label": "Proiezione 12 mesi, vault demo",
+          "meanUs": 5.4792,
+          "lowUs": 5.4615,
+          "highUs": 5.4992,
+          "samples": 365720
+        },
+        {
+          "id": "cost_projection/twelve_months_500_items",
+          "label": "Proiezione 12 mesi, 500 schede",
+          "meanUs": 214.2012,
+          "lowUs": 213.6154,
+          "highUs": 214.8663,
+          "samples": 9840
+        },
+        {
+          "id": "crypto/aes256gcm_seal_4kib",
+          "label": "AES-256-GCM: cifra 4 KiB",
+          "meanUs": 2.7814,
+          "lowUs": 2.7772,
+          "highUs": 2.7864,
+          "samples": 717500
+        },
+        {
+          "id": "crypto/aes256gcm_open_4kib",
+          "label": "AES-256-GCM: decifra 4 KiB",
+          "meanUs": 3.2634,
+          "lowUs": 3.2569,
+          "highUs": 3.2721,
+          "samples": 614180
+        },
+        {
+          "id": "crypto/argon2id_derive_owasp",
+          "label": "Argon2id: deriva la chiave",
+          "meanUs": 13730.2154,
+          "lowUs": 13700.4174,
+          "highUs": 13760.1656,
+          "samples": 220
+        },
+        {
+          "id": "search/full_text_500_items",
+          "label": "Ricerca in 500 schede",
+          "meanUs": 551.8682,
+          "lowUs": 550.1443,
+          "highUs": 553.8045,
+          "samples": 4100
+        },
+        {
+          "id": "imaging/enhance_receipt_720x1280",
+          "label": "Scontrino 720 × 1280: contrasto",
+          "meanUs": 31510.1101,
+          "lowUs": 31456.8556,
+          "highUs": 31563.1265,
+          "samples": 110
+        },
+        {
+          "id": "imaging/render_pdf_page_a4_1600",
+          "label": "PDF A4 a 1600 pixel: una pagina",
+          "meanUs": 3990.1776,
+          "lowUs": 3974.1169,
+          "highUs": 4008.1034,
+          "samples": 770
+        }
+      ],
+      "wasm": {
+        "rawBytes": 416378,
+        "gzipBytes": 172571,
+        "brotliBytes": 138519
+      }
+    },
+    {
+      "id": "flutter",
+      "title": "Flutter: widget, fisica e accessibilità",
+      "workflow": "mobile-flutter.yml",
+      "status": "passed",
+      "durationMs": 34057,
+      "totals": {
+        "tests": 103,
+        "passed": 103,
+        "failed": 0,
+        "skipped": 0
+      },
+      "checks": [
+        {
+          "name": "Libreria nativa per i test",
+          "command": "cargo build -p faro-ffi",
+          "status": "passed",
+          "durationMs": 4602,
+          "detail": "I test Flutter chiamano il vero motore Rust"
+        },
+        {
+          "name": "Dipendenze bloccate",
+          "command": "flutter pub get --enforce-lockfile",
+          "status": "passed",
+          "durationMs": 2594,
+          "detail": "pubspec.lock rispettato"
+        },
+        {
+          "name": "Analisi statica",
+          "command": "flutter analyze",
+          "status": "passed",
+          "durationMs": 4965,
+          "detail": "Nessun problema"
+        },
+        {
+          "name": "Shader GLSL compilati da Impeller",
+          "command": "node scripts/check-shaders.mjs",
+          "status": "passed",
+          "durationMs": 4084,
+          "detail": "20 compilazioni riuscite su 20: 4 shader per Metal (iOS), Vulkan (Android), OpenGL ES 2, OpenGL ES 3, SkSL"
+        },
+        {
+          "name": "Suite completa",
+          "command": "flutter test --machine",
+          "status": "passed",
+          "durationMs": 17807,
+          "detail": "103 test, 0 falliti"
+        }
+      ],
+      "tests": [
+        {
+          "name": "engine boots with the versioned schema and the 12 demo items",
+          "group": "test/bridge/rust_bridge_test.dart",
+          "category": "Bridge Rust",
+          "status": "passed",
+          "durationMs": 7
+        },
+        {
+          "name": "horizon snapshot carries Rust-computed state and packed radar nodes",
+          "group": "test/bridge/rust_bridge_test.dart",
+          "category": "Bridge Rust",
+          "status": "passed",
+          "durationMs": 11
+        },
+        {
+          "name": "NLP parse is a synchronous FFI call returning UTF-16 spans",
+          "group": "test/bridge/rust_bridge_test.dart",
+          "category": "Bridge Rust",
+          "status": "passed",
+          "durationMs": 5
+        },
+        {
+          "name": "watchHorizon pushes a fresh snapshot after a mutation",
+          "group": "test/bridge/rust_bridge_test.dart",
+          "category": "Bridge Rust",
+          "status": "passed",
+          "durationMs": 26
+        },
+        {
+          "name": "pulse projects 12 months with heavy months and a Float32 series",
+          "group": "test/bridge/rust_bridge_test.dart",
+          "category": "Bridge Rust",
+          "status": "passed",
+          "durationMs": 6
+        },
+        {
+          "name": "money uses Italian grouping and decimals",
+          "group": "test/core/format_test.dart",
+          "category": "Formati italiani",
+          "status": "passed",
+          "durationMs": 17
+        },
+        {
+          "name": "typed amounts accept every common Italian spelling",
+          "group": "test/core/format_test.dart",
+          "category": "Formati italiani",
+          "status": "passed",
+          "durationMs": 4
+        },
+        {
+          "name": "a pre-filled amount parses back to the same cents",
+          "group": "test/core/format_test.dart",
+          "category": "Formati italiani",
+          "status": "passed",
+          "durationMs": 3
+        },
+        {
+          "name": "dates and relative days",
+          "group": "test/core/format_test.dart",
+          "category": "Formati italiani",
+          "status": "passed",
+          "durationMs": 7
+        },
+        {
+          "name": "encrypted backup round-trips through Argon2id + AES-256-GCM",
+          "group": "test/bridge/rust_bridge_test.dart",
+          "category": "Bridge Rust",
+          "status": "passed",
+          "durationMs": 89
+        },
+        {
+          "name": "fonts and every linked Rust crate ship their licence",
+          "group": "test/core/licenses_test.dart",
+          "category": "Formati italiani",
+          "status": "passed",
+          "durationMs": 65
+        },
+        {
+          "name": "the fonts and tables embedded by the PDF engine are credited",
+          "group": "test/core/licenses_test.dart",
+          "category": "Formati italiani",
+          "status": "passed",
+          "durationMs": 12
+        },
+        {
+          "name": "PDF pages are rasterized in Rust, errors included",
+          "group": "test/bridge/rust_bridge_test.dart",
+          "category": "Bridge Rust",
+          "status": "passed",
+          "durationMs": 80
+        },
+        {
+          "name": "a stored name still opens after the app container moved",
+          "group": "test/core/vault_files_test.dart",
+          "category": "Formati italiani",
+          "status": "passed",
+          "durationMs": 181
+        },
+        {
+          "name": "an absolute path from an older version resolves by name",
+          "group": "test/core/vault_files_test.dart",
+          "category": "Formati italiani",
+          "status": "passed",
+          "durationMs": 5
+        },
+        {
+          "name": "names are made safe and never collide",
+          "group": "test/core/vault_files_test.dart",
+          "category": "Formati italiani",
+          "status": "passed",
+          "durationMs": 41
+        },
+        {
+          "name": "Notte /radar: 44 pt targets, labels and WCAG AA contrast",
+          "group": "test/a11y/accessibility_test.dart",
+          "category": "Accessibilità",
+          "status": "passed",
+          "durationMs": 2080
+        },
+        {
+          "name": "Notte /vault: 44 pt targets, labels and WCAG AA contrast",
+          "group": "test/a11y/accessibility_test.dart",
+          "category": "Accessibilità",
+          "status": "passed",
+          "durationMs": 634
+        },
+        {
+          "name": "iPhone SE, light: every tab and the detail fit without overflow",
+          "group": "test/a11y/responsive_test.dart",
+          "category": "Accessibilità",
+          "status": "passed",
+          "durationMs": 2911
+        },
+        {
+          "name": "Pulse shows KPIs and starts on the heaviest month",
+          "group": "test/features/pulse_settings_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 1396
+        },
+        {
+          "name": "Notte /pulse: 44 pt targets, labels and WCAG AA contrast",
+          "group": "test/a11y/accessibility_test.dart",
+          "category": "Accessibilità",
+          "status": "passed",
+          "durationMs": 792
+        },
+        {
+          "name": "a proof is stored by name, next to its Rust-enhanced copy",
+          "group": "test/features/attachments_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 2276
+        },
+        {
+          "name": "the + FAB morphs into the Magic Capture sheet and back",
+          "group": "test/features/capture_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 2443
+        },
+        {
+          "name": "Notte /settings: 44 pt targets, labels and WCAG AA contrast",
+          "group": "test/a11y/accessibility_test.dart",
+          "category": "Accessibilità",
+          "status": "passed",
+          "durationMs": 616
+        },
+        {
+          "name": "scrubbing the chart moves the crosshair with selection haptics",
+          "group": "test/features/pulse_settings_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 880
+        },
+        {
+          "name": "Notte /item: 44 pt targets, labels and WCAG AA contrast",
+          "group": "test/a11y/accessibility_test.dart",
+          "category": "Accessibilità",
+          "status": "passed",
+          "durationMs": 687
+        },
+        {
+          "name": "a PDF proof opens page by page and zooms",
+          "group": "test/features/attachments_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 1465
+        },
+        {
+          "name": "Notte /onboarding: 44 pt targets, labels and WCAG AA contrast",
+          "group": "test/a11y/accessibility_test.dart",
+          "category": "Accessibilità",
+          "status": "passed",
+          "durationMs": 323
+        },
+        {
+          "name": "onboarding: 3 slides, \"Parti da zero\" clears the demo",
+          "group": "test/features/onboarding_navigation_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 3478
+        },
+        {
+          "name": "iPhone SE, dark: every tab and the detail fit without overflow",
+          "group": "test/a11y/responsive_test.dart",
+          "category": "Accessibilità",
+          "status": "passed",
+          "durationMs": 2327
+        },
+        {
+          "name": "a missing file says so instead of failing",
+          "group": "test/features/attachments_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 533
+        },
+        {
+          "name": "theme switch to Notte persists through Rust preferences",
+          "group": "test/features/pulse_settings_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 1540
+        },
+        {
+          "name": "typing lights up chips from the real Rust parser and saves",
+          "group": "test/features/capture_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 1942
+        },
+        {
+          "name": "onboarding can be skipped keeping the 12 demo items",
+          "group": "test/features/onboarding_navigation_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 1401
+        },
+        {
+          "name": "iPad Pro 12,9, light: every tab and the detail fit without overflow",
+          "group": "test/a11y/responsive_test.dart",
+          "category": "Accessibilità",
+          "status": "passed",
+          "durationMs": 1325
+        },
+        {
+          "name": "example phrases are one tap away",
+          "group": "test/features/capture_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 813
+        },
+        {
+          "name": "reduce motion and haptics toggles are stored",
+          "group": "test/features/pulse_settings_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 1469
+        },
+        {
+          "name": "Notte Magic Capture: 44 pt targets, labels and WCAG AA contrast on every tab",
+          "group": "test/a11y/accessibility_test.dart",
+          "category": "Accessibilità",
+          "status": "passed",
+          "durationMs": 2389
+        },
+        {
+          "name": "Cielo /radar: 44 pt targets, labels and WCAG AA contrast",
+          "group": "test/a11y/accessibility_test.dart",
+          "category": "Accessibilità",
+          "status": "passed",
+          "durationMs": 497
+        },
+        {
+          "name": "28 blueprints are searchable and open a pre-filled form",
+          "group": "test/features/capture_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 1268
+        },
+        {
+          "name": "the floating dock switches between the four tabs",
+          "group": "test/features/onboarding_navigation_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 1473
+        },
+        {
+          "name": "Cielo /vault: 44 pt targets, labels and WCAG AA contrast",
+          "group": "test/a11y/accessibility_test.dart",
+          "category": "Accessibilità",
+          "status": "passed",
+          "durationMs": 235
+        },
+        {
+          "name": "encrypted export asks for a confirmed passphrase and shares the file",
+          "group": "test/features/pulse_settings_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 1158
+        },
+        {
+          "name": "leads with the most pressing deadline computed by Rust",
+          "group": "test/features/radar_screen_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 1607
+        },
+        {
+          "name": "Cielo /pulse: 44 pt targets, labels and WCAG AA contrast",
+          "group": "test/a11y/accessibility_test.dart",
+          "category": "Accessibilità",
+          "status": "passed",
+          "durationMs": 270
+        },
+        {
+          "name": "iPad Pro 12,9, dark: every tab and the detail fit without overflow",
+          "group": "test/a11y/responsive_test.dart",
+          "category": "Accessibilità",
+          "status": "passed",
+          "durationMs": 1990
+        },
+        {
+          "name": "Cielo /settings: 44 pt targets, labels and WCAG AA contrast",
+          "group": "test/a11y/accessibility_test.dart",
+          "category": "Accessibilità",
+          "status": "passed",
+          "durationMs": 291
+        },
+        {
+          "name": "Cielo /item: 44 pt targets, labels and WCAG AA contrast",
+          "group": "test/a11y/accessibility_test.dart",
+          "category": "Accessibilità",
+          "status": "passed",
+          "durationMs": 233
+        },
+        {
+          "name": "FaroMotion spring constants match the motion bible exactly",
+          "group": "test/motion/motion_physics_test.dart",
+          "category": "Fisica e animazioni",
+          "status": "passed",
+          "durationMs": 21
+        },
+        {
+          "name": "FaroMotion spring constants 120 Hz frame budget is 8.3 ms",
+          "group": "test/motion/motion_physics_test.dart",
+          "category": "Fisica e animazioni",
+          "status": "passed",
+          "durationMs": 3
+        },
+        {
+          "name": "FaroMotion spring constants damping ratios: lively springs underdamped, heavy ~critical; all settle within a second",
+          "group": "test/motion/motion_physics_test.dart",
+          "category": "Fisica e animazioni",
+          "status": "passed",
+          "durationMs": 6
+        },
+        {
+          "name": "FaroMotion spring constants pop overshoots more than heavy (personality of each spring)",
+          "group": "test/motion/motion_physics_test.dart",
+          "category": "Fisica e animazioni",
+          "status": "passed",
+          "durationMs": 4
+        },
+        {
+          "name": "FaroMotion spring constants springs conserve gesture velocity (interruptible)",
+          "group": "test/motion/motion_physics_test.dart",
+          "category": "Fisica e animazioni",
+          "status": "passed",
+          "durationMs": 2
+        },
+        {
+          "name": "Cielo /onboarding: 44 pt targets, labels and WCAG AA contrast",
+          "group": "test/a11y/accessibility_test.dart",
+          "category": "Accessibilità",
+          "status": "passed",
+          "durationMs": 137
+        },
+        {
+          "name": "the biometric switch is stored in the secure store and in Rust",
+          "group": "test/features/pulse_settings_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 897
+        },
+        {
+          "name": "a tampered SQLite preference cannot turn the biometric lock off",
+          "group": "test/features/pulse_settings_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 6
+        },
+        {
+          "name": "the card opens the detail of that deadline",
+          "group": "test/features/radar_screen_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 1048
+        },
+        {
+          "name": "open source licences are one tap away",
+          "group": "test/features/pulse_settings_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 413
+        },
+        {
+          "name": "scrolling turns the large title into a glass bar",
+          "group": "test/features/radar_screen_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 423
+        },
+        {
+          "name": "all four AOT shaders load as FragmentPrograms",
+          "group": "test/shaders/shader_programs_test.dart",
+          "category": "Shader GLSL",
+          "status": "passed",
+          "durationMs": 24
+        },
+        {
+          "name": "horizon_radar: beacon glows over a transparent sky",
+          "group": "test/shaders/shader_programs_test.dart",
+          "category": "Shader GLSL",
+          "status": "passed",
+          "durationMs": 19
+        },
+        {
+          "name": "horizon_radar: haze above the arc, a hill below it that dissolves into the page",
+          "group": "test/shaders/shader_programs_test.dart",
+          "category": "Shader GLSL",
+          "status": "passed",
+          "durationMs": 7
+        },
+        {
+          "name": "horizon_radar: uniform layout matches the GLSL declarations",
+          "group": "test/shaders/shader_programs_test.dart",
+          "category": "Shader GLSL",
+          "status": "passed",
+          "durationMs": 5
+        },
+        {
+          "name": "foil_sheen: translucent specular band capped by uMaxAlpha",
+          "group": "test/shaders/shader_programs_test.dart",
+          "category": "Shader GLSL",
+          "status": "passed",
+          "durationMs": 4
+        },
+        {
+          "name": "scanner_reticle: dims the surround, keeps the window clear",
+          "group": "test/shaders/shader_programs_test.dart",
+          "category": "Shader GLSL",
+          "status": "passed",
+          "durationMs": 6
+        },
+        {
+          "name": "savings_ripple: rings expand from the origin and fade out",
+          "group": "test/shaders/shader_programs_test.dart",
+          "category": "Shader GLSL",
+          "status": "passed",
+          "durationMs": 7
+        },
+        {
+          "name": "horizon range selector re-subscribes to the Rust stream",
+          "group": "test/features/radar_screen_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 338
+        },
+        {
+          "name": "Cielo Magic Capture: 44 pt targets, labels and WCAG AA contrast on every tab",
+          "group": "test/a11y/accessibility_test.dart",
+          "category": "Accessibilità",
+          "status": "passed",
+          "durationMs": 1170
+        },
+        {
+          "name": "every accent has a text-safe ink on every surface of both themes",
+          "group": "test/a11y/accessibility_test.dart",
+          "category": "Accessibilità",
+          "status": "passed",
+          "durationMs": 3
+        },
+        {
+          "name": "OS reduced motion turns odometers into instant updates",
+          "group": "test/a11y/accessibility_test.dart",
+          "category": "Accessibilità",
+          "status": "passed",
+          "durationMs": 14
+        },
+        {
+          "name": "Aero day and night keep their identity tokens",
+          "group": "test/theme/theme_test.dart",
+          "category": "Design system",
+          "status": "passed",
+          "durationMs": 22
+        },
+        {
+          "name": "themes expose the palette as a ThemeExtension that lerps",
+          "group": "test/theme/theme_test.dart",
+          "category": "Design system",
+          "status": "passed",
+          "durationMs": 47
+        },
+        {
+          "name": "status colors map every horizon status",
+          "group": "test/theme/theme_test.dart",
+          "category": "Design system",
+          "status": "passed",
+          "durationMs": 2
+        },
+        {
+          "name": "category accents and hex parsing",
+          "group": "test/theme/theme_test.dart",
+          "category": "Design system",
+          "status": "passed",
+          "durationMs": 4
+        },
+        {
+          "name": "concentric radii keep inner = outer - padding",
+          "group": "test/theme/theme_test.dart",
+          "category": "Design system",
+          "status": "passed",
+          "durationMs": 2
+        },
+        {
+          "name": "in-app \"Riduci Movimento\" disables the radar beam ticker",
+          "group": "test/a11y/accessibility_test.dart",
+          "category": "Accessibilità",
+          "status": "passed",
+          "durationMs": 198
+        },
+        {
+          "name": "RollingNumber renders every glyph and settles on the new value",
+          "group": "test/motion/motion_widgets_test.dart",
+          "category": "Fisica e animazioni",
+          "status": "passed",
+          "durationMs": 907
+        },
+        {
+          "name": "RollingNumber tightens the space after the euro sign",
+          "group": "test/motion/motion_widgets_test.dart",
+          "category": "Fisica e animazioni",
+          "status": "passed",
+          "durationMs": 57
+        },
+        {
+          "name": "Vault shows offline packs and wallet stacks per category",
+          "group": "test/features/vault_detail_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 1393
+        },
+        {
+          "name": "RollingNumber uses tabular figures for stable width",
+          "group": "test/motion/motion_widgets_test.dart",
+          "category": "Fisica e animazioni",
+          "status": "passed",
+          "durationMs": 29
+        },
+        {
+          "name": "DualZoneProgressBar exposes progress semantics and clamps inputs",
+          "group": "test/motion/motion_widgets_test.dart",
+          "category": "Fisica e animazioni",
+          "status": "passed",
+          "durationMs": 113
+        },
+        {
+          "name": "SwipeableRadarCard rubber-bands beyond the commit and snooze limits",
+          "group": "test/motion/motion_widgets_test.dart",
+          "category": "Fisica e animazioni",
+          "status": "passed",
+          "durationMs": 3
+        },
+        {
+          "name": "SwipeableRadarCard a short right swipe springs back without committing",
+          "group": "test/motion/motion_widgets_test.dart",
+          "category": "Fisica e animazioni",
+          "status": "passed",
+          "durationMs": 216
+        },
+        {
+          "name": "search runs through the gateway and lists matches",
+          "group": "test/features/vault_detail_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 373
+        },
+        {
+          "name": "SwipeableRadarCard crossing 96 px fires exactly one medium haptic and commits",
+          "group": "test/motion/motion_widgets_test.dart",
+          "category": "Fisica e animazioni",
+          "status": "passed",
+          "durationMs": 113
+        },
+        {
+          "name": "SwipeableRadarCard left swipe crosses magnetic notches with selection clicks",
+          "group": "test/motion/motion_widgets_test.dart",
+          "category": "Fisica e animazioni",
+          "status": "passed",
+          "durationMs": 119
+        },
+        {
+          "name": "swipe right renews a recurring item, swipe left snoozes +3g",
+          "group": "test/features/radar_screen_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 954
+        },
+        {
+          "name": "TactilePressable springs to 0.972 with a light haptic and back to 1.0",
+          "group": "test/motion/motion_widgets_test.dart",
+          "category": "Fisica e animazioni",
+          "status": "passed",
+          "durationMs": 70
+        },
+        {
+          "name": "TactilePressable guarantees a 44×44 touch target",
+          "group": "test/motion/motion_widgets_test.dart",
+          "category": "Fisica e animazioni",
+          "status": "passed",
+          "durationMs": 18
+        },
+        {
+          "name": "detail shows the asset timeline with year-over-year deltas",
+          "group": "test/features/vault_detail_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 409
+        },
+        {
+          "name": "WalletCardStack fans out on header tap and folds back",
+          "group": "test/motion/motion_widgets_test.dart",
+          "category": "Fisica e animazioni",
+          "status": "passed",
+          "durationMs": 206
+        },
+        {
+          "name": "space filter keeps only the selected space",
+          "group": "test/features/radar_screen_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 300
+        },
+        {
+          "name": "BiometricCurtain covers on inactive and uncovers on resume when unlocked",
+          "group": "test/motion/motion_widgets_test.dart",
+          "category": "Fisica e animazioni",
+          "status": "passed",
+          "durationMs": 33
+        },
+        {
+          "name": "BiometricCurtain locks, shakes on failure and opens on success",
+          "group": "test/motion/motion_widgets_test.dart",
+          "category": "Fisica e animazioni",
+          "status": "passed",
+          "durationMs": 83
+        },
+        {
+          "name": "BiometricCurtain a system prompt that pauses the app asks only once",
+          "group": "test/motion/motion_widgets_test.dart",
+          "category": "Fisica e animazioni",
+          "status": "passed",
+          "durationMs": 43
+        },
+        {
+          "name": "BiometricCurtain leaving while the padlock opens keeps the vault locked",
+          "group": "test/motion/motion_widgets_test.dart",
+          "category": "Fisica e animazioni",
+          "status": "passed",
+          "durationMs": 36
+        },
+        {
+          "name": "BiometricCurtain the curtain hides the content from screen readers",
+          "group": "test/motion/motion_widgets_test.dart",
+          "category": "Fisica e animazioni",
+          "status": "passed",
+          "durationMs": 26
+        },
+        {
+          "name": "Horizon radar geometry arc peak sits at the centre and is symmetric",
+          "group": "test/motion/motion_widgets_test.dart",
+          "category": "Fisica e animazioni",
+          "status": "passed",
+          "durationMs": 2
+        },
+        {
+          "name": "Horizon radar geometry collapsing flattens the arc into a horizon bar",
+          "group": "test/motion/motion_widgets_test.dart",
+          "category": "Fisica e animazioni",
+          "status": "passed",
+          "durationMs": 2
+        },
+        {
+          "name": "Horizon radar geometry unpacks Rust Float32 radar buffers",
+          "group": "test/motion/motion_widgets_test.dart",
+          "category": "Fisica e animazioni",
+          "status": "passed",
+          "durationMs": 4
+        },
+        {
+          "name": "Genera Testo Pronto shows the Rust-generated letter",
+          "group": "test/features/vault_detail_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 463
+        },
+        {
+          "name": "tapping a card opens the detail with a Hero flight",
+          "group": "test/features/radar_screen_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 372
+        },
+        {
+          "name": "Completa & Registra records the suggested saving",
+          "group": "test/features/vault_detail_test.dart",
+          "category": "Schermate",
+          "status": "passed",
+          "durationMs": 442
+        }
+      ]
+    },
+    {
+      "id": "landing-e2e",
+      "title": "Landing: Playwright end-to-end",
+      "workflow": "landing-e2e.yml",
+      "status": "passed",
+      "durationMs": 392470,
+      "totals": {
+        "tests": 104,
+        "passed": 104,
+        "failed": 0,
+        "skipped": 0
+      },
+      "checks": [
+        {
+          "name": "TypeScript strict e build",
+          "command": "npm run build",
+          "status": "passed",
+          "durationMs": 2048,
+          "detail": "Zero errori di tipo"
+        },
+        {
+          "name": "Chromium desktop e mobile",
+          "command": "npx playwright test",
+          "status": "passed",
+          "durationMs": 390420,
+          "detail": "104 test, 0 falliti"
+        }
+      ],
+      "tests": [
+        {
+          "name": "Dietro le quinte › ogni blocco dell’architettura mostra le versioni dei lockfile",
+          "group": "tests/e2e/backstage.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 7730
+        },
+        {
+          "name": "Dietro le quinte › ogni blocco dell’architettura mostra le versioni dei lockfile",
+          "group": "tests/e2e/backstage.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 7440
+        },
+        {
+          "name": "Dietro le quinte › cifra e decifra davvero con Argon2id e AES-256-GCM",
+          "group": "tests/e2e/backstage.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 6882
+        },
+        {
+          "name": "Dietro le quinte › cifra e decifra davvero con Argon2id e AES-256-GCM",
+          "group": "tests/e2e/backstage.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 8144
+        },
+        {
+          "name": "Dietro le quinte › rifiuta la passphrase sbagliata e un bit alterato",
+          "group": "tests/e2e/backstage.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 6909
+        },
+        {
+          "name": "Dietro le quinte › rifiuta la passphrase sbagliata e un bit alterato",
+          "group": "tests/e2e/backstage.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 8481
+        },
+        {
+          "name": "Dietro le quinte › non accetta passphrase troppo corte",
+          "group": "tests/e2e/backstage.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 9122
+        },
+        {
+          "name": "Dietro le quinte › non accetta passphrase troppo corte",
+          "group": "tests/e2e/backstage.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 6707
+        },
+        {
+          "name": "Dietro le quinte › il laboratorio usa le costanti fisiche dell’app",
+          "group": "tests/e2e/backstage.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 6987
+        },
+        {
+          "name": "Dietro le quinte › il laboratorio usa le costanti fisiche dell’app",
+          "group": "tests/e2e/backstage.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 6194
+        },
+        {
+          "name": "Dietro le quinte › la molla sposta il disco e si può rilanciare",
+          "group": "tests/e2e/backstage.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 10585
+        },
+        {
+          "name": "Dietro le quinte › la molla sposta il disco e si può rilanciare",
+          "group": "tests/e2e/backstage.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 6664
+        },
+        {
+          "name": "Dashboard dei test verificati › il banner riporta totali, commit e ambiente del report",
+          "group": "tests/e2e/dashboard.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 6580
+        },
+        {
+          "name": "Dashboard dei test verificati › il banner riporta totali, commit e ambiente del report",
+          "group": "tests/e2e/dashboard.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 5632
+        },
+        {
+          "name": "Dashboard dei test verificati › le quattro suite si aprono e mostrano i loro controlli",
+          "group": "tests/e2e/dashboard.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 9996
+        },
+        {
+          "name": "Dashboard dei test verificati › le quattro suite si aprono e mostrano i loro controlli",
+          "group": "tests/e2e/dashboard.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 8371
+        },
+        {
+          "name": "Dashboard dei test verificati › i benchmark mostrano i microsecondi di criterion e il peso del WASM",
+          "group": "tests/e2e/dashboard.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 8044
+        },
+        {
+          "name": "Dashboard dei test verificati › i benchmark mostrano i microsecondi di criterion e il peso del WASM",
+          "group": "tests/e2e/dashboard.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 6253
+        },
+        {
+          "name": "Dashboard dei test verificati › l’esploratore filtra per suite, categoria e testo",
+          "group": "tests/e2e/dashboard.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 6492
+        },
+        {
+          "name": "Dashboard dei test verificati › l’esploratore filtra per suite, categoria e testo",
+          "group": "tests/e2e/dashboard.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 7044
+        },
+        {
+          "name": "Dashboard dei test verificati › mostra ogni test del report, non una selezione",
+          "group": "tests/e2e/dashboard.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 26489
+        },
+        {
+          "name": "Dashboard dei test verificati › mostra ogni test del report, non una selezione",
+          "group": "tests/e2e/dashboard.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 21138
+        },
+        {
+          "name": "un report con totali che non tornano viene rifiutato",
+          "group": "tests/e2e/dashboard.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 2786
+        },
+        {
+          "name": "un report con totali che non tornano viene rifiutato",
+          "group": "tests/e2e/dashboard.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 5377
+        },
+        {
+          "name": "un test fallito appare come fallito",
+          "group": "tests/e2e/dashboard.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 3007
+        },
+        {
+          "name": "un test fallito appare come fallito",
+          "group": "tests/e2e/dashboard.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 4595
+        },
+        {
+          "name": "Hero e telefono › carica il motore Rust in WebAssembly e lo dichiara",
+          "group": "tests/e2e/hero.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 3378
+        },
+        {
+          "name": "Hero e telefono › carica il motore Rust in WebAssembly e lo dichiara",
+          "group": "tests/e2e/hero.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 4512
+        },
+        {
+          "name": "Hero e telefono › la promessa in alto è in parole semplici",
+          "group": "tests/e2e/hero.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 2862
+        },
+        {
+          "name": "Hero e telefono › la promessa in alto è in parole semplici",
+          "group": "tests/e2e/hero.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 4666
+        },
+        {
+          "name": "Hero e telefono › il radar mostra le scadenze calcolate dal motore",
+          "group": "tests/e2e/hero.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 2740
+        },
+        {
+          "name": "Hero e telefono › il radar mostra le scadenze calcolate dal motore",
+          "group": "tests/e2e/hero.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 5173
+        },
+        {
+          "name": "Hero e telefono › swipe a destra archivia la scheda e si può annullare",
+          "group": "tests/e2e/hero.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 6328
+        },
+        {
+          "name": "Hero e telefono › swipe a destra archivia la scheda e si può annullare",
+          "group": "tests/e2e/hero.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 8219
+        },
+        {
+          "name": "Hero e telefono › swipe a sinistra posticipa e il motore ricalcola lo stato",
+          "group": "tests/e2e/hero.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 4780
+        },
+        {
+          "name": "Hero e telefono › swipe a sinistra posticipa e il motore ricalcola lo stato",
+          "group": "tests/e2e/hero.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 7373
+        },
+        {
+          "name": "Hero e telefono › le frecce della tastiera fanno lo stesso dello swipe",
+          "group": "tests/e2e/hero.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 4298
+        },
+        {
+          "name": "Hero e telefono › le frecce della tastiera fanno lo stesso dello swipe",
+          "group": "tests/e2e/hero.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 4848
+        },
+        {
+          "name": "Hero e telefono › l’Archivio apre un mazzo a ventaglio",
+          "group": "tests/e2e/hero.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 6599
+        },
+        {
+          "name": "Hero e telefono › l’Archivio apre un mazzo a ventaglio",
+          "group": "tests/e2e/hero.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 9093
+        },
+        {
+          "name": "Hero e telefono › Spese si esplora mese per mese",
+          "group": "tests/e2e/hero.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 4477
+        },
+        {
+          "name": "Hero e telefono › Spese si esplora mese per mese",
+          "group": "tests/e2e/hero.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 6906
+        },
+        {
+          "name": "il Radar del telefono apre con la prossima scadenza, senza nuvole di punti",
+          "group": "tests/e2e/hero.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 2445
+        },
+        {
+          "name": "il Radar del telefono apre con la prossima scadenza, senza nuvole di punti",
+          "group": "tests/e2e/hero.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 3931
+        },
+        {
+          "name": "il badge tecnico, nella pagina per sviluppatori, dice solo quello che dice il report",
+          "group": "tests/e2e/hero.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 6624
+        },
+        {
+          "name": "il badge tecnico, nella pagina per sviluppatori, dice solo quello che dice il report",
+          "group": "tests/e2e/hero.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 8405
+        },
+        {
+          "name": "Playground Rust/WASM › preset «Fibra con aumento di prezzo»: chip e finestra d’azione",
+          "group": "tests/e2e/playground.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 3766
+        },
+        {
+          "name": "Playground Rust/WASM › preset «Fibra con aumento di prezzo»: chip e finestra d’azione",
+          "group": "tests/e2e/playground.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 5708
+        },
+        {
+          "name": "Playground Rust/WASM › preset «Passaporto»: chip e finestra d’azione",
+          "group": "tests/e2e/playground.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 5128
+        },
+        {
+          "name": "Playground Rust/WASM › preset «Passaporto»: chip e finestra d’azione",
+          "group": "tests/e2e/playground.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 5654
+        },
+        {
+          "name": "Playground Rust/WASM › preset «Cuffie: reso e garanzia»: chip e finestra d’azione",
+          "group": "tests/e2e/playground.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 5702
+        },
+        {
+          "name": "Playground Rust/WASM › preset «Cuffie: reso e garanzia»: chip e finestra d’azione",
+          "group": "tests/e2e/playground.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 7199
+        },
+        {
+          "name": "Playground Rust/WASM › preset «Prova gratuita»: chip e finestra d’azione",
+          "group": "tests/e2e/playground.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 3780
+        },
+        {
+          "name": "Playground Rust/WASM › preset «Prova gratuita»: chip e finestra d’azione",
+          "group": "tests/e2e/playground.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 7485
+        },
+        {
+          "name": "Playground Rust/WASM › una frase scritta a mano viene capita mentre si scrive",
+          "group": "tests/e2e/playground.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 8828
+        },
+        {
+          "name": "Playground Rust/WASM › una frase scritta a mano viene capita mentre si scrive",
+          "group": "tests/e2e/playground.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 10091
+        },
+        {
+          "name": "Playground Rust/WASM › capisce anche l’inglese, e risponde in inglese",
+          "group": "tests/e2e/playground.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 4236
+        },
+        {
+          "name": "Playground Rust/WASM › capisce anche l’inglese, e risponde in inglese",
+          "group": "tests/e2e/playground.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 7347
+        },
+        {
+          "name": "Playground Rust/WASM › trascinare la timeline fa ricalcolare lo stato al motore",
+          "group": "tests/e2e/playground.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 3704
+        },
+        {
+          "name": "Playground Rust/WASM › trascinare la timeline fa ricalcolare lo stato al motore",
+          "group": "tests/e2e/playground.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 6466
+        },
+        {
+          "name": "Playground Rust/WASM › la lettera pronta scrive la disdetta con i dati della frase",
+          "group": "tests/e2e/playground.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 4360
+        },
+        {
+          "name": "Playground Rust/WASM › la lettera pronta scrive la disdetta con i dati della frase",
+          "group": "tests/e2e/playground.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 6362
+        },
+        {
+          "name": "Playground Rust/WASM › la lettera pronta cita la legge giusta per recesso e garanzia",
+          "group": "tests/e2e/playground.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 4845
+        },
+        {
+          "name": "Playground Rust/WASM › la lettera pronta cita la legge giusta per recesso e garanzia",
+          "group": "tests/e2e/playground.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 7945
+        },
+        {
+          "name": "per il cliente niente JSON né microsecondi: solo cosa ha capito e cosa fare",
+          "group": "tests/e2e/playground.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 3475
+        },
+        {
+          "name": "per il cliente niente JSON né microsecondi: solo cosa ha capito e cosa fare",
+          "group": "tests/e2e/playground.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 5345
+        },
+        {
+          "name": "nella pagina per sviluppatori la latenza è misurata nel browser, in microsecondi",
+          "group": "tests/e2e/playground.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 3568
+        },
+        {
+          "name": "nella pagina per sviluppatori la latenza è misurata nel browser, in microsecondi",
+          "group": "tests/e2e/playground.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 4967
+        },
+        {
+          "name": "Il problema silenzioso › i sei silos diventano un solo orizzonte, in ordine di finestra",
+          "group": "tests/e2e/problem.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 7169
+        },
+        {
+          "name": "Il problema silenzioso › i sei silos diventano un solo orizzonte, in ordine di finestra",
+          "group": "tests/e2e/problem.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 7480
+        },
+        {
+          "name": "Il problema silenzioso › il calcolatore applica esattamente le formule che mostra",
+          "group": "tests/e2e/problem.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 6690
+        },
+        {
+          "name": "Il problema silenzioso › il calcolatore applica esattamente le formule che mostra",
+          "group": "tests/e2e/problem.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 5124
+        },
+        {
+          "name": "Il problema silenzioso › ogni ipotesi si può cambiare, fino ad azzerare la perdita",
+          "group": "tests/e2e/problem.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 5136
+        },
+        {
+          "name": "Il problema silenzioso › ogni ipotesi si può cambiare, fino ad azzerare la perdita",
+          "group": "tests/e2e/problem.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 12522
+        },
+        {
+          "name": "i colori della pagina sono quelli di tokens.dart, in entrambi i temi",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 8736
+        },
+        {
+          "name": "i colori della pagina sono quelli di tokens.dart, in entrambi i temi",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 4930
+        },
+        {
+          "name": "il tema si cambia e resta dopo il ricaricamento",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 8463
+        },
+        {
+          "name": "il tema si cambia e resta dopo il ricaricamento",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 7508
+        },
+        {
+          "name": "accessibilità WCAG 2.2 AA senza violazioni (dark), pagina principale",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 7190
+        },
+        {
+          "name": "accessibilità WCAG 2.2 AA senza violazioni (dark), pagina principale",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 6220
+        },
+        {
+          "name": "accessibilità WCAG 2.2 AA senza violazioni (dark), pagina per sviluppatori",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 6905
+        },
+        {
+          "name": "accessibilità WCAG 2.2 AA senza violazioni (dark), pagina per sviluppatori",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 5376
+        },
+        {
+          "name": "accessibilità WCAG 2.2 AA senza violazioni (light), pagina principale",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 3681
+        },
+        {
+          "name": "accessibilità WCAG 2.2 AA senza violazioni (light), pagina principale",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 5430
+        },
+        {
+          "name": "accessibilità WCAG 2.2 AA senza violazioni (light), pagina per sviluppatori",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 5948
+        },
+        {
+          "name": "accessibilità WCAG 2.2 AA senza violazioni (light), pagina per sviluppatori",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 5530
+        },
+        {
+          "name": "nessuno scorrimento orizzontale, da 320 a 1920 pixel, in entrambe le pagine",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 27391
+        },
+        {
+          "name": "nessuno scorrimento orizzontale, da 320 a 1920 pixel, in entrambe le pagine",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 32036
+        },
+        {
+          "name": "la navigazione porta a ogni sezione (./)",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 10136
+        },
+        {
+          "name": "la navigazione porta a ogni sezione (./)",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 12642
+        },
+        {
+          "name": "la navigazione porta a ogni sezione (./sviluppatori/)",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 13296
+        },
+        {
+          "name": "la navigazione porta a ogni sezione (./sviluppatori/)",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 12589
+        },
+        {
+          "name": "le due pagine si collegano dal fondo",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 8790
+        },
+        {
+          "name": "le due pagine si collegano dal fondo",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 12437
+        },
+        {
+          "name": "le domande frequenti si aprono e si chiudono",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 9822
+        },
+        {
+          "name": "le domande frequenti si aprono e si chiudono",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 10077
+        },
+        {
+          "name": "con movimento ridotto le animazioni diventano immediate",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 4463
+        },
+        {
+          "name": "con movimento ridotto le animazioni diventano immediate",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 4816
+        },
+        {
+          "name": "la pagina dichiara una Content Security Policy senza terze parti (./)",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 2757
+        },
+        {
+          "name": "la pagina dichiara una Content Security Policy senza terze parti (./)",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 5106
+        },
+        {
+          "name": "la pagina dichiara una Content Security Policy senza terze parti (./sviluppatori/)",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 3053
+        },
+        {
+          "name": "la pagina dichiara una Content Security Policy senza terze parti (./sviluppatori/)",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 4200
+        },
+        {
+          "name": "senza GPU la barra resta vetro CSS, leggibile e senza foto della pagina",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Desktop Chromium",
+          "status": "passed",
+          "durationMs": 10330
+        },
+        {
+          "name": "senza GPU la barra resta vetro CSS, leggibile e senza foto della pagina",
+          "group": "tests/e2e/quality.spec.ts",
+          "category": "Mobile Chromium",
+          "status": "passed",
+          "durationMs": 5597
+        }
+      ]
+    }
+  ]
+}
